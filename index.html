@@ -410,6 +410,15 @@
   .caption { max-width: 900px; margin: 32px auto 0; font: 400 12px/1.6 var(--mono); color: var(--ink-3); text-align: center; }
   /* ?app: one phone, full screen on a real phone */
   body.app { padding: 0; display: grid; place-items: center; min-height: 100dvh; }
+  /* restart menu: two-finger long press anywhere (or the ↺ button on a computer) */
+  .restart { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
+  .restart .box { width: min(100%, 430px); background: var(--surface); border-radius: 20px 20px 0 0; padding: 22px 20px calc(16px + env(safe-area-inset-bottom)); }
+  .restart h2 { font: 600 20px var(--sans); }
+  .restart p { margin-top: 4px; font: 400 14px var(--sans); color: var(--ink-2); }
+  .restart button { display: block; width: 100%; height: 52px; border-radius: 16px; margin-top: 10px; font: 600 17px var(--sans); text-align: center; }
+  .restart .yes { margin-top: 18px; background: var(--accent); color: var(--base); }
+  .restart .over { box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
+  .restart .no { color: var(--ink-2); font-weight: 500; }
   body.app .app-reset { position: fixed; right: 12px; bottom: 12px; width: 32px; height: 32px; border-radius: 16px; background: #1E1C20; color: var(--ink-3); text-align: center; font-size: 16px; opacity: .6; z-index: 50; }
   @media (max-width: 500px) {
     body.app .phone { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
@@ -1125,7 +1134,32 @@ if (APP) {                                              // ?app = one full-scree
   let saved = null; try { saved = JSON.parse(localStorage.getItem("might.ans")); } catch (_) {}
   if (location.search.includes("first") || !saved || !GOALS[saved.goal]) mountOnboarding(ph, {});   // first open: the questions
   else { applyAnswers(saved); mountHome(ph); }                                                         // after that: Home; change answers under You
-  document.querySelector(".app-reset").onclick = () => location.reload();
+  const home = () => location.replace(location.pathname + (location.search.includes("app") ? "?app" : ""));
+  function restartMenu() {
+    if (document.querySelector(".restart")) return;
+    const m = document.createElement("div"); m.className = "restart";
+    m.innerHTML = `<div class="box" role="dialog" aria-label="Restart"><h2>Restart MIGHT?</h2><p>${localStorage.getItem("might.ans") ? "Restart goes back to Home and keeps your answers." : "Restart goes back to the first question."}</p>
+      <button class="yes">Restart</button><button class="over">Start over with the questions</button><button class="no">Cancel</button></div>`;
+    m.onclick = e => {
+      if (e.target.closest(".yes")) return home();
+      if (e.target.closest(".over")) { try { localStorage.removeItem("might.ans"); } catch (_) {} return home(); }
+      if (e.target.closest(".no") || e.target === m) m.remove();
+    };
+    document.body.append(m);
+  }
+  document.querySelector(".app-reset").onclick = restartMenu;
+  let hold = null, at = null;                           // two-finger long press: hold two fingers still for 0.6 s
+  const cancel = () => { clearTimeout(hold); hold = null; };
+  document.addEventListener("touchstart", e => {
+    if (e.touches.length !== 2) return cancel();
+    at = [...e.touches].map(t => [t.clientX, t.clientY]);
+    hold = setTimeout(() => { hold = null; navigator.vibrate?.(10); restartMenu(); }, 600);
+  }, { passive: true });
+  document.addEventListener("touchmove", e => {
+    if (!hold || !at) return;
+    if ([...e.touches].some((t, i) => at[i] && Math.hypot(t.clientX - at[i][0], t.clientY - at[i][1]) > 12)) cancel();
+  }, { passive: true });
+  document.addEventListener("touchend", cancel); document.addEventListener("touchcancel", cancel);
   start();
   throw "app";                                          // stop: skip the boards below
 }
