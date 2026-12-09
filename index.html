@@ -174,23 +174,29 @@
   .ob .sub { margin-top: 8px; font: 400 15px/1.45 var(--sans); color: var(--ink-2); }
   .opts { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
   .opt { border-radius: 16px; background: var(--surface); padding: 16px 18px; box-shadow: inset 0 0 0 1px var(--line); }
-  .opt b { display: block; font: 600 17px var(--sans); }
+  .opt b { display: block; font: 600 19px var(--sans); }
   .opt span { display: block; margin-top: 2px; font: 400 13px var(--sans); color: var(--ink-2); }
   .besttime { margin-top: 24px; width: 100%; height: 64px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); border: 0; color: var(--ink); font: 600 28px var(--mono); text-align: center; }
   .besttime::placeholder { color: var(--ink-3); }
   nav [data-tab] { cursor: pointer; }
   .you .opt span { margin: 0 0 2px; }
   .ob .skip { margin-top: 12px; width: 100%; height: 44px; color: var(--ink-2); font: 500 15px var(--sans); text-align: center; }
-  .opt:hover, .tile:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
-  /* answers reverse on hover/press, like the current workout row (Andrew, 2026-12-07) */
-  .opt:hover, .opt:focus-visible, .opt:active { background: var(--accent); box-shadow: none; color: var(--base); }
-  .opt:hover span, .opt:focus-visible span, .opt:active span { color: rgba(18, 16, 20, .62); }
+  /* answers reverse on hover/press, like the current workout row (Andrew, 2026-12-07).
+     Hover only with a mouse: phones keep :hover on the tapped spot, which lit the next screen's answer there. */
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
+    .opt:hover { background: var(--accent); box-shadow: none; color: var(--base); }
+    .opt:hover span { color: rgba(18, 16, 20, .62); }
+  }
+  .opt, .tile { -webkit-tap-highlight-color: transparent; }
+  .opt:focus-visible, .opt:active { background: var(--accent); box-shadow: none; color: var(--base); }
+  .opt:focus-visible span, .opt:active span { color: rgba(18, 16, 20, .62); }
   .tiles { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .tile { border-radius: 16px; background: var(--surface); padding: 10px 10px 12px; text-align: center; box-shadow: inset 0 0 0 1px var(--line); }
   .tile.wide { grid-column: span 2; display: flex; align-items: center; gap: 14px; text-align: left; padding: 10px 16px; }
   .tile svg { width: 100%; height: 96px; display: block; }
   .tile.wide svg { width: 56px; height: 72px; flex: none; }
-  .tile b { display: block; margin-top: 6px; font: 600 15px var(--sans); }
+  .tile b { display: block; margin-top: 6px; font: 600 17px var(--sans); }
   .tile.wide b { margin: 0; }
   .tile path { vector-effect: non-scaling-stroke; stroke: #0D0B0F; stroke-width: .8; fill: var(--body); }
   .tile path.lit { fill: var(--accent); }
