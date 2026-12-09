@@ -291,7 +291,7 @@
   .ex .thumb { display: block; flex: none; line-height: 0; }
   .ex.fin { position: relative; }
   /* one circle per set: empty ring until done, then yellow with a centred check */
-  .checks { flex: none; display: flex; gap: 4px; }   /* right of the row; the current move shows Done here instead, until its sets are done */
+  .checks { flex: none; display: flex; gap: 4px; }   /* right of the row; the current move also shows Done beside them */
   .pvchip { position: absolute; top: 10px; left: 12px; font: 500 10px var(--mono); letter-spacing: .12em; color: var(--ink); background: var(--base); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
   .pvback { margin-top: 12px; width: 100%; padding: 12px; border-radius: 14px; background: var(--accent); color: var(--base); font: 600 15px var(--sans); }
   .list li.row.peek { box-shadow: inset 0 0 0 1.5px var(--ink-2); border-radius: 14px; margin: 2px -10px; padding: 0 12px 0 10px; border-top-color: transparent; }
@@ -300,6 +300,12 @@
   .list li.row .ex { flex: 1; min-width: 0; }
   .list .logset { position: relative; width: auto; height: 34px; padding: 0 16px; border-radius: 17px; background: var(--accent); color: var(--base); font: 600 14px var(--sans); text-align: center; }
   .list .logset::after { content: ""; position: absolute; inset: -5px -2px; }   /* keeps a 44px tap target */
+  .list .logset.ack { padding: 0 12px; }
+  .checks i.pop { animation: setpop .45s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes setpop { 0% { transform: scale(.3); } 100% { transform: scale(1); } }
+  .kicker.flip { display: inline-block; animation: setflip .4s ease-out; }
+  @keyframes setflip { 0% { transform: translateY(8px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .checks i.pop, .kicker.flip { animation: none; } }
   .checks i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); }
   .checks i.on { box-shadow: none; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.9 8.3 7.3 10.6l4.4-5' fill='none' stroke='%23121014' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
   /* the current move's row is reversed (Andrew, 2026-12-07): yellow row, ink text, ink Done — the one place a whole row is yellow */
@@ -673,7 +679,7 @@ function sessionSteps(plan, blocks) {   // [{ ex, set }] in the order they're do
 function mountSession(phone, opts = {}) {
   const log = PLAN.map(p => { const r = parseRx(p.rx); return Array.from({ length: r.n }, () => ({ reps: r.reps, lb: r.lb, done: false })); });
   const blocks = sessionBlocks(PLAN), steps = sessionSteps(PLAN, blocks), circuit = blocks.length === 1 && PLAN.length > 1;
-  let cur = 0, edit = null, peek = null;   // edit = index of a finished set being corrected; peek = a move you tapped to watch (Andrew, 2026-12-07, option A)
+  let cur = 0, edit = null, peek = null, ack = null;   // ack = the set just logged {ex, set}: shown for a moment so a Done never goes unnoticed   // edit = index of a finished set being corrected; peek = a move you tapped to watch (Andrew, 2026-12-07, option A)
   steps.slice(0, opts.skip || 0).forEach(st => { log[st.ex][st.set].done = true; });   // board demo: open partway in
   if (opts.skip) cur = (steps.find(st => !log[st.ex][st.set].done) || steps[0]).ex;
   const t0 = Date.now() - 4 * 60e3;
@@ -708,7 +714,7 @@ function mountSession(phone, opts = {}) {
           <p class="why">${sets.map(x => `${x.reps}${x.lb ? ` × ${x.lb}` : ""}`).join(" · ")}${rx.lb ? " lb" : " reps"}</p></div>
         ` : `
         <div class="setcard">
-          <div class="sethead"><span class="kicker">${edit !== null ? `EDIT SET ${si + 1}` : circuit ? `ROUND ${si + 1} OF ${rx.n}` : `SET ${si + 1} OF ${rx.n}`}</span>
+          <div class="sethead"><span class="kicker${ack && ack.ex === cur ? " flip" : ""}">${edit !== null ? `EDIT SET ${si + 1}` : circuit ? `ROUND ${si + 1} OF ${rx.n}` : `SET ${si + 1} OF ${rx.n}`}</span>
             <span class="target">Target ${rx.reps} reps${rx.lb ? ` · ${rx.lb} lb${rx.each ? " each" : ""}` : ""}</span></div>
           <div class="steps">${stepper("reps", s.reps, "reps", 1)}${s.lb !== null ? stepper("lb", s.lb, rx.each ? "lb each" : "lb", 5) : ""}</div>
         </div>
@@ -721,7 +727,7 @@ function mountSession(phone, opts = {}) {
             : ["PLAIN SETS · FULL REST", rounds >= n ? "Done" : `${rounds} of ${n} sets`];
           return `<li class="grp"><span>${head[0]}</span><span>${head[1]}</span></li>` + b.map(i => { const p = PLAN[i], d = log[i].every(x => x.done);
             return `<li class="row${i === peek ? " peek" : ""}"><button class="ex${i === cur ? " sel" : ""}${d ? " fin" : ""}" data-i="${i}"><span class="thumb"><svg class="demo"></svg></span>
-              <div><div class="nm">${MOVES[p.id].name}</div><div class="rx">${(() => { const lg = log[i].filter(x => x.done); const same = d && lg.every(x => x.reps === lg[0].reps && x.lb === lg[0].lb); if (same) return `${lg.length}×${lg[0].reps}${lg[0].lb ? ` · ${lg[0].lb} lb` : ""}`; return lg.length ? lg.map(x => x.lb ? `${x.reps}×${x.lb}` : `${x.reps}`).join(" · ") + (lg[0].lb ? " lb" : " reps") : p.rx; })()}</div></div></button>${i === cur && !d && edit === null ? `<button class="logset" aria-label="Log set ${si + 1}, ${MOVES[p.id].name}">Done</button>` : `<span class="checks" aria-label="${log[i].filter(x => x.done).length} of ${log[i].length} sets done">${log[i].map(x => `<i class="${x.done ? "on" : ""}"></i>`).join("")}</span>`}</li>`; }).join(""); }).join("")}
+              <div><div class="nm">${MOVES[p.id].name}</div><div class="rx">${(() => { const lg = log[i].filter(x => x.done); const same = d && lg.every(x => x.reps === lg[0].reps && x.lb === lg[0].lb); if (same) return `${lg.length}×${lg[0].reps}${lg[0].lb ? ` · ${lg[0].lb} lb` : ""}`; return lg.length ? lg.map(x => x.lb ? `${x.reps}×${x.lb}` : `${x.reps}`).join(" · ") + (lg[0].lb ? " lb" : " reps") : p.rx; })()}</div></div></button><span class="checks" aria-label="${log[i].filter(x => x.done).length} of ${log[i].length} sets done">${log[i].map((x, k) => `<i class="${x.done ? "on" : ""}${ack && ack.ex === i && ack.set === k ? " pop" : ""}"></i>`).join("")}</span>${i === cur && !d && edit === null ? (ack && ack.ex === i ? `<button class="logset ack" aria-live="polite" aria-label="Set ${ack.set + 1} logged">✓ Set ${ack.set + 1}</button>` : `<button class="logset" aria-label="Log set ${si + 1}, ${MOVES[p.id].name}">Done</button>`) : ""}</li>`; }).join(""); }).join("")}
         </ul>
       </div>
       ${allDone ? `<div class="dock">
@@ -745,12 +751,19 @@ function mountSession(phone, opts = {}) {
       else peek = peek === i ? null : i;
       return render();
     }
+    if (e.target.closest(".logset.ack")) return;          // the confirmation is showing: ignore a double tap
     if (e.target.closest(".doneset, .logset")) {
       peek = null;
       const si = setIdx();
       if (si >= 0) {
         const wasEdit = edit !== null, nx = wasEdit ? null : nextStep();
         log[cur][si].done = true; edit = null;
+        ack = { ex: cur, set: si }; navigator.vibrate?.(15);
+        clearTimeout(phone._ack); phone._ack = setTimeout(() => {   // after a beat, the button goes back to Done
+          ack = null; if (!phone.isConnected) return;
+          const b = phone.querySelector(".logset.ack"); if (b) { b.classList.remove("ack"); b.removeAttribute("aria-live"); b.textContent = "Done"; }
+          phone.querySelectorAll(".checks i.pop, .kicker.flip").forEach(el => el.classList.remove("pop", "flip"));
+        }, 1100);
         if (nx) cur = nx.ex;            // pairs and circuits: hop to the other move for its next set
         else if (!wasEdit && log.every(l => l.every(x => x.done))) return render();
       }
