@@ -57,7 +57,8 @@
 
   header { display: flex; justify-content: space-between; align-items: baseline; }
   .date { font: 500 13px var(--mono); color: var(--ink-2); letter-spacing: .02em; }
-  .wordmark { font: 600 13px var(--sans); letter-spacing: .24em; color: var(--ink-3); }
+  .wordmark { color: var(--ink-3); line-height: 0; }
+  .wordmark svg { height: 17px; width: auto; display: block; }   /* script wordmark (Figma 294:41), quiet grey signature */
 
   .ledger { margin-top: 12px; display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
   .ledger span { font: 400 11px var(--mono); color: var(--ink-3); }
@@ -339,6 +340,17 @@
   .finstats div { background: var(--surface); border-radius: 14px; padding: 12px; }
   .finstats b { display: block; font: 600 26px/1 var(--sans); font-variant-numeric: tabular-nums; }
   .finstats span { display: block; margin-top: 6px; font: 400 12px var(--sans); color: var(--ink-2); }
+  /* the logo's swoosh as the "done" mark: draws itself under the title, leaning like the wordmark */
+  .wrapup .swoosh { width: 220px; height: 32px; margin-top: 8px; overflow: visible; }
+  .wrapup .swoosh path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 240; stroke-dashoffset: 240; animation: swoosh .7s cubic-bezier(.3,.7,.2,1) .25s forwards; }
+  @keyframes swoosh { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .wrapup .swoosh path { animation: none; stroke-dashoffset: 0; } }
+  /* launch: the wordmark wipes in along its lean, then hands over to Home (?app only) */
+  .splash { position: fixed; inset: 0; z-index: 100; background: #0A090B; display: grid; place-items: center; color: var(--ink); animation: splashout .35s ease 1.25s forwards; }
+  .splash svg { width: min(62vw, 260px); height: auto; clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); animation: wipe .8s cubic-bezier(.5,0,.2,1) .15s forwards; }
+  @keyframes wipe { to { clip-path: polygon(0 0, 120% 0, 100% 100%, -20% 100%); } }
+  @keyframes splashout { to { opacity: 0; visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { .splash { display: none; } }
   .wrapup .toward { margin-top: 28px; font: 500 17px/1.4 var(--sans); }
   .wrapup .goal { margin-top: 10px; }
   .wrapup .grow { flex: 1; }
@@ -393,7 +405,8 @@
   body.app .app-reset { position: fixed; right: 12px; bottom: 12px; width: 32px; height: 32px; border-radius: 16px; background: #1E1C20; color: var(--ink-3); text-align: center; font-size: 16px; opacity: .6; z-index: 50; }
   @media (max-width: 500px) {
     body.app .phone { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
-    body.app .app-reset { bottom: auto; top: calc(env(safe-area-inset-top) + 8px); }
+    body.app .app-reset { display: none; }                /* on a phone: tap the wordmark to start over */
+    body.app .status { visibility: hidden; height: max(env(safe-area-inset-top), 24px); padding: 0; }   /* the real status bar shows through */
   }
 </style>
 </head>
@@ -418,6 +431,7 @@
 <p class="caption">One colour, Might yellow #FFE358 on ink. Brightness = how recently a muscle worked. Days-since numeral is the second cue.<br>Demos are stand-in SVG loops; the working limb glows in the same colour. Tap muscles, rows and exercises.</p>
 
 <script src="musclemap-male.js"></script>
+<script src="might-logo.js"></script>
 <script type="module">
 import { MOVES, mount, start, phase } from "./motion/might-motion.js?v=15";
 /* ---------- data ---------- */
@@ -544,7 +558,7 @@ function homeHTML(day = "lift", v = {}) {
   <div class="status"><span>9:41</span><span>●●●</span></div>
   <div class="screen">
     ${LIVE ? `<button class="live">${LIVE.kind === "run" ? "Run" : "Workout"} in progress<b>Resume</b></button>` : ""}
-    <header><span class="date">${v.date || "MON 19 OCT"}</span><span class="wordmark">MIGHT</span></header>
+    <header><span class="date">${v.date || "MON 19 OCT"}</span><span class="wordmark">${MIGHT_LOGO.svg()}</span></header>
     ${goalLine(v.done ?? GOAL.done, v.week).replace(/<i [^>]*><\/i>/, "")}
     ${weekStrip(v.strip || ["today", "", "", "", "", "", ""])}
     <div class="bodymap">
@@ -779,6 +793,7 @@ function mountFinish(phone, s) {
     <div class="wrapup">
       <span class="k2">SESSION DONE</span>
       <h1>${s.title} done</h1>
+      <svg class="swoosh" viewBox="0 0 240 34" aria-hidden="true"><path d="M5 29 C 70 25, 150 15, 235 5"/></svg>
       <div class="finstats">${s.stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
       <p class="toward">That's session ${n} of ${goalTotal()} toward ${goalLabel()}.</p>
       ${goalLine(n)}
@@ -1071,10 +1086,12 @@ const DEMO_ANS = { goal: "race", dist: "10K", aim: "finish", ...PERSONA };
 const APP = location.search.includes("app") || "app" in document.documentElement.dataset;
 if (APP) {                                              // ?app = one full-screen phone to try on a real phone (?app&first starts at the questions)
   document.body.className = "app";
-  document.body.innerHTML = `<div class="phone home" id="p1"></div><button class="app-reset" title="Start over">↺</button>`;
+  document.body.innerHTML = `<div class="phone home" id="p1"></div><button class="app-reset" title="Start over">↺</button><div class="splash">${MIGHT_LOGO.svg()}</div>`;
+  setTimeout(() => document.querySelector(".splash")?.remove(), 1800);
   const ph = document.getElementById("p1");
   if (location.search.includes("first")) mountOnboarding(ph, {}); else mountHome(ph);
   document.querySelector(".app-reset").onclick = () => location.reload();
+  document.addEventListener("click", e => { if (e.target.closest(".wordmark")) location.reload(); });
   start();
   throw "app";                                          // stop: skip the boards below
 }
