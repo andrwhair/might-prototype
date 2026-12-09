@@ -178,6 +178,8 @@
   .opt span { display: block; margin-top: 2px; font: 400 13px var(--sans); color: var(--ink-2); }
   .besttime { margin-top: 24px; width: 100%; height: 64px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); border: 0; color: var(--ink); font: 600 28px var(--mono); text-align: center; }
   .besttime::placeholder { color: var(--ink-3); }
+  nav [data-tab] { cursor: pointer; }
+  .you .opt span { margin: 0 0 2px; }
   .ob .skip { margin-top: 12px; width: 100%; height: 44px; color: var(--ink-2); font: 500 15px var(--sans); text-align: center; }
   .opt:hover, .tile:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
   /* answers reverse on hover/press, like the current workout row (Andrew, 2026-12-07) */
@@ -405,7 +407,7 @@
   body.app .app-reset { position: fixed; right: 12px; bottom: 12px; width: 32px; height: 32px; border-radius: 16px; background: #1E1C20; color: var(--ink-3); text-align: center; font-size: 16px; opacity: .6; z-index: 50; }
   @media (max-width: 500px) {
     body.app .phone { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
-    body.app .app-reset { display: none; }                /* on a phone: tap the wordmark to start over */
+    body.app .app-reset { display: none; }                /* on a phone: You > Start over */
     body.app .status { visibility: hidden; height: max(env(safe-area-inset-top), 24px); padding: 0; }   /* the real status bar shows through */
   }
 </style>
@@ -574,7 +576,7 @@ function homeHTML(day = "lift", v = {}) {
       ${c.rest ? `<button class="restlink">${c.rest}</button>` : `<button class="start">${c.start}</button>`}
     </section>
   </div>
-  <nav><span class="on">Today</span><span>Plan</span><span>History</span><span>You</span></nav>
+  <nav><span class="on">Today</span><span>Plan</span><span>History</span><span data-tab="you">You</span></nav>
   <div class="scrim"></div>
   <div class="sheet" role="dialog" aria-label="Muscle exercises"></div>`;
 }
@@ -619,6 +621,7 @@ function mountHome(phone, initial, day = "lift") {
     if (mus) return openSheet(phone, mus.dataset.m);
     if (e.target.closest(".sheet-back")) return openSheet(phone, phone.dataset.muscle);
     if (e.target.closest(".close, .scrim")) return closeSheet(phone);
+    if (e.target.closest("[data-tab=you]")) return mountYou(fresh(phone.id));
     if (e.target.closest(".live")) { const n = LIVE.node; LIVE = null; return phone.replaceWith(n); }
     if (e.target.closest(".start")) { LIVE = null; return launch(phone.id, day === "run" && GOALS[GOAL.key].run ? "run" : "lift"); }
   });
@@ -956,17 +959,41 @@ function mountOnboarding(phone, init = {}) {
       const v = phone.querySelector(".besttime").value.trim();
       ans.best = e.target.closest(".go") && /^\d{1,2}(:\d{2}){1,2}$/.test(v) ? v : undefined; step++; return render(); }
     if (e.target.closest(".go")) {
-      const r = buildPlan({ ...ans, focus: GOALS[ans.goal].focus }), G = GOALS[ans.goal];
-      PERSONA = { exp: ans.exp, gear: ans.gear };
-      GOAL = { key: ans.goal, dist: ans.dist, aim: ans.dist === "mile" ? "faster" : ans.aim, best: ans.best, perWeek: G.perWeek, weeks: 8, done: 0 };
-      PLAN = r.plan; TODAY = new Set(r.f.groups);
-      CARD = { title: r.f.name, meta: `${r.plan.length} moves · ~${r.mins} min`, why: `For ${goalLabel()}: ${G.why}.`, start: `Start ${r.f.name.toLowerCase()}` };
-      RUN.why = `For ${goalLabel()}: an easy run builds your base.`;
+      const r = applyAnswers(ans);
+      if (typeof APP !== "undefined" && APP) try { localStorage.setItem("might.ans", JSON.stringify(ans)); } catch (_) {}
       remountAll(r.f.groups[0]);
       launch(phone.id, "lift");      // first run: straight into the workout; the finish screen, then Home
     }
   });
   render();
+}
+let ANS = { goal: "race", dist: "10K", aim: "finish", exp: "some", gear: "gym" };
+function applyAnswers(ans) {          // the answers set the goal, persona and day-one plan
+  const r = buildPlan({ ...ans, focus: GOALS[ans.goal].focus }), G = GOALS[ans.goal];
+  ANS = { ...ans };
+  PERSONA = { exp: ans.exp, gear: ans.gear };
+  GOAL = { key: ans.goal, dist: ans.dist, aim: ans.dist === "mile" ? "faster" : ans.aim, best: ans.best, perWeek: G.perWeek, weeks: 8, done: 0 };
+  PLAN = r.plan; TODAY = new Set(r.f.groups);
+  CARD = { title: r.f.name, meta: `${r.plan.length} moves · ~${r.mins} min`, why: `For ${goalLabel()}: ${G.why}.`, start: `Start ${r.f.name.toLowerCase()}` };
+  RUN.why = `For ${goalLabel()}: an easy run builds your base.`;
+  return r;
+}
+/* You tab: your answers, each one tappable to change it; Start over clears them */
+function mountYou(phone) {
+  const lab = key => (Q.find(q => q.key === key).opts.find(o => o[0] === ANS[key]) || [, "—"])[1];
+  const gl = goalLabel(), rows = [["goal", "Training for", gl[0].toUpperCase() + gl.slice(1)], ["exp", "Lifting", lab("exp")], ["gear", "Training with", lab("gear")]];
+  phone.innerHTML = `<div class="status"><span>9:41</span><span>●●●</span></div>
+    <div class="ob you"><div class="ob-top"><button class="back on">‹ Today</button><span></span><span style="width:40px"></span></div>
+      <h1>You</h1><p class="sub">Your answers shape every workout. Tap one to change it.</p>
+      <div class="opts">${rows.map(([k, label, val]) => `<button class="opt" data-k="${k}"><span>${label}</span><b>${val}</b></button>`).join("")}</div>
+      <button class="skip startover">Start over</button></div>
+    <nav><span data-tab="today">Today</span><span>Plan</span><span>History</span><span class="on">You</span></nav>`;
+  phone.addEventListener("click", e => {
+    const row = e.target.closest("[data-k]");
+    if (row) { const qs = Q.filter(q => !q.when || q.when(ANS)); return mountOnboarding(fresh(phone.id), { ans: ANS, step: qs.findIndex(q => q.key === row.dataset.k) }); }
+    if (e.target.closest(".back, [data-tab=today]")) return mountHome(fresh(phone.id));
+    if (e.target.closest(".startover")) { try { localStorage.removeItem("might.ans"); } catch (_) {} return mountOnboarding(fresh(phone.id), {}); }
+  });
 }
 /* ---------- A week with MIGHT: a scripted week, honest to the budget rules ----------
    Running 10K = 2 lifts + 3 runs. The long run is on Saturday by default; everything else floats around it. */
@@ -1089,9 +1116,10 @@ if (APP) {                                              // ?app = one full-scree
   document.body.innerHTML = `<div class="phone home" id="p1"></div><button class="app-reset" title="Start over">↺</button><div class="splash">${MIGHT_LOGO.svg()}</div>`;
   setTimeout(() => document.querySelector(".splash")?.remove(), 1800);
   const ph = document.getElementById("p1");
-  if (location.search.includes("first")) mountOnboarding(ph, {}); else mountHome(ph);
+  let saved = null; try { saved = JSON.parse(localStorage.getItem("might.ans")); } catch (_) {}
+  if (location.search.includes("first") || !saved || !GOALS[saved.goal]) mountOnboarding(ph, {});   // first open: the questions
+  else { applyAnswers(saved); mountHome(ph); }                                                         // after that: Home; change answers under You
   document.querySelector(".app-reset").onclick = () => location.reload();
-  document.addEventListener("click", e => { if (e.target.closest(".wordmark")) location.reload(); });
   start();
   throw "app";                                          // stop: skip the boards below
 }
