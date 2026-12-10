@@ -355,9 +355,10 @@
   .finstats b { display: block; font: 600 26px/1 var(--sans); font-variant-numeric: tabular-nums; }
   .finstats span { display: block; margin-top: 6px; font: 400 12px var(--sans); color: var(--ink-2); }
   /* the wordmark signs off the workout: wipes in along its lean, like the launch splash (Andrew, 2026-12-10) */
-  .wrapup .finlogo + .k2 { margin-top: 18px; }
-  .wrapup .finlogo { display: block; margin-top: 40px; line-height: 0; color: var(--accent); }
-  .wrapup .finlogo svg { height: 26px; width: auto; clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); animation: wipe .7s cubic-bezier(.5,0,.2,1) .25s forwards; }
+  .wrapup .finhead { margin-top: 40px; display: flex; align-items: center; justify-content: space-between; }
+  .wrapup .finhead .k2 { margin-top: 0; }
+  .wrapup .finlogo { display: block; line-height: 0; color: var(--accent); }
+  .wrapup .finlogo svg { height: 17px; width: auto; clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); animation: wipe .7s cubic-bezier(.5,0,.2,1) .25s forwards; }
   @media (prefers-reduced-motion: reduce) { .wrapup .finlogo svg { animation: none; clip-path: none; } }
   /* launch: the wordmark wipes in along its lean, then hands over to Home (?app only) */
   .splash { position: fixed; inset: 0; z-index: 100; background: #0A090B; display: grid; place-items: center; color: var(--ink); animation: splashout .35s ease 1.25s forwards; }
@@ -426,9 +427,6 @@
   /* restart menu: two-finger long press anywhere (or the ↺ button on a computer) */
   .restart { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
   .restart .box { width: min(100%, 430px); background: var(--surface); border-radius: 20px 20px 0 0; padding: 22px 20px calc(16px + env(safe-area-inset-bottom)); }
-  .restart .rhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .restart .rlogo { display: block; line-height: 0; color: var(--accent); }
-  .restart .rlogo svg { height: 22px; width: auto; }
   .restart h2 { font: 600 20px var(--sans); }
   .restart p { margin-top: 4px; font: 400 14px var(--sans); color: var(--ink-2); }
   .restart button { display: block; width: 100%; height: 52px; border-radius: 16px; margin-top: 10px; font: 600 17px var(--sans); text-align: center; }
@@ -834,8 +832,7 @@ function mountFinish(phone, s) {
   const n = GOAL.done + 1;
   phone.innerHTML = `<div class="status"><span>9:41</span><span>●●●</span></div>
     <div class="wrapup">
-      <span class="finlogo">${MIGHT_LOGO.svg()}</span>
-      <span class="k2">SESSION DONE</span>
+      <div class="finhead"><span class="k2">SESSION DONE</span><span class="finlogo">${MIGHT_LOGO.svg()}</span></div>
       <h1>${s.title} done</h1>
       <div class="finstats">${s.stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
       <p class="toward">That's session ${n} of ${goalTotal()} toward ${goalLabel()}.</p>
@@ -1163,7 +1160,7 @@ if (APP) {                                              // ?app = one full-scree
   function restartMenu() {
     if (document.querySelector(".restart")) return;
     const m = document.createElement("div"); m.className = "restart";
-    m.innerHTML = `<div class="box" role="dialog" aria-label="Restart"><div class="rhead"><h2>Restart MIGHT?</h2><span class="rlogo">${MIGHT_LOGO.svg()}</span></div><p>${localStorage.getItem("might.ans") ? "Restart goes back to Home and keeps your answers." : "Restart goes back to the first question."}</p>
+    m.innerHTML = `<div class="box" role="dialog" aria-label="Restart"><h2>Restart MIGHT?</h2><p>${localStorage.getItem("might.ans") ? "Restart goes back to Home and keeps your answers." : "Restart goes back to the first question."}</p>
       <button class="yes">Restart</button><button class="over">Start over with the questions</button><button class="no">Cancel</button></div>`;
     m.onclick = e => {
       if (e.target.closest(".yes")) return home();
