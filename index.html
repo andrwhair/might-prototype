@@ -174,6 +174,7 @@
   .ob .sub { margin-top: 8px; font: 400 15px/1.45 var(--sans); color: var(--ink-2); }
   .opts { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
   .opt { border-radius: 16px; background: var(--surface); padding: 16px 18px; box-shadow: inset 0 0 0 1px var(--line); }
+  .opt.was, .tile.was { box-shadow: inset 0 0 0 2px var(--accent); }   /* your saved answer: a yellow ring, never a fill */
   .opt b { display: block; font: 600 19px var(--sans); }
   .opt span { display: block; margin-top: 2px; font: 400 13px var(--sans); color: var(--ink-2); }
   .besttime { margin-top: 24px; width: 100%; height: 64px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); border: 0; color: var(--ink); font: 600 28px var(--mono); text-align: center; }
@@ -964,8 +965,8 @@ function mountOnboarding(phone, init = {}) {
       body = `<h1>${q.title}</h1><p class="sub">${q.sub}</p>` + (q.input
         ? `<input class="besttime" inputmode="numeric" placeholder="${ans.dist === "mile" ? "8:30" : ans.dist === "5K" ? "28:00" : ans.dist === "10K" ? "58:00" : "2:10:00"}" aria-label="Best time, minutes and seconds" value="${ans.best || ""}"><button class="go">Continue</button><button class="skip">Skip</button>`
         : q.tiles
-        ? `<div class="tiles">${q.opts.map(([v, label], i) => `<button class="tile${i === q.opts.length - 1 ? " wide" : ""}" data-v="${v}">${icon(v)}<b>${label}</b></button>`).join("")}</div>`
-        : `<div class="opts">${q.opts.map(([v, label, sub]) => `<button class="opt" data-v="${v}"><b>${label}</b><span>${sub}</span></button>`).join("")}</div>`);
+        ? `<div class="tiles">${q.opts.map(([v, label], i) => `<button class="tile${i === q.opts.length - 1 ? " wide" : ""}${ans[q.key] === v ? " was" : ""}" data-v="${v}">${icon(v)}<b>${label}</b></button>`).join("")}</div>`
+        : `<div class="opts">${q.opts.map(([v, label, sub]) => `<button class="opt${ans[q.key] === v ? " was" : ""}" data-v="${v}"${ans[q.key] === v ? ' aria-current="true"' : ""}><b>${label}</b><span>${sub}</span></button>`).join("")}</div>`);
     } else {
       const r = buildPlan({ ...ans, focus: GOALS[ans.goal].focus }), G = GOALS[ans.goal], label = goalLabel({ key: ans.goal, dist: ans.dist, aim: ans.aim });
       body = `<span class="kicker" style="margin-top:22px">TRAINING FOR ${label.toUpperCase()}</span>
@@ -1154,14 +1155,14 @@ if (APP) {                                              // ?app = one full-scree
   setTimeout(() => document.querySelector(".splash")?.remove(), 1800);
   const ph = document.getElementById("p1");
   let saved = null; try { saved = JSON.parse(localStorage.getItem("might.ans")); } catch (_) {}
-  if (location.search.includes("first") || !saved || !GOALS[saved.goal]) mountOnboarding(ph, {});   // first open: the questions
-  else { applyAnswers(saved); mountHome(ph); }                                                         // after that: Home; change answers under You
+  // every launch starts at the questions (Andrew, 2026-12-10); saved answers come pre-picked so tapping through is quick
+  mountOnboarding(ph, (saved && GOALS[saved.goal] && !location.search.includes("first")) ? { ans: saved } : {});
   const home = () => location.replace(location.pathname + (location.search.includes("app") ? "?app" : ""));
   function restartMenu() {
     if (document.querySelector(".restart")) return;
     const m = document.createElement("div"); m.className = "restart";
-    m.innerHTML = `<div class="box" role="dialog" aria-label="Restart"><h2>Restart MIGHT?</h2><p>${localStorage.getItem("might.ans") ? "Restart goes back to Home and keeps your answers." : "Restart goes back to the first question."}</p>
-      <button class="yes">Restart</button><button class="over">Start over with the questions</button><button class="no">Cancel</button></div>`;
+    m.innerHTML = `<div class="box" role="dialog" aria-label="Restart"><h2>Restart MIGHT?</h2><p>${localStorage.getItem("might.ans") ? "Restart goes back to the first question, with your answers picked." : "Restart goes back to the first question."}</p>
+      <button class="yes">Restart</button><button class="over">Clear my answers and restart</button><button class="no">Cancel</button></div>`;
     m.onclick = e => {
       if (e.target.closest(".yes")) return home();
       if (e.target.closest(".over")) { try { localStorage.removeItem("might.ans"); } catch (_) {} return home(); }
