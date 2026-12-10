@@ -354,11 +354,10 @@
   .finstats div { background: var(--surface); border-radius: 14px; padding: 12px; }
   .finstats b { display: block; font: 600 26px/1 var(--sans); font-variant-numeric: tabular-nums; }
   .finstats span { display: block; margin-top: 6px; font: 400 12px var(--sans); color: var(--ink-2); }
-  /* the logo's swoosh as the "done" mark: draws itself under the title, leaning like the wordmark */
-  .wrapup .swoosh { width: 220px; height: 32px; margin-top: 8px; overflow: visible; }
-  .wrapup .swoosh path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 240; stroke-dashoffset: 240; animation: swoosh .7s cubic-bezier(.3,.7,.2,1) .25s forwards; }
-  @keyframes swoosh { to { stroke-dashoffset: 0; } }
-  @media (prefers-reduced-motion: reduce) { .wrapup .swoosh path { animation: none; stroke-dashoffset: 0; } }
+  /* the wordmark signs off the workout: wipes in along its lean, like the launch splash (Andrew, 2026-12-10) */
+  .wrapup .finlogo { display: block; margin-top: 14px; line-height: 0; color: var(--accent); }
+  .wrapup .finlogo svg { height: 34px; width: auto; clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); animation: wipe .7s cubic-bezier(.5,0,.2,1) .25s forwards; }
+  @media (prefers-reduced-motion: reduce) { .wrapup .finlogo svg { animation: none; clip-path: none; } }
   /* launch: the wordmark wipes in along its lean, then hands over to Home (?app only) */
   .splash { position: fixed; inset: 0; z-index: 100; background: #0A090B; display: grid; place-items: center; color: var(--ink); animation: splashout .35s ease 1.25s forwards; }
   .splash svg { width: min(62vw, 260px); height: auto; clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); animation: wipe .8s cubic-bezier(.5,0,.2,1) .15s forwards; }
@@ -426,6 +425,8 @@
   /* restart menu: two-finger long press anywhere (or the ↺ button on a computer) */
   .restart { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
   .restart .box { width: min(100%, 430px); background: var(--surface); border-radius: 20px 20px 0 0; padding: 22px 20px calc(16px + env(safe-area-inset-bottom)); }
+  .restart .rlogo { display: block; line-height: 0; color: var(--accent); margin-bottom: 14px; }
+  .restart .rlogo svg { height: 22px; width: auto; }
   .restart h2 { font: 600 20px var(--sans); }
   .restart p { margin-top: 4px; font: 400 14px var(--sans); color: var(--ink-2); }
   .restart button { display: block; width: 100%; height: 52px; border-radius: 16px; margin-top: 10px; font: 600 17px var(--sans); text-align: center; }
@@ -833,7 +834,7 @@ function mountFinish(phone, s) {
     <div class="wrapup">
       <span class="k2">SESSION DONE</span>
       <h1>${s.title} done</h1>
-      <svg class="swoosh" viewBox="0 0 240 34" aria-hidden="true"><path d="M5 29 C 70 25, 150 15, 235 5"/></svg>
+      <span class="finlogo">${MIGHT_LOGO.svg()}</span>
       <div class="finstats">${s.stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
       <p class="toward">That's session ${n} of ${goalTotal()} toward ${goalLabel()}.</p>
       ${goalLine(n)}
@@ -1160,7 +1161,7 @@ if (APP) {                                              // ?app = one full-scree
   function restartMenu() {
     if (document.querySelector(".restart")) return;
     const m = document.createElement("div"); m.className = "restart";
-    m.innerHTML = `<div class="box" role="dialog" aria-label="Restart"><h2>Restart MIGHT?</h2><p>${localStorage.getItem("might.ans") ? "Restart goes back to Home and keeps your answers." : "Restart goes back to the first question."}</p>
+    m.innerHTML = `<div class="box" role="dialog" aria-label="Restart"><span class="rlogo">${MIGHT_LOGO.svg()}</span><h2>Restart MIGHT?</h2><p>${localStorage.getItem("might.ans") ? "Restart goes back to Home and keeps your answers." : "Restart goes back to the first question."}</p>
       <button class="yes">Restart</button><button class="over">Start over with the questions</button><button class="no">Cancel</button></div>`;
     m.onclick = e => {
       if (e.target.closest(".yes")) return home();

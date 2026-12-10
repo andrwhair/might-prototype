@@ -1,5 +1,5 @@
 // Network first, cache fallback: updates show on next open, works offline after one visit.
-const C = "might-1796912312";
+const C = "might-1796912979";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
