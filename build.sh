@@ -6,6 +6,7 @@ SRC=~/dev/growth/.mockups
 cp "$SRC/musclemap-male.js" "$SRC/might-logo.js" .
 cp ~/dev/growth/motion/might-motion.js ~/dev/growth/motion/moves.js motion/
 sed -e 's|<html lang="en">|<html lang="en" data-app>|' -e '/FIGMA-CAPTURE/d' "$SRC/ember-home-today.html" > index.html
+sed -e '/FIGMA-CAPTURE/d' "$SRC/ember-home-today.html" > boards.html   # every screen at once, for review
 python3 - <<'PY'
 s = open('index.html').read()
 s = s.replace('<title>MIGHT · Body map + demos</title>', '<title>MIGHT</title>\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="icon" href="icon-192.png">', 1)

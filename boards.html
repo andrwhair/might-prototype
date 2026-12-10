@@ -1,0 +1,1302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIGHT · Body map + demos</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MIGHT">
+<meta name="theme-color" content="#0A090B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --base: #121014;
+    --surface: #1B181E;
+    --raise: #221F25;
+    --line: #2A2D33;
+    --body: #3A3F47;
+    --ink: #FAF8F2;
+    --ink-2: #A3A7AD;
+    --ink-3: #6E737A;
+    --accent: #FFE358;   /* the one colour: Might yellow, always with ink on it */
+
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  body {
+    background: #0A090B; min-height: 100vh; padding: 32px 16px;
+    font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; }
+  .col { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .label { font: 500 11px var(--mono); letter-spacing: .14em; color: var(--ink-3); text-transform: uppercase; }
+
+  .phone {
+    width: 390px; height: 844px; background: var(--base);
+    border-radius: 48px; overflow: hidden; position: relative;
+    box-shadow: 0 0 0 10px #1E1C20, 0 30px 80px rgba(0,0,0,.6);
+    display: flex; flex-direction: column;
+  }
+  .status { height: 50px; padding: 16px 32px 0; display: flex; justify-content: space-between; font: 600 15px var(--sans); flex: none; }
+  .screen { flex: 1; overflow: hidden; padding: 6px 20px 0; }
+  nav {
+    height: 82px; border-top: 1px solid var(--line); flex: none;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding-top: 12px; text-align: center; font: 500 12px var(--sans); color: var(--ink-3);
+  }
+  nav .on { color: var(--ink); }
+
+  header { display: flex; justify-content: space-between; align-items: baseline; }
+  .date { font: 500 13px var(--mono); color: var(--ink-2); letter-spacing: .02em; }
+  .wordmark { color: var(--ink-3); line-height: 0; }
+  .wordmark svg { height: 17px; width: auto; display: block; }   /* script wordmark (Figma 294:41), quiet grey signature */
+
+  .ledger { margin-top: 12px; display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+  .ledger span { font: 400 11px var(--mono); color: var(--ink-3); }
+  .ledger i { display: block; width: 8px; height: 8px; border-radius: 50%; margin: 6px auto 0; background: var(--line); }
+  .ledger .on i { background: var(--accent); }
+  .ledger .today span { color: var(--ink); }
+  .ledger .today i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); }
+
+  /* body map */
+  .bodymap { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .fig { text-align: center; }
+  .fig svg { height: 240px; width: auto; display: block; margin: 0 auto; }
+  .fig .label { display: block; margin-top: 2px; }
+  .m { fill: color-mix(in oklab, var(--accent) var(--g, 0%), var(--body)); cursor: pointer; transition: filter .15s; }
+  .m:hover { filter: brightness(1.25); }
+  .fig path.m.sel { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: none; }
+  .n { fill: var(--body); }
+  .sil { fill: var(--body); }
+  .fig path { vector-effect: non-scaling-stroke; stroke: #0D0B0F; stroke-width: 1; stroke-linejoin: round; }
+  .fig path.hair { fill: #26232A; }
+  .fig .bodyfill path { fill: #2B2F36; stroke: #2B2F36; stroke-width: 6; pointer-events: none; }
+
+  /* ?focusopts board: one job per screen (2026-12-07) */
+  .optset { width: 100%; }
+  .optset > .row { flex-wrap: nowrap; }
+  .optset > h2 { font: 600 20px var(--sans); color: var(--ink); margin: 0 0 4px 0; text-align: center; }
+  .optset > p.lead { font: 400 13px var(--sans); color: var(--ink-3); margin: 0 0 22px; text-align: center; }
+  .optset + .optset { margin-top: 60px; }
+  .fo-more { display: flex; justify-content: space-between; width: 100%; padding: 12px 0; font: 400 13px var(--sans); color: var(--ink-3); }
+  .fo-chev { margin-left: auto; color: var(--ink-3); font: 400 20px var(--sans); }
+  .fo-big .stage svg.demo { height: 300px; }
+  .fo-pager { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font: 500 11px var(--mono); letter-spacing: .12em; color: var(--ink-3); }
+  .fo-pager b { font: 400 22px var(--sans); color: var(--ink); }
+  .fo-dots { display: flex; gap: 6px; justify-content: center; margin-top: 10px; }
+  .fo-dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--line); }
+  .fo-dots i.on { background: var(--accent); width: 16px; }
+  .fo-tag { display: inline-block; margin-top: 8px; font: 500 10px var(--mono); letter-spacing: .1em; color: var(--accent); }
+  .fo-chip { position: absolute; top: 10px; left: 12px; font: 500 10px var(--mono); letter-spacing: .12em; color: var(--ink); background: var(--base); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
+  .fo-back { margin-top: 12px; width: 100%; padding: 12px; border-radius: 14px; background: var(--accent); color: var(--base); font: 600 15px var(--sans); }
+  .fo-alt { margin-top: 8px; width: 100%; padding: 8px; font: 500 13px var(--sans); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+  .list li.row.fo-peek { box-shadow: inset 0 0 0 1.5px var(--ink-2); border-radius: 14px; margin: 2px -10px; padding: 0 12px 0 10px; border-top-color: transparent; }
+  .list li.fo-open { display: block; padding: 6px 0 12px; }
+  .list li.fo-open svg.fo-inline { width: 100%; height: 140px; display: block; background: var(--surface); border-radius: 14px; }
+  .list li.fo-open p { font: 400 12px var(--sans); color: var(--ink-3); margin-top: 6px; }
+  /* ?homeopts board */
+  .hopt1 .fig svg, .hopt3 .fig svg { height: 290px; }
+  .hopt2 .fig svg { height: 270px; }
+  .recap { margin-top: 10px; display: grid; gap: 4px; font: 400 13px var(--sans); color: var(--ink-2); }
+  .recap span { display: flex; justify-content: space-between; gap: 12px; }
+  .home .fig svg { height: 270px; }
+  .recap .rm { font: inherit; color: inherit; padding: 0; }
+  .recap b { font-weight: 500; color: var(--ink); text-align: right; }
+  .groups { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .g { display: flex; align-items: center; gap: 8px; font: 400 13px var(--sans); color: var(--ink-2); padding: 3px 0; width: 100%; }
+  .g i { width: 10px; height: 10px; border-radius: 3px; background: color-mix(in oklab, var(--accent) var(--g), var(--body)); flex: none; }
+  .g b { margin-left: auto; font: 500 12px var(--mono); color: var(--ink-3); }
+  .g.today { color: var(--ink); }
+  .g.today b { color: var(--ink); }
+
+  .today-card { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .kicker { font: 500 11px var(--mono); letter-spacing: .14em; color: var(--accent); }
+  .today-head { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; }
+  .today-head h1 { font: 600 26px var(--sans); letter-spacing: -.02em; }
+  .meta { font: 400 13px var(--mono); color: var(--ink-2); }
+  .why { margin-top: 4px; font: 400 14px/1.45 var(--sans); color: var(--ink-2); }
+  .start {
+    margin-top: 12px; width: 100%; height: 52px; border-radius: 16px; text-align: center;
+    background: var(--accent); color: var(--base); font: 600 17px var(--sans);
+  }
+
+  /* lift | run switch on the Today card */
+  .today-top { display: flex; align-items: center; justify-content: space-between; }
+  .mode { display: flex; background: var(--surface); border-radius: 999px; padding: 2px; box-shadow: inset 0 0 0 1px var(--line); }
+  .mode button { font: 500 11px var(--mono); letter-spacing: .12em; color: var(--ink-3); padding: 5px 12px; border-radius: 999px; text-align: center; }
+  .mode button.on { background: var(--raise); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-3); }
+  .today-head .thumb { margin-left: auto; line-height: 0; }
+  .today-head .thumb svg { width: 44px; height: 44px; background: var(--surface); border-radius: 11px; }
+
+  /* run screen */
+  .run .stage svg.demo { height: 210px; }
+  /* full-page run: numbers first, the runner small in the corner */
+  .rf { flex: 1; display: flex; flex-direction: column; padding: 0 24px 28px; min-height: 0; }
+  .rf header { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .rf header .mini { line-height: 0; }
+  .rf header .mini svg { width: 52px; height: 52px; background: var(--surface); border-radius: 13px; }
+  .rf .stat { text-align: center; }
+  .rf .stat b { display: block; font: 600 88px/1 var(--sans); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .rf .stat.md b { font-size: 64px; }
+  .rf .stat span { display: block; margin-top: 8px; font: 500 15px var(--sans); color: var(--ink-2); }
+  .rf .stats { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; }
+  .rf .bar { margin-top: 0; }
+  .rf .barlabel { display: flex; justify-content: space-between; margin-top: 8px; font: 400 12px var(--mono); color: var(--ink-3); }
+  .rf .pausebtn { margin-top: 22px; width: 100%; height: 58px; border-radius: 999px; background: var(--accent); color: var(--base); font: 600 18px var(--sans); text-align: center; }
+  .rf .finish { margin-top: 10px; width: 100%; text-align: center; font: 500 14px var(--sans); color: var(--ink-2); padding: 6px; }
+  .clock { margin-top: 14px; text-align: center; }
+  .clock b { display: block; font: 500 64px/1 var(--mono); letter-spacing: -.03em; }
+  .clock small { display: block; margin-top: 6px; font: 400 12px var(--mono); color: var(--ink-2); }
+  .bar { height: 6px; background: var(--surface); border-radius: 3px; margin-top: 12px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+  .runbtns { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 14px; }
+  .runbtns .doneset { margin-top: 0; }
+  .ghost { height: 50px; border-radius: 16px; text-align: center; box-shadow: inset 0 0 0 1px var(--line); font: 600 17px var(--sans); color: var(--ink); }
+
+  /* onboarding */
+  .ob { flex: 1; display: flex; flex-direction: column; padding: 8px 20px 24px; min-height: 0; }
+  .ob-top { display: flex; align-items: center; justify-content: space-between; height: 28px; }
+  .ob-top .back { font: 500 15px var(--sans); color: var(--ink-2); visibility: hidden; }
+  .ob-top .back.on { visibility: visible; }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 22px; height: 4px; border-radius: 2px; background: var(--line); }
+  .dots i.on { background: var(--accent); }
+  .ob h1 { margin-top: 28px; font: 600 28px/1.15 var(--sans); letter-spacing: -.02em; }
+  .ob .sub { margin-top: 8px; font: 400 15px/1.45 var(--sans); color: var(--ink-2); }
+  .opts { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .opt { border-radius: 16px; background: var(--surface); padding: 16px 18px; box-shadow: inset 0 0 0 1px var(--line); }
+  .opt.was, .tile.was { box-shadow: inset 0 0 0 2px var(--accent); }   /* your saved answer: a yellow ring, never a fill */
+  .opt b { display: block; font: 600 19px var(--sans); }
+  .opt span { display: block; margin-top: 2px; font: 400 13px var(--sans); color: var(--ink-2); }
+  .besttime { margin-top: 24px; width: 100%; height: 64px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); border: 0; color: var(--ink); font: 600 28px var(--mono); text-align: center; }
+  .besttime::placeholder { color: var(--ink-3); }
+  nav [data-tab] { cursor: pointer; }
+  .you .opt span { margin: 0 0 2px; }
+  .ob .skip { margin-top: 12px; width: 100%; height: 44px; color: var(--ink-2); font: 500 15px var(--sans); text-align: center; }
+  /* answers reverse on hover/press, like the current workout row (Andrew, 2026-12-07).
+     Hover only with a mouse: phones keep :hover on the tapped spot, which lit the next screen's answer there. */
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
+    .opt:hover { background: var(--accent); box-shadow: none; color: var(--base); }
+    .opt:hover span { color: rgba(18, 16, 20, .62); }
+  }
+  .opt, .tile { -webkit-tap-highlight-color: transparent; }
+  .opt:focus-visible, .opt:active { background: var(--accent); box-shadow: none; color: var(--base); }
+  .opt:focus-visible span, .opt:active span { color: rgba(18, 16, 20, .62); }
+  .tiles { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { border-radius: 16px; background: var(--surface); padding: 10px 10px 12px; text-align: center; box-shadow: inset 0 0 0 1px var(--line); }
+  .tile.wide { grid-column: span 2; display: flex; align-items: center; gap: 14px; text-align: left; padding: 10px 16px; }
+  .tile svg { width: 100%; height: 96px; display: block; }
+  .tile.wide svg { width: 56px; height: 72px; flex: none; }
+  .tile b { display: block; margin-top: 6px; font: 600 17px var(--sans); }
+  .tile.wide b { margin: 0; }
+  .tile path { vector-effect: non-scaling-stroke; stroke: #0D0B0F; stroke-width: .8; fill: var(--body); }
+  .tile path.lit { fill: var(--accent); }
+  .tile path.hair { fill: #26232A; }
+  .plan { margin-top: 18px; padding: 0; display: flex; flex-direction: column; gap: 2px; overflow: auto; }
+  .plan li { list-style: none; display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .plan svg.demo { width: 46px; height: 46px; background: var(--surface); border-radius: 11px; flex: none; }
+  .plan .nm { font: 500 15px var(--sans); }
+  .plan .rx { font: 400 12px var(--mono); color: var(--ink-2); margin-top: 2px; }
+  .ob .fine { margin-top: 12px; font: 400 12px/1.45 var(--sans); color: var(--ink-3); }
+  .ob .go { margin-top: auto; width: 100%; height: 52px; border-radius: 16px; text-align: center; background: var(--accent); color: var(--base); font: 600 17px var(--sans); }
+  .ob .redo { margin-top: 10px; text-align: center; font: 500 13px var(--sans); color: var(--ink-2); width: 100%; }
+
+  /* muscle sheet */
+  .scrim { position: absolute; inset: 0; background: rgba(8,7,9,.6); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 640px;
+    background: var(--surface); border-radius: 28px 28px 0 0;
+    padding: 10px 20px 24px; transform: translateY(100%); transition: transform .28s cubic-bezier(.2,.8,.2,1);
+    display: flex; flex-direction: column;
+  }
+  .phone.open .scrim { opacity: 1; pointer-events: auto; }
+  .phone.open .sheet { transform: none; }
+  .sheet:not(.movepage) { height: auto; max-height: 640px; }
+  .sheet.movepage { height: calc(100% - 44px); }
+  .sheet.movepage .stage svg.demo { height: 380px; }
+  .sheet.movepage .stage { margin-top: 16px; padding-bottom: 18px; }
+  .sheet-back { font: 600 17px var(--sans); color: var(--ink); }
+  .intoday { display: inline-block; margin-top: 10px; font: 500 10px var(--mono); letter-spacing: .1em; color: var(--accent); }
+  .ex .chev { margin-left: 10px; color: var(--ink-3); font: 400 20px var(--sans); }
+  .ex .pill + .chev { margin-left: 10px; }
+  .ex > div + .chev { margin-left: auto; }
+  .grab { width: 36px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 12px; }
+  .sheet-head { display: flex; align-items: baseline; gap: 10px; }
+  .sheet-head h2 { font: 600 24px var(--sans); letter-spacing: -.02em; }
+  .sheet-head .close { margin-left: auto; font: 500 15px var(--sans); color: var(--ink-2); }
+
+  /* demo stage (shared by sheet + session) */
+  .stage { margin-top: 12px; background: var(--base); border-radius: 20px; padding: 10px 14px 14px; position: relative; }
+  .stage svg.demo { width: 100%; height: 150px; display: block; }
+  .stage .loop { position: absolute; top: 12px; right: 14px; font: 500 10px var(--mono); letter-spacing: .14em; color: var(--ink-3); }
+  .stage h3 { font: 600 19px var(--sans); letter-spacing: -.01em; margin-top: 4px; }
+  .cue { margin-top: 3px; font: 400 14px/1.45 var(--sans); color: var(--ink-2); }
+
+  .list { margin-top: 10px; list-style: none; padding: 0; }
+  .list li + li { border-top: 1px solid var(--line); }
+  .list li.grp { display: flex; justify-content: space-between; padding: 12px 0 4px; border-top: 0; font: 500 10px var(--mono); letter-spacing: .12em; color: var(--ink-3); }
+  .list li.grp span:last-child { letter-spacing: .02em; color: var(--ink-2); }
+  .list li.grp + li { border-top: 0; }
+  .ex { display: flex; align-items: center; gap: 12px; padding: 5px 0; width: 100%; }
+  .ex svg.demo { width: 46px; height: 46px; background: var(--base); border-radius: 11px; flex: none; }
+  .ex .nm { font: 500 15px var(--sans); }
+  .ex .rx { font: 400 12px var(--mono); color: var(--ink-3); margin-top: 2px; }
+  .ex .pill { margin-left: auto; font: 500 10px var(--mono); letter-spacing: .1em; color: var(--accent); }
+  .ex.sel svg.demo { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .ex.sel .nm { color: var(--accent); }
+
+  /* session */
+  .back { font: 500 15px var(--sans); color: var(--ink-2); }
+  .session .stage { background: var(--surface); }
+  .session .stage svg.demo { height: 168px; }
+  .session .stage h3, .session .stage .cue { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* one line each, so nothing below shifts */
+  .session .ex svg.demo { background: var(--surface); }
+  .swaps { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .swaps span { font: 400 12px var(--mono); color: var(--ink-3); margin-right: 2px; }
+  .chip { height: 28px; padding: 0 10px; border-radius: 14px; background: var(--base); font: 500 13px var(--sans); color: var(--ink-2); }
+  .chip:hover { color: var(--ink); }
+  .session .screen { overflow-y: auto; scrollbar-width: none; padding-bottom: 12px; }
+  .session .screen::-webkit-scrollbar { display: none; }
+  .dock { flex: none; padding: 10px 20px 30px; background: var(--base); border-top: 1px solid var(--line); }
+  .dock .setcard { margin-top: 0; }
+  .stage .setcard { margin: 12px -4px 0; padding: 10px 0 0; background: none; border-top: 1px solid var(--line); border-radius: 0; }   /* the set lives inside the current move's card */
+  .stage .step { background: var(--base); }
+  .setcard { margin-top: 10px; background: var(--surface); border-radius: 18px; padding: 12px 14px; }
+  .sethead { display: flex; justify-content: space-between; align-items: baseline; }
+  .sethead .target { font: 400 12px var(--mono); color: var(--ink-2); }
+  .steps { margin-top: 8px; display: flex; align-items: center; gap: 8px; }
+  .steps .step { flex: 1 1 0; min-width: 0; }
+  .stage .step button { width: 32px; height: 32px; }
+  .stage .step b { font-size: 24px; }
+  /* log the set right beside the numbers it confirms: the one solid yellow on screen */
+  .logset { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.9 8.3 7.3 10.6l4.4-5' fill='none' stroke='%23121014' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 30px no-repeat; }
+  .step { display: flex; align-items: center; justify-content: space-between; background: var(--base); border-radius: 14px; padding: 6px; }
+  .step button { width: 36px; height: 36px; border-radius: 10px; background: var(--raise); font: 500 20px var(--sans); color: var(--ink); text-align: center; }
+  .step div { text-align: center; }
+  .step b { display: block; font: 600 26px var(--sans); letter-spacing: -.02em; }
+  .step small { font: 400 10px var(--mono); color: var(--ink-3); }
+  .doneset { margin-top: 10px; width: 100%; height: 50px; border-radius: 16px; text-align: center; background: var(--accent); color: var(--base); font: 600 17px var(--sans); }
+  .done-all .why { margin-top: 4px; }
+  .hint { margin-top: 8px; font: 400 12px var(--sans); color: var(--ink-3); }
+  .ex.fin .nm { color: var(--ink-2); }
+  .ex .thumb { display: block; flex: none; line-height: 0; }
+  .ex.fin { position: relative; }
+  /* one circle per set: empty ring until done, then yellow with a centred check */
+  .checks { flex: none; display: flex; gap: 4px; }   /* right of the row; the current move also shows Done beside them */
+  .pvchip { position: absolute; top: 10px; left: 12px; font: 500 10px var(--mono); letter-spacing: .12em; color: var(--ink); background: var(--base); border: 1px solid var(--line); border-radius: 999px; padding: 4px 9px; }
+  .pvback { margin-top: 12px; width: 100%; padding: 12px; border-radius: 14px; background: var(--accent); color: var(--base); font: 600 15px var(--sans); }
+  .list li.row.peek { box-shadow: inset 0 0 0 1.5px var(--ink-2); border-radius: 14px; margin: 2px -10px; padding: 0 12px 0 10px; border-top-color: transparent; }
+  .list li.row.peek + li { border-top-color: transparent; }
+  .list li.row { display: flex; align-items: center; gap: 10px; }
+  .list li.row .ex { flex: 1; min-width: 0; }
+  .list .logset { position: relative; width: auto; height: 34px; padding: 0 16px; border-radius: 17px; background: var(--accent); color: var(--base); font: 600 14px var(--sans); text-align: center; }
+  .list .logset::after { content: ""; position: absolute; inset: -5px -2px; }   /* keeps a 44px tap target */
+  .list .logset.ack { padding: 0 12px; }
+  .checks i.pop { animation: setpop .45s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes setpop { 0% { transform: scale(.3); } 100% { transform: scale(1); } }
+  .kicker.flip { display: inline-block; animation: setflip .4s ease-out; }
+  @keyframes setflip { 0% { transform: translateY(8px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .checks i.pop, .kicker.flip { animation: none; } }
+  .checks i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .checks i.on { box-shadow: none; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.9 8.3 7.3 10.6l4.4-5' fill='none' stroke='%23121014' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  /* the current move's row is reversed (Andrew, 2026-12-07): yellow row, ink text, ink Done — the one place a whole row is yellow */
+  .list li.row:has(.ex.sel) { background: var(--accent); border-radius: 14px; margin: 2px -10px; padding: 0 12px 0 10px; border-top-color: transparent; }
+  .list li.row:has(.ex.sel) + li { border-top-color: transparent; }
+  .list li.row:has(.ex.sel) .nm { color: var(--base); font-weight: 600; }
+  .list li.row:has(.ex.sel) .rx { color: rgba(18, 16, 20, .62); }
+  .list li.row:has(.ex.sel) svg.demo { box-shadow: none; }
+  .list li.row:has(.ex.sel) .logset { background: var(--base); color: var(--accent); }
+  .list li.row:has(.ex.sel) .checks i { box-shadow: inset 0 0 0 1.5px rgba(18, 16, 20, .35); }
+  .list li.row:has(.ex.sel) .checks i.on { box-shadow: none; background: var(--base) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.9 8.3 7.3 10.6l4.4-5' fill='none' stroke='%23FFE358' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  .phone .sets button { background: var(--surface); }
+  .phone .sets button.now { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--accent); }   /* active set: yellow outline + text, so the Done button stays the only solid yellow */
+  .sets { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; }
+  .sets button, .sets div {
+    height: 46px; border-radius: 12px; background: var(--base);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font: 500 15px var(--mono); color: var(--ink-2);
+  }
+  .sets button small, .sets div small { font: 400 10px var(--mono); color: var(--ink-3); }
+  /* done = small yellow check badge, top-right; numbers stay readable */
+  .sets button, .sets div { position: relative; text-align: center; }
+  .sets .done { color: var(--ink-2); }
+  .sets .done::before {
+    content: ""; position: absolute; top: 5px; right: 5px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .sets .done::after {
+    content: ""; position: absolute; top: 8px; right: 9.5px; width: 3.5px; height: 6.5px;
+    border: solid var(--base); border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  .sets .now { color: var(--accent); }
+  .sets .now small { color: var(--accent); opacity: .75; }
+
+  /* goal progress on Home, in-progress bar, finish screen */
+  .goal { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; margin-top: 8px; font: 500 12px var(--mono); color: var(--ink-2); }
+  .goal span:last-of-type { color: var(--ink-3); }
+  .goal i { grid-column: 1 / -1; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--ink-2) var(--p), var(--surface) var(--p)); }
+  .live { display: flex; align-items: center; gap: 8px; width: 100%; margin: 2px 0 8px; padding: 10px 12px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font: 500 13px var(--sans); color: var(--ink); text-align: left; }
+  .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+  .live b { margin-left: auto; font-weight: 600; }
+  .wrapup { flex: 1; display: flex; flex-direction: column; padding: 0 24px 28px; }
+  .wrapup .k2 { margin-top: 40px; font: 500 11px var(--mono); letter-spacing: .14em; color: var(--ink-2); }
+  .wrapup h1 { margin-top: 6px; font: 600 32px/1.1 var(--sans); letter-spacing: -.02em; }
+  .finstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px; }
+  .finstats div { background: var(--surface); border-radius: 14px; padding: 12px; }
+  .finstats b { display: block; font: 600 26px/1 var(--sans); font-variant-numeric: tabular-nums; }
+  .finstats span { display: block; margin-top: 6px; font: 400 12px var(--sans); color: var(--ink-2); }
+  /* the wordmark signs off the workout: wipes in along its lean, like the launch splash (Andrew, 2026-12-10) */
+  .wrapup .finhead { margin-top: 40px; display: flex; align-items: center; justify-content: space-between; }
+  .wrapup .finhead .k2 { margin-top: 0; }
+  .wrapup .finlogo { display: block; line-height: 0; color: var(--accent); }
+  .wrapup .finlogo svg { height: 17px; width: auto; clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); animation: wipe .7s cubic-bezier(.5,0,.2,1) .25s forwards; }
+  @media (prefers-reduced-motion: reduce) { .wrapup .finlogo svg { animation: none; clip-path: none; } }
+  /* launch: the wordmark wipes in along its lean, then hands over to Home (?app only) */
+  .splash { position: fixed; inset: 0; z-index: 100; background: #0A090B; display: grid; place-items: center; color: var(--ink); animation: splashout .35s ease 1.25s forwards; }
+  .splash svg { width: min(62vw, 260px); height: auto; clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); animation: wipe .8s cubic-bezier(.5,0,.2,1) .15s forwards; }
+  @keyframes wipe { to { clip-path: polygon(0 0, 120% 0, 100% 100%, -20% 100%); } }
+  @keyframes splashout { to { opacity: 0; visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { .splash { display: none; } }
+  .wrapup .toward { margin-top: 28px; font: 500 17px/1.4 var(--sans); }
+  .wrapup .goal { margin-top: 10px; }
+  .wrapup .grow { flex: 1; }
+  .wrapup .doneb { width: 100%; height: 54px; border-radius: 16px; background: var(--accent); color: var(--base); font: 600 17px var(--sans); text-align: center; }
+  .wrapup .more { margin-top: 10px; width: 100%; min-height: 44px; text-align: center; font: 500 14px var(--sans); color: var(--ink-2); }
+  .flow { max-width: 900px; margin: 56px auto 28px; text-align: center; }
+  .flow:first-of-type { margin-top: 8px; }
+  .flow h2 { font: 600 28px/1.2 var(--sans); color: var(--ink); letter-spacing: -.01em; }
+  /* brand lockup at the top of the screens page: app icon (ink on yellow) + wordmark in paper */
+  .brand { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 8px auto 48px; }
+  .brand .icon { width: 96px; height: 96px; border-radius: 22px; background: var(--accent); color: var(--base); display: grid; place-items: center; box-shadow: 0 12px 40px rgba(255,227,88,.18); }
+  .brand .icon svg { width: 80%; height: auto; }
+  .brand .word { color: var(--accent); line-height: 0; }
+  .brand .word svg { height: 96px; width: auto; }
+  @media (max-width: 560px) { .brand { gap: 16px; } .brand .icon { width: 64px; height: 64px; border-radius: 15px; } .brand .word svg { height: 60px; } }
+  .flow p { margin-top: 6px; font: 400 14px/1.5 var(--sans); color: var(--ink-2); }
+  /* week strip: done = L/R glyph in ink-2, today outlined, planned = dot. No yellow. */
+  .wk { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 8px; text-align: center; }
+  .wk span { font: 400 10px var(--mono); color: var(--ink-3); }
+  .wk i { display: grid; place-items: center; width: 20px; height: 20px; margin: 3px auto 0; border-radius: 6px; font: 600 10px/1 var(--mono); font-style: normal; color: var(--base); }
+  .wk .done i { background: var(--ink-2); }
+  .wk .rest i { color: var(--ink-3); }
+  .wk .ahead i::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); }
+  .wk .today span { color: var(--ink); }
+  .wk .today i { box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
+  .restlink { display: block; margin-top: 12px; min-height: 44px; font: 500 14px var(--sans); color: var(--ink-2); }
+  /* A week with MIGHT: day scrubber above one Home phone */
+  .scrub { display: grid; grid-template-columns: repeat(7, 48px); gap: 6px; }
+  .scrub button { height: 52px; border-radius: 12px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); text-align: center; font: 500 11px/1.3 var(--mono); color: var(--ink-3); }
+  .scrub button b { display: block; font: 600 15px var(--sans); color: var(--ink-2); }
+  .scrub button.on { background: var(--raise); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .scrub button.on b { color: var(--ink); }
+  .rule { max-width: 410px; min-height: 60px; font: 400 13px/1.5 var(--sans); color: var(--ink-2); text-align: center; }
+  .rule b { display: block; font: 500 11px var(--mono); letter-spacing: .14em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 4px; }
+  /* On your wrist: 46 mm watch, ink, yellow only on the one primary action */
+  .watch { width: 208px; height: 248px; border-radius: 46px; background: #000; box-shadow: 0 0 0 9px #1E1C20, 0 0 0 10px #2E2B31, 0 24px 60px rgba(0,0,0,.6); position: relative; padding: 18px 18px 16px; display: flex; flex-direction: column; color: var(--ink); overflow: hidden; }
+  .watch::after { content: ""; position: absolute; right: -19px; top: 64px; width: 8px; height: 40px; border-radius: 3px; background: #2E2B31; }
+  .watch .wt { display: flex; justify-content: space-between; font: 500 12px var(--sans); color: var(--ink-2); }
+  .watch .wt b { font-weight: 600; color: var(--ink); }
+  .watch .k { font: 500 10px var(--mono); letter-spacing: .12em; color: var(--ink-3); }
+  .watch h3 { font: 600 20px/1.15 var(--sans); letter-spacing: -.01em; }
+  .watch .sm { font: 400 12px/1.35 var(--sans); color: var(--ink-2); }
+  .watch .big { font: 600 40px/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .watch .mid { font: 600 26px/1.05 var(--sans); font-variant-numeric: tabular-nums; }
+  .watch .u { font: 500 10px var(--mono); letter-spacing: .1em; color: var(--ink-3); }
+  .watch .wbtn { margin-top: auto; height: 40px; border-radius: 20px; background: var(--accent); color: var(--base); font: 600 15px var(--sans); text-align: center; line-height: 40px; }
+  .watch .wdots { display: flex; gap: 4px; justify-content: center; margin-top: auto; }
+  .watch .wdots i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-3); }
+  .watch .wdots i.on { background: var(--ink); }
+  .watch .wk { margin-top: 8px; } .watch .wk i { width: 14px; height: 14px; font-size: 8px; border-radius: 4px; }
+  .watch .ring { position: relative; width: 120px; height: 120px; margin: 4px auto 0; }
+  .watch .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .watch .ring div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .watch .gbar { height: 4px; border-radius: 2px; margin-top: 10px; background: linear-gradient(90deg, var(--ink-2) var(--p), #2A2D33 var(--p)); }
+  .pair { max-width: 230px; font: 400 12px/1.5 var(--mono); color: var(--ink-3); text-align: center; }
+  .caption { max-width: 900px; margin: 32px auto 0; font: 400 12px/1.6 var(--mono); color: var(--ink-3); text-align: center; }
+  /* ?app: one phone, full screen on a real phone */
+  body.app { padding: 0; display: grid; place-items: center; min-height: 100dvh; }
+  /* restart menu: two-finger long press anywhere (or the ↺ button on a computer) */
+  .restart { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
+  .restart .box { width: min(100%, 430px); background: var(--surface); border-radius: 20px 20px 0 0; padding: 22px 20px calc(16px + env(safe-area-inset-bottom)); }
+  .restart h2 { font: 600 20px var(--sans); }
+  .restart p { margin-top: 4px; font: 400 14px var(--sans); color: var(--ink-2); }
+  .restart button { display: block; width: 100%; height: 52px; border-radius: 16px; margin-top: 10px; font: 600 17px var(--sans); text-align: center; }
+  .restart .yes { margin-top: 18px; background: var(--accent); color: var(--base); }
+  .restart .over { box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); }
+  .restart .no { color: var(--ink-2); font-weight: 500; }
+  body.app .app-reset { position: fixed; right: 12px; bottom: 12px; width: 32px; height: 32px; border-radius: 16px; background: #1E1C20; color: var(--ink-3); text-align: center; font-size: 16px; opacity: .6; z-index: 50; }
+  @media (max-width: 500px) {
+    body.app .phone { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
+    body.app .app-reset { display: none; }                /* on a phone: You > Start over */
+    body.app .status { visibility: hidden; height: max(env(safe-area-inset-top), 24px); padding: 0; }   /* the real status bar shows through */
+  }
+</style>
+</head>
+<body>
+
+<div class="brand" id="brand"></div>
+<section class="flow"><h2>First time</h2><p>Three questions, then straight into the first workout. Home comes after it.</p></section>
+<div class="row" id="firstrun"></div>
+<section class="flow"><h2>Every time after</h2><p>Home picks today's workout from the week's lifts and runs, what's recovered, and the goal. Lift or Run is one tap.</p></section>
+<div class="row">
+  <div class="col"><span class="label">01 · Home · tap a muscle</span><div class="phone home" id="p1"></div></div>
+  <div class="col"><span class="label">02 · Muscle sheet · tap an exercise</span><div class="phone home" id="p2"></div></div>
+  <div class="col"><span class="label">03 · Session · in a pair · tap Done</span><div class="phone session" id="p3"></div></div>
+  <div class="col"><span class="label">04 · Run day · Lift | Run switch</span><div class="phone home" id="p4"></div></div>
+  <div class="col"><span class="label">05 · Run · timer</span><div class="phone session run" id="p5"></div></div>
+</div>
+
+<section class="flow wk-flow"><h2>A week with MIGHT</h2><p>One plan for lifts and runs. Tap a day to see Home that morning. The long run sits on Saturday, and everything else fits around it.</p></section>
+<div class="row" id="week"></div>
+<section class="flow"><h2>On your wrist</h2><p>Apple Watch, for runs and lifts. The phone and the watch show the same session.</p></section>
+<div class="row" id="wrist"></div>
+
+<p class="caption">One colour, Might yellow #FFE358 on ink. Brightness = how recently a muscle worked. Days-since numeral is the second cue.<br>Demos are stand-in SVG loops; the working limb glows in the same colour. Tap muscles, rows and exercises.</p>
+
+<script src="musclemap-male.js"></script>
+<script src="might-logo.js"></script>
+<script>document.getElementById("brand").innerHTML = `<div class="icon">${MIGHT_LOGO.svg()}</div><div class="word">${MIGHT_LOGO.svg()}</div>`;</script>
+<script type="module">
+import { MOVES, mount, start, phase } from "./motion/might-motion.js?v=15";
+/* ---------- data ---------- */
+const GLOW = [100, 75, 50, 25, 13, 6, 6];   // brightness by days since: half at 2 days, then halves each day (Andrew); 1 day sits between full and half
+// brightness = recency weighted by load: a lift counts in full, a long run one step less on glutes, an easy run one step less (two on glutes)
+const glowOf = (k, mu = MUSCLES[k]) => GLOW[Math.min(6, mu.days + (mu.src === "easy run" ? 1 : 0) + (mu.src && k === "glutes" ? 1 : 0))];
+const MUSCLES = {
+  quads:      { name: "Quads",      days: 2, last: "Sat", src: "long run", moves: ["squat","frontsquat","legpress","splitsquat","legext"] },
+  glutes:     { name: "Glutes",     days: 2, last: "Sat", src: "long run", moves: ["squat","hipthrust","bridge","lunge","splitsquat"] },
+  hamstrings: { name: "Hamstrings", days: 2, last: "Sat", src: "long run", moves: ["rdl","curl","nordic","goodmorning"] },
+  calves:     { name: "Calves",     days: 2, last: "Sat", src: "long run", moves: ["calf","seatedcalf"] },
+  back:       { name: "Back",       days: 4, last: "Sat", moves: ["row","pullup","cablerow","rdl"] },
+  biceps:     { name: "Biceps",     days: 4, last: "Sat", moves: ["bicepcurl","chinup","row"] },
+  core:       { name: "Core",       days: 2, last: "Mon", moves: ["crunch","legraise"] },
+  chest:      { name: "Chest",      days: 1, last: "Tue", moves: ["bench","pushup","dip"] },
+  shoulders:  { name: "Shoulders",  days: 1, last: "Tue", moves: ["ohp","frontraise"] },
+  triceps:    { name: "Triceps",    days: 1, last: "Tue", moves: ["pushdown","dip","pushup"] },
+};
+let TODAY = new Set(["quads","glutes","hamstrings","calves"]);
+let CARD = { title: "Legs", meta: "5 moves · ~48 min", why: "For your 10K: legs go first this week, far from Saturday's long run.", start: "Start legs" };
+// one persona across the whole board: some lifting experience, full gym, training for a 10K, Monday of week 3 (10 of 40 done)
+let PERSONA = { exp: "some", gear: "gym" };
+let GOAL = { key: "race", dist: "10K", perWeek: 5, weeks: 8, done: 10 };
+const WEEK_GOAL = { ...GOAL };   // the scripted week's persona never changes   // perWeek = lifts + runs
+let LIVE = null;                       // a workout minimised to Home: { node, kind }
+const RUN = { title: "Easy run", meta: "30 min · easy pace", mins: 30, start: "Start run",
+  why: "For your 10K: an easy run builds your base.",
+  pace: "Easy. You can still talk in full sentences. Slow down if you can't." };
+let PLAN = [
+  { id: "squat", rx: "4×5 · 225 lb", swaps: ["frontsquat","legpress","splitsquat"] },
+  { id: "rdl",   rx: "3×8 · 185 lb",  swaps: ["goodmorning","hipthrust"] },
+  { id: "lunge", rx: "3×10 · 45 lb", swaps: ["splitsquat","legpress"] },
+  { id: "curl",  rx: "3×12 · 75 lb", swaps: ["nordic","rdl"] },
+  { id: "calf",  rx: "3×15",         swaps: ["seatedcalf"] },
+];
+
+/* ---------- demos: from the MIGHT motion library (../motion) ----------
+   Rig, 27 moves, balance solver, validators and renderer live in motion/might-motion.js.
+   Loads come from today's plan, so plate and dumbbell sizes follow the prescription. */
+const planLb = id => { const p = PLAN.find(x => x.id === id), hit = p && p.rx.match(/([\d.]+)\s*lb/); return hit ? +hit[1] : undefined; };
+const demo = (svg, id) => mount(svg, id, { lb: planLb(id) });
+// one-line cues so the session card never changes height (the library's longer cues stay in might-motion.js)
+const SHORT_CUE = {
+  squat: "Chest up. Sit between your heels.",
+  legpress: "Lower until your knees reach 90°.",
+  rdl: "Hips back. Keep the bar close.",
+  dbrdl: "Hips back. Dumbbells close to your legs.",
+  dbohp: "Squeeze your glutes. Press straight up.",
+  nordic: "Lower slowly. Catch with your hands.",
+  ohp: "Squeeze your glutes. Press straight up.",
+  pullup: "Start from a full hang. Chin over the bar.",
+  run: "Short, quick steps. Relaxed shoulders.",
+};
+const cueOf = id => SHORT_CUE[id] || MOVES[id].cue;
+
+/* ---------- home ---------- */
+const g = k => `--g:${glowOf(k)}%`;
+const t = k => TODAY.has(k) ? " t" : "";
+/* Anatomical figure: each muscle is a smooth closed curve through points (left half), mirrored at x=100. */
+const smooth = pts => {
+  const n = pts.length, f = v => v.toFixed(1);
+  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    d += ` C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`;
+  }
+  return d + "Z";
+};
+const mirror = pts => pts.map(([x, y]) => [200 - x, y]).reverse();
+const SIL_L = [[90,44],[88,58],[80,64],[66,70],[54,76],[42,84],[35,96],[32,112],[30,130],[29,150],[28,168],[24,186],[24,206],[27,226],[29,244],[27,258],[29,270],[35,272],[38,262],[37,246],[39,232],[43,212],[46,192],[48,178],[50,160],[52,140],[54,126],[58,120],[60,140],[64,165],[70,186],[70,200],[67,218],[62,236],[60,258],[61,282],[64,304],[68,324],[67,338],[65,356],[68,378],[73,396],[70,408],[86,411],[90,402],[89,388],[90,360],[91,338],[92,326],[95,300],[98,268],[100,244]];
+const SIL = [...SIL_L, ...mirror(SIL_L).slice(1)];
+const abs = [[124,144],[146,164],[166,185],[187,207],[209,234]].map(([a, b], i) =>
+  ({ m: "core", p: i < 4 ? [[98.5,a],[86,a + 1],[86,b],[98.5,b]] : [[98.5,a],[87,a],[92,b - 6],[98.5,b]] }));
+const FRONT = [
+  { m: "back",       p: [[90,58],[80,63],[64,70],[72,76],[88,72]] },
+  { m: "shoulders",  p: [[60,72],[46,78],[37,90],[33,108],[36,122],[46,114],[54,98],[60,86]] },
+  { m: "chest",      p: [[98.5,80],[84,76],[66,78],[56,90],[54,106],[60,118],[78,124],[98.5,120]] },
+  { m: "biceps",     p: [[50,118],[40,120],[33,134],[32,154],[38,166],[46,162],[50,144]] },
+  ...abs,
+  { m: "core",       p: [[84,126],[66,124],[62,144],[66,170],[72,192],[80,210],[85,206],[85,160]] },
+  { m: "quads",      p: [[66,222],[61,244],[61,276],[65,302],[72,318],[76,292],[76,250],[72,228]] },
+  { m: "quads",      p: [[80,214],[77,246],[78,290],[84,312],[91,292],[93,252],[88,222]] },
+  { m: "quads",      p: [[94,278],[88,298],[90,320],[98,314],[98,288]] },
+  { m: "calves",     p: [[67,338],[64,356],[68,378],[74,366],[74,344]] },
+  { m: "calves",     p: [[88,336],[90,356],[87,374],[83,354]] },
+];
+const BACK = [
+  { m: "back",       p: [[100,46],[90,52],[86,62],[62,72],[74,84],[90,108],[100,140]] },
+  { m: "shoulders",  p: [[60,72],[46,78],[37,90],[33,108],[38,118],[48,108],[58,92]] },
+  { m: "back",       p: [[78,84],[62,88],[56,104],[66,118],[84,108],[90,98]] },
+  { m: "back",       p: [[60,118],[58,140],[64,166],[76,192],[92,184],[96,154],[92,124],[78,116]] },
+  { m: "back",       p: [[98.5,168],[92,176],[86,206],[98.5,214]] },
+  { m: "triceps",    p: [[52,116],[40,118],[32,132],[31,154],[37,168],[46,164],[51,142]] },
+  { m: "glutes",     p: [[98.5,214],[82,210],[68,218],[62,238],[66,258],[82,266],[98.5,260]] },
+  { m: "hamstrings", p: [[64,264],[61,290],[66,316],[76,320],[80,292],[78,266]] },
+  { m: "hamstrings", p: [[83,266],[84,292],[84,318],[92,322],[97,296],[96,268]] },
+  { m: "calves",     p: [[67,332],[62,352],[66,376],[77,380],[80,354],[79,332]] },
+  { m: "calves",     p: [[83,334],[83,356],[85,378],[92,372],[93,350],[90,334]] },
+];
+// Human proportions: remap heights so the crotch sits at mid-height and knees at ~3/4 (old y → new y).
+const YMAP = [[0,0],[58,56],[80,74],[124,112],[186,164],[244,210],[324,306],[420,420]];
+const Y = y => { for (let i = 1; i < YMAP.length; i++) { const [a, A] = YMAP[i - 1], [b, B] = YMAP[i]; if (y <= b) return A + (y - a) * (B - A) / (b - a); } return y; };
+const fit = pts => pts.map(([x, y]) => [x, Y(y)]);
+const muscle = ({ m, p }) => [fit(p), fit(mirror(p))].map(pts => m
+  ? `<path class="m" data-m="${m}" style="${g(m)}" d="${smooth(pts)}"/>`
+  : `<path class="n" d="${smooth(pts)}"/>`).join("");
+// Anatomical body map: MuscleMap male outlines (MIT), each part mapped to a MIGHT muscle group in musclemap-male.js
+const MM = window.MUSCLEMAP_MALE;
+const VIEWBOX = { front: "45 88 638 1260", back: "765 88 638 1260" };
+// a solid body shape sits behind the muscles (every outline, spread in the body colour), so gaps read as body, not background
+const bodyFill = view => `<g class="bodyfill" aria-hidden="true">${MM[view].map(part => part.d.map(d => `<path d="${d}"/>`).join("")).join("")}</g>`;
+const figure = (view, label) => `<svg viewBox="${VIEWBOX[view]}" aria-label="${label}">${bodyFill(view)}${MM[view].map(part => part.d.map(d => part.m
+  ? `<path class="m${t(part.m)}" data-m="${part.m}" style="${g(part.m)}" d="${d}"/>`
+  : `<path class="${part.slug === "hair" ? "hair" : "n"}" d="${d}"/>`).join("")).join("")}</svg>`;
+
+/* week strip: v = 7 entries, "L" / "R" done, "–" rested, "today", "" planned */
+const DAYS = ["M","T","W","T","F","S","S"];
+const weekStrip = v => `<div class="wk" aria-label="This week">${v.map((x, i) =>
+  `<div class="${x === "today" ? "today" : x === "–" ? "rest" : x ? "done" : "ahead"}"><span>${DAYS[i]}</span><i>${x === "today" ? "" : x}</i></div>`).join("")}</div>`;
+function homeHTML(day = "lift", v = {}) {
+  if (!GOALS[GOAL.key].run) day = "lift";
+  const run = day === "run", c = v.card || (run ? RUN : CARD);
+  return `
+  <div class="status"><span>9:41</span><span>●●●</span></div>
+  <div class="screen">
+    ${LIVE ? `<button class="live">${LIVE.kind === "run" ? "Run" : "Workout"} in progress<b>Resume</b></button>` : ""}
+    <header><span class="date">${v.date || "MON 19 OCT"}</span><span class="wordmark">${MIGHT_LOGO.svg()}</span></header>
+    ${goalLine(v.done ?? GOAL.done, v.week).replace(/<i [^>]*><\/i>/, "")}
+    ${weekStrip(v.strip || ["today", "", "", "", "", "", ""])}
+    <div class="bodymap">
+      <div class="fig">${figure("front", "Front")}<span class="label">Front</span></div>
+      <div class="fig">${figure("back", "Back")}<span class="label">Back</span></div>
+    </div>
+    ${recapHTML()}
+    <section class="today-card">
+      <div class="today-top"><span class="kicker">TODAY</span>
+        ${GOALS[GOAL.key].run && !v.card ? `<div class="mode" role="group" aria-label="Today's workout"><button data-day="lift" class="${run ? "" : "on"}" aria-pressed="${!run}">LIFT</button><button data-day="run" class="${run ? "on" : ""}" aria-pressed="${run}">RUN</button></div>` : ""}</div>
+      <div class="today-head"><h1>${c.title}</h1><span class="meta">${c.meta}</span>${run || c.run ? `<span class="thumb"><svg class="demo" aria-label="Running demo"></svg></span>` : ""}</div>
+      <p class="why">${c.why}</p>
+      ${c.rest ? `<button class="restlink">${c.rest}</button>` : `<button class="start">${c.start}</button>`}
+    </section>
+  </div>
+  <nav><span class="on">Today</span><span>Plan</span><span>History</span><span data-tab="you">You</span></nav>
+  <div class="scrim"></div>
+  <div class="sheet" role="dialog" aria-label="Muscle exercises"></div>`;
+}
+
+// One job per screen (Andrew, 2026-12-07, option B): the sheet only lists a muscle's moves; tapping one opens its demo full screen.
+function openSheet(phone, key, moveId) {
+  const mu = MUSCLES[key];
+  const status = mu.src ? `Last: ${mu.last} · ${mu.src}` : `${mu.days}d · ${mu.days >= 4 ? "ready" : "recovering"}`;
+  const sheet = phone.querySelector(".sheet");
+  sheet.classList.toggle("movepage", !!moveId);
+  sheet.innerHTML = moveId ? `
+    <div class="sheet-head"><button class="sheet-back">‹ ${mu.name}</button><button class="close">Done</button></div>
+    <div class="stage"><span class="loop">LOOP</span><svg class="demo"></svg>
+      <h3>${MOVES[moveId].name}</h3><p class="cue">${cueOf(moveId)}</p>
+      ${PLAN.some(p => p.id === moveId) ? `<span class="intoday">IN TODAY'S WORKOUT</span>` : ""}</div>` : `
+    <div class="grab"></div>
+    <div class="sheet-head"><h2>${mu.name}</h2><span class="meta">${status}</span><button class="close">Done</button></div>
+    <ul class="list">${mu.moves.map(id => `
+      <li><button class="ex" data-move="${id}"><svg class="demo"></svg>
+        <div><div class="nm">${MOVES[id].name}</div></div>
+        ${PLAN.some(p => p.id === id) ? `<span class="pill">TODAY</span>` : ""}<span class="chev">›</span></button></li>`).join("")}
+    </ul>`;
+  if (moveId) demo(sheet.querySelector(".stage svg"), moveId);
+  sheet.querySelectorAll(".ex").forEach(b => demo(b.querySelector("svg"), b.dataset.move));
+  phone.querySelectorAll(".m").forEach(r => r.classList.toggle("sel", r.dataset.m === key));
+  phone.classList.add("open");
+  phone.dataset.muscle = key;
+}
+function closeSheet(phone) {
+  phone.classList.remove("open");
+  phone.querySelectorAll(".m.sel").forEach(r => r.classList.remove("sel"));
+}
+function mountHome(phone, initial, day = "lift") {
+  const render = () => { phone.innerHTML = homeHTML(day); const t = phone.querySelector(".today-head svg"); if (t) mount(t, "run"); };
+  render();
+  phone.addEventListener("click", e => {
+    const sw = e.target.closest("[data-day]");
+    if (sw) { day = sw.dataset.day; return render(); }
+    const mus = e.target.closest("[data-m]");
+    const ex = e.target.closest(".sheet .ex");
+    if (ex) return openSheet(phone, phone.dataset.muscle, ex.dataset.move);
+    if (mus) return openSheet(phone, mus.dataset.m);
+    if (e.target.closest(".sheet-back")) return openSheet(phone, phone.dataset.muscle);
+    if (e.target.closest(".close, .scrim")) return closeSheet(phone);
+    if (e.target.closest("[data-tab=you]")) return mountYou(fresh(phone.id));
+    if (e.target.closest(".live")) { const n = LIVE.node; LIVE = null; return phone.replaceWith(n); }
+    if (e.target.closest(".start")) { LIVE = null; return launch(phone.id, day === "run" && GOALS[GOAL.key].run ? "run" : "lift"); }
+  });
+  if (initial) openSheet(phone, initial);
+}
+
+/* ---------- session: one set at a time ---------- */
+function parseRx(rx) {                 // "3×10 · 115 lb" · "2×12 · 15 lb each" · "3×15" · "2×12 · body"
+  const [, n, r] = rx.match(/(\d+)×(\d+)/), lb = rx.match(/([\d.]+)\s*lb/), each = /each/.test(rx);
+  return { n: +n, reps: +r, lb: lb ? +lb[1] : null, each };
+}
+/* How a session's sets are ordered, so one muscle never takes three sets in a row.
+   Full gym: the heavy first lift as plain sets, then the rest in pairs on different muscles (one station each, back and forth).
+   Dumbbells or bodyweight: one circuit, a set of each move, then round again. */
+const PRIMARY = { squat: "quads", frontsquat: "quads", legpress: "quads", splitsquat: "quads", legext: "quads", lunge: "quads",
+  rdl: "hamstrings", dbrdl: "hamstrings", dbohp: "shoulders", dbrow: "back", dbcurl: "biceps", curl: "hamstrings", nordic: "hamstrings", goodmorning: "hamstrings", hipthrust: "glutes", bridge: "glutes",
+  calf: "calves", seatedcalf: "calves", row: "back", pullup: "back", cablerow: "back", bicepcurl: "biceps", chinup: "biceps",
+  crunch: "core", legraise: "core", bench: "chest", pushup: "chest", dip: "triceps", ohp: "shoulders", frontraise: "shoulders", pushdown: "triceps" };
+function sessionBlocks(plan, gear = PERSONA.gear) {
+  const idx = plan.map((_, i) => i);
+  if (gear !== "gym") return [idx];
+  const rest = idx.slice(1), blocks = [[0]];
+  while (rest.length) {
+    const a = rest.shift(), j = rest.findIndex(b => PRIMARY[plan[b].id] !== PRIMARY[plan[a].id]);
+    blocks.push(j < 0 ? [a] : [a, rest.splice(j, 1)[0]]);
+  }
+  return blocks;
+}
+function sessionSteps(plan, blocks) {   // [{ ex, set }] in the order they're done
+  const n = i => parseRx(plan[i].rx).n, out = [];
+  blocks.forEach(b => { for (let r = 0; r < Math.max(...b.map(n)); r++) b.forEach(i => { if (r < n(i)) out.push({ ex: i, set: r }); }); });
+  return out;
+}
+function mountSession(phone, opts = {}) {
+  const log = PLAN.map(p => { const r = parseRx(p.rx); return Array.from({ length: r.n }, () => ({ reps: r.reps, lb: r.lb, done: false })); });
+  const blocks = sessionBlocks(PLAN), steps = sessionSteps(PLAN, blocks), circuit = blocks.length === 1 && PLAN.length > 1;
+  let cur = 0, edit = null, peek = null, ack = null;   // ack = the set just logged {ex, set}: shown for a moment so a Done never goes unnoticed   // edit = index of a finished set being corrected; peek = a move you tapped to watch (Andrew, 2026-12-07, option A)
+  steps.slice(0, opts.skip || 0).forEach(st => { log[st.ex][st.set].done = true; });   // board demo: open partway in
+  if (opts.skip) cur = (steps.find(st => !log[st.ex][st.set].done) || steps[0]).ex;
+  const t0 = Date.now() - 4 * 60e3;
+  const clock = () => { const t = Math.floor((Date.now() - t0) / 1000); return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; };
+  const tickClock = setInterval(() => {   // counts every second; stops once this workout is gone from the page
+    if (!phone.isConnected) return (LIVE && LIVE.node === phone) ? null : clearInterval(tickClock);   // minimised: keep counting quietly
+    const el = phone.querySelector(".elapsed"); if (el) el.textContent = `${clock()} ELAPSED`;
+  }, 250);   // a quarter second, so it's right the moment a minimised workout is resumed
+  const setIdx = () => edit ?? log[cur].findIndex(x => !x.done);
+  const nextStep = (after = steps.findIndex(st => st.ex === cur && st.set === setIdx())) => {
+    const open = st => !log[st.ex][st.set].done;
+    return steps.slice(after + 1).find(open) || steps.find(open);
+  };
+  function render() {
+    const pv = peek !== null ? PLAN[peek] : null;
+    const item = PLAN[cur], m = MOVES[item.id], rx = parseRx(item.rx), sets = log[cur], si = setIdx();
+    const allDone = si < 0, s = allDone ? null : sets[si];
+    const next = PLAN.findIndex((p, i) => log[i].some(x => !x.done));
+    const stepper = (k, v, unit, step) => `<div class="step"><button data-step="${k}" data-d="${-step}" aria-label="Less">−</button>
+      <div><b>${v}</b><small>${unit}</small></div><button data-step="${k}" data-d="${step}" aria-label="More">+</button></div>`;
+    const keep = phone.querySelector(".screen") ? phone.querySelector(".screen").scrollTop : 0;
+    phone.innerHTML = `
+      <div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="screen">
+        <header><button class="back">‹ Today</button><span class="date elapsed">${clock()} ELAPSED</span></header>
+        <div class="stage">${pv ? `<span class="pvchip">PREVIEW</span><span class="loop">LOOP</span><svg class="demo"></svg>
+          <h3>${MOVES[pv.id].name}</h3><p class="cue">${cueOf(pv.id)}</p>
+          <button class="pvback">Back to ${m.name}${allDone ? "" : ` · set ${si + 1}`}</button>` : `<span class="loop">${cur + 1} / ${PLAN.length}</span><svg class="demo"></svg>
+          <h3>${m.name}</h3><p class="cue">${cueOf(item.id)}</p>`}
+        ${pv ? "" : allDone ? `
+        <div class="setcard done-all"><span class="kicker">ALL ${rx.n} SETS DONE</span>
+          <p class="why">${sets.map(x => `${x.reps}${x.lb ? ` × ${x.lb}` : ""}`).join(" · ")}${rx.lb ? " lb" : " reps"}</p></div>
+        ` : `
+        <div class="setcard">
+          <div class="sethead"><span class="kicker${ack && ack.ex === cur ? " flip" : ""}">${edit !== null ? `EDIT SET ${si + 1}` : circuit ? `ROUND ${si + 1} OF ${rx.n}` : `SET ${si + 1} OF ${rx.n}`}</span>
+            <span class="target">Target ${rx.reps} reps${rx.lb ? ` · ${rx.lb} lb${rx.each ? " each" : ""}` : ""}</span></div>
+          <div class="steps">${stepper("reps", s.reps, "reps", 1)}${s.lb !== null ? stepper("lb", s.lb, rx.each ? "lb each" : "lb", 5) : ""}</div>
+        </div>
+        `}
+        </div>
+        <ul class="list">${blocks.map((b, bi) => {
+          const n = Math.max(...b.map(i => log[i].length)), rounds = Math.min(...b.map(i => log[i].filter(x => x.done).length));
+          const head = circuit ? ["CIRCUIT", rounds >= n ? "All rounds done" : rounds ? `Round ${rounds} done · ${n - rounds} to go` : `${n} rounds`]
+            : b.length > 1 ? [`PAIR ${bi} · BACK AND FORTH`, rounds >= n ? "Done" : `${rounds} of ${n} rounds`]
+            : ["PLAIN SETS · FULL REST", rounds >= n ? "Done" : `${rounds} of ${n} sets`];
+          return `<li class="grp"><span>${head[0]}</span><span>${head[1]}</span></li>` + b.map(i => { const p = PLAN[i], d = log[i].every(x => x.done);
+            return `<li class="row${i === peek ? " peek" : ""}"><button class="ex${i === cur ? " sel" : ""}${d ? " fin" : ""}" data-i="${i}"><span class="thumb"><svg class="demo"></svg></span>
+              <div><div class="nm">${MOVES[p.id].name}</div><div class="rx">${(() => { const lg = log[i].filter(x => x.done); const same = d && lg.every(x => x.reps === lg[0].reps && x.lb === lg[0].lb); if (same) return `${lg.length}×${lg[0].reps}${lg[0].lb ? ` · ${lg[0].lb} lb` : ""}`; return lg.length ? lg.map(x => x.lb ? `${x.reps}×${x.lb}` : `${x.reps}`).join(" · ") + (lg[0].lb ? " lb" : " reps") : p.rx; })()}</div></div></button>${circuit ? "" : `<span class="checks" aria-label="${log[i].filter(x => x.done).length} of ${log[i].length} sets done">${log[i].map((x, k) => `<i class="${x.done ? "on" : ""}${ack && ack.ex === i && ack.set === k ? " pop" : ""}"></i>`).join("")}</span>`}${i === cur && !d && edit === null ? (ack && ack.ex === i ? `<button class="logset ack" aria-live="polite" aria-label="Set ${ack.set + 1} logged">✓ Set ${ack.set + 1}</button>` : `<button class="logset" aria-label="Log set ${si + 1}, ${MOVES[p.id].name}">Done</button>`) : ""}</li>`; }).join(""); }).join("")}
+        </ul>
+      </div>
+      ${allDone ? `<div class="dock">
+        <button class="doneset">${next >= 0 ? `Next: ${MOVES[PLAN[next].id].name} →` : "Finish workout"}</button>
+      </div>` : ""}`;
+    const scr = phone.querySelector(".screen"); scr.scrollTop = keep;
+    const live = phone.querySelector(".list .logset");   // the check lives on the current row: keep that row in view
+    if (live) { const r = live.getBoundingClientRect(), v = scr.getBoundingClientRect(); if (r.top < v.top || r.bottom > v.bottom) scr.scrollTop += r.top - v.top - v.height / 2 + r.height / 2; }
+    demo(phone.querySelector(".stage svg"), pv ? pv.id : item.id);
+    phone.querySelectorAll(".ex").forEach(b => demo(b.querySelector("svg"), PLAN[+b.dataset.i].id));
+  }
+  phone.addEventListener("click", e => {
+    const st = e.target.closest("[data-step]"), chip = e.target.closest("[data-set]"), ex = e.target.closest(".ex");
+    if (st) { const s = log[cur][setIdx()]; s[st.dataset.step] = Math.max(0, s[st.dataset.step] + +st.dataset.d); return render(); }
+    if (chip) { const i = +chip.dataset.set; edit = log[cur][i].done ? i : null; return render(); }
+    if (e.target.closest(".pvback")) { peek = null; return render(); }
+    if (ex) {                          // watching a move never moves your place; only a finished move hands over
+      const i = +ex.dataset.i, curDone = log[cur].every(x => x.done);
+      if (i === cur) peek = null;
+      else if (curDone && log[i].some(x => !x.done)) { cur = i; peek = null; edit = null; }
+      else peek = peek === i ? null : i;
+      return render();
+    }
+    if (e.target.closest(".logset.ack")) return;          // the confirmation is showing: ignore a double tap
+    if (e.target.closest(".doneset, .logset")) {
+      peek = null;
+      const si = setIdx();
+      if (si >= 0) {
+        const wasEdit = edit !== null, nx = wasEdit ? null : nextStep();
+        log[cur][si].done = true; edit = null;
+        ack = { ex: cur, set: si }; navigator.vibrate?.(15);
+        clearTimeout(phone._ack); phone._ack = setTimeout(() => {   // after a beat, the button goes back to Done
+          ack = null; if (!phone.isConnected) return;
+          const b = phone.querySelector(".logset.ack"); if (b) { b.classList.remove("ack"); b.removeAttribute("aria-live"); b.textContent = "Done"; }
+          phone.querySelectorAll(".checks i.pop, .kicker.flip").forEach(el => el.classList.remove("pop", "flip"));
+        }, 1100);
+        if (nx) cur = nx.ex;            // pairs and circuits: hop to the other move for its next set
+        else if (!wasEdit && log.every(l => l.every(x => x.done))) return render();
+      }
+      else { const next = PLAN.findIndex((p, i) => log[i].some(x => !x.done)); if (next >= 0) cur = next; else if (opts.onFinish) return opts.onFinish({ title: CARD.title, stats: [[PLAN.length, "moves"], [log.flat().filter(x => x.done).length, "sets"], [Math.max(1, Math.round((Date.now() - t0) / 60e3)), "min"]] }); }
+      return render();
+    }
+    if (e.target.closest(".back") && opts.onBack) return opts.onBack();
+  });
+  render();
+}
+
+/* ---------- run: a timer, not sets ---------- */
+function mountRun(phone, opts = {}) {
+  let acc = opts.secs ?? 0, since = Date.now(), paused = false, fig = null;
+  const elapsed = () => acc + (paused ? 0 : (Date.now() - since) / 1000);
+  const mmss = t => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  const PACE = 630;   // stand-in for GPS: an easy 10:30 /mi
+  phone.innerHTML = `
+    <div class="status"><span>9:41</span><span>●●●</span></div>
+    <div class="rf">
+      <header><button class="back">‹ Today</button><span class="mini"><svg class="demo" aria-label="Running demo"></svg></span></header>
+      <div class="stats">
+        <div class="stat"><b class="t"></b><span>Time</span></div>
+        <div class="stat md"><b class="p"></b><span>Pace (/mi)</span></div>
+        <div class="stat md"><b class="d"></b><span>Distance (mi)</span></div>
+      </div>
+      <div class="bar"><i></i></div>
+      <div class="barlabel"><span class="st"></span><span>${RUN.mins}:00</span></div>
+      <button class="pausebtn pause">Pause</button>
+      <button class="finish">Finish run</button>
+    </div>`;
+  fig = mount(phone.querySelector(".mini svg"), "run");
+  const tick = () => {
+    const secs = Math.floor(elapsed());
+    phone.querySelector(".t").textContent = mmss(secs);
+    phone.querySelector(".p").textContent = secs < 20 ? "–:––" : mmss(PACE);
+    phone.querySelector(".d").textContent = (secs / PACE).toFixed(2);
+    phone.querySelector(".st").textContent = paused ? "PAUSED" : `${Math.max(0, RUN.mins - Math.floor(secs / 60))} MIN LEFT`;
+    phone.querySelector(".bar i").style.width = Math.min(100, secs / (RUN.mins * 60) * 100) + "%";
+  };
+  tick();
+  setInterval(() => { if (phone.isConnected && !paused) tick(); }, 1000);   // keeps time while minimised; only draws when on screen
+  phone.addEventListener("click", e => {
+    if (e.target.closest(".pause")) {
+      if (paused) since = Date.now(); else acc = elapsed();
+      paused = !paused; e.target.closest(".pause").textContent = paused ? "Resume" : "Pause";
+      fig.p = paused ? phase(MOVES.run, performance.now() / 1000) : undefined;   // freeze the runner mid-stride
+      return tick();
+    }
+    if (e.target.closest(".back") && opts.onBack) return opts.onBack();
+    if (e.target.closest(".finish") && opts.onFinish) { const t = elapsed(); return opts.onFinish({ title: RUN.title, stats: [[mmss(t), "time"], [(t / PACE).toFixed(2), "miles"], [mmss(PACE), "pace /mi"]] }); }
+  });
+}
+/* ---------- finish: one job, closure. Says what you did and what it counts toward. ---------- */
+function mountFinish(phone, s) {
+  const n = GOAL.done + 1;
+  phone.innerHTML = `<div class="status"><span>9:41</span><span>●●●</span></div>
+    <div class="wrapup">
+      <div class="finhead"><span class="k2">SESSION DONE</span><span class="finlogo">${MIGHT_LOGO.svg()}</span></div>
+      <h1>${s.title} done</h1>
+      <div class="finstats">${s.stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+      <p class="toward">That's session ${n} of ${goalTotal()} toward ${goalLabel()}.</p>
+      ${goalLine(n)}
+      <div class="grow"></div>
+      <button class="doneb">Done</button>
+      ${s.onResume ? `<button class="more">Keep going</button>` : ""}
+    </div>`;
+  phone.addEventListener("click", e => {
+    if (e.target.closest(".doneb")) return s.onDone();
+    if (e.target.closest(".more")) return s.onResume();
+  });
+}
+/* After a session: count it toward the goal, light the muscles just trained, and suggest the most-recovered split next. */
+function applyFinish(kind) {
+  GOAL.done++;
+  if (kind !== "lift") return;
+  TODAY.forEach(k => { MUSCLES[k].days = 0; MUSCLES[k].last = "Today"; delete MUSCLES[k].src; });
+  const trained = CARD.title;           // "Legs" rest today
+  const pick = ["legs", "pull", "push"].map(f => [f, Math.min(...FOCUS[f].groups.map(k => MUSCLES[k].days))]).sort((a, b) => b[1] - a[1])[0][0];
+  const r = buildPlan({ ...PERSONA, focus: pick });
+  PLAN = r.plan; TODAY = new Set(r.f.groups);
+  CARD = { title: r.f.name, meta: `${r.plan.length} moves · ~${r.mins} min`,
+    why: `For ${goalLabel()}: ${r.f.name.toLowerCase()} are recovered. ${trained} rest today.`, start: `Start ${r.f.name.toLowerCase()}` };
+}
+/* Start a workout in this phone. ‹ Today minimises it (Home shows "in progress · Resume"); finishing shows the finish screen. */
+function launch(id, kind) {
+  const day = kind === "run" ? "run" : "lift";
+  const toHome = () => { const hp = fresh(id); hp.className = "phone home"; mountHome(hp, null, day); };
+  const minimise = () => { const node = document.getElementById(id); const hp = fresh(id); hp.className = "phone home"; LIVE = { node, kind }; mountHome(hp, null, day); };
+  const sp = fresh(id);
+  const finish = sum => {
+    const fp = fresh(id); fp.className = "phone session";
+    mountFinish(fp, { ...sum, onDone: () => { applyFinish(kind); toHome(); }, onResume: kind === "run" ? () => fp.replaceWith(sp) : null });
+  };
+  if (kind === "run") { sp.className = "phone session run"; mountRun(sp, { onBack: minimise, onFinish: finish }); }
+  else { sp.className = "phone session"; mountSession(sp, { onBack: minimise, onFinish: finish }); }
+}
+/* ---------- onboarding: 3 questions → today's routine ----------
+   Volume follows ACSM resistance-training guidance: novices 1–3 sets of 8–12 reps, 2–3 days a week;
+   intermediate 3–4 sets, heavier compound work at lower reps. Exercise picks follow common full-body / push / pull / legs templates. */
+const Q = [
+  { key: "goal", title: "What are you getting strong for?", sub: "Every workout builds toward it. You can change it later.",
+    opts: [["race", "Running", "A faster mile, a 5K, 10K or half"], ["sport", "A sport", "Pickleball, skiing, a rec league"], ["everyday", "Everyday life", "Kids, groceries, stairs, yard work"], ["stronger", "Get stronger", "Stronger squat, bench and deadlift"]] },
+  { key: "dist", when: a => a.goal === "race", title: "Which distance?", sub: "We'll plan 8 weeks toward it. You can add a race date later.",
+    opts: [["mile", "Mile", "Run your fastest mile"], ["5K", "5K", "About 3 miles"], ["10K", "10K", "About 6 miles"], ["half marathon", "Half marathon", "13.1 miles"], ["none", "Not sure yet", "Build a running base first"]] },
+  // one follow-up, not a doubled list: the mile is always about time, "Not sure yet" is a base
+  { key: "aim", when: a => a.goal === "race" && a.dist && !["none", "mile"].includes(a.dist), title: "What's the goal?", sub: "We'll shape the runs around it.",
+    opts: [["finish", "Finish it", "Build up to the distance"], ["faster", "Beat my time", "Hills, speed work and a time trial every 4 weeks"]] },
+  { key: "best", input: true, when: a => a.goal === "race" && (a.dist === "mile" || a.aim === "faster"), title: "Your best time now?", sub: "Optional. We'll aim to beat it." },
+  { key: "exp", title: "How long have you been lifting?", sub: "We'll set the sets, reps and starting weights.",
+    opts: [["new", "New to lifting", "Never, or just getting started"], ["some", "Some experience", "On and off, under a year"], ["exp", "Experienced", "Consistently for a year or more"]] },
+  { key: "gear", title: "What can you train with?", sub: "We'll only show moves you can actually do.",
+    opts: [["gym", "Full gym", "Barbells, racks and machines"], ["db", "Dumbbells", "At home or a light gym"], ["bw", "Just my body", "No equipment"]] },
+];
+// a goal picks day one's focus and gives every Today card its "why"
+const GOALS = {   // run: true = Home offers the LIFT | RUN switch; perWeek = lifts + runs a week (Running 2+3; every other goal 3 lifts, runs optional — Andrew, 2026-12-07)
+  race:     { label: "your race",        run: true, perWeek: 5, focus: "legs", why: "strong legs and calves carry every mile" },
+  sport:    { label: "your sport",       run: true, perWeek: 3, focus: "full", why: "full-body strength powers quick starts and stops" },
+  everyday: { label: "everyday life",    run: true, perWeek: 3, focus: "full", why: "full-body strength makes kids, groceries and stairs easy" },
+  stronger: { label: "getting stronger", run: true, perWeek: 3, focus: "full", why: "the big lifts come first, and everything else follows" },
+};
+const isFaster = (G = GOAL) => G.key === "race" && (G.dist === "mile" || G.aim === "faster");
+const goalLabel = (G = GOAL) => G.key === "race" ? (isFaster(G) ? `a faster ${G.dist}` : G.dist && G.dist !== "none" ? `your ${G.dist}` : "your running") : GOALS[G.key].label;
+const distName = d => d === "mile" ? "Mile" : d === "half marathon" ? "Half" : d;
+const goalTotal = () => GOAL.perWeek * GOAL.weeks;
+// Home option B (Andrew, 2026-12-07): the 10-row muscle list becomes two lines. Names stay tappable, and the text keeps a non-colour cue.
+function recapHTML() {
+  const ks = Object.keys(MUSCLES).filter(k => MUSCLES[k].days !== undefined);
+  const btn = k => `<button class="rm" data-m="${k}">${MUSCLES[k].name}</button>`;
+  const list = a => a.length ? a.map(btn).join(", ") : "—";
+  return `<p class="recap"><span>Most rested <b>${list(ks.filter(k => MUSCLES[k].days >= 4))}</b></span><span>Still recovering <b>${list(ks.filter(k => MUSCLES[k].days <= 1))}</b></span></p>`;
+}
+function goalLine(done = GOAL.done, wk) {
+  const total = goalTotal(), week = wk || Math.min(GOAL.weeks, Math.floor(done / GOAL.perWeek) + 1);
+  const left = isFaster() ? (GOAL.best ? `Beat ${GOAL.best} · ${distName(GOAL.dist)}` : `Faster ${distName(GOAL.dist).toLowerCase()} · ${GOAL.weeks - week + 1} weeks to go`)
+    : GOAL.key === "race" && GOAL.dist !== "none" ? `${GOAL.dist} · ${GOAL.weeks - week + 1} weeks to go`
+    : `${GOALS[GOAL.key].label[0].toUpperCase() + GOALS[GOAL.key].label.slice(1)} · week ${week} of ${GOAL.weeks}`;
+  return `<div class="goal"><span>${left}</span><span>${done} of ${total}</span><i style="--p:${Math.round(done / total * 100)}%"></i></div>`;
+}
+const FOCUS = {
+  legs: { name: "Legs", groups: ["quads","glutes","hamstrings","calves"], view: "front",
+          gym: ["squat","rdl","legpress","curl","calf"], db: ["splitsquat","rdl","lunge","hipthrust","calf"], bw: ["splitsquat","lunge","bridge","calf"] },
+  push: { name: "Chest & Shoulders", groups: ["chest","shoulders","triceps"], view: "front",
+          gym: ["bench","ohp","dip","frontraise","pushdown"], db: ["pushup","ohp","frontraise","dip"], bw: ["pushup","dip"] },
+  pull: { name: "Back & Arms", groups: ["back","biceps"], view: "back",
+          gym: ["row","pullup","cablerow","bicepcurl","pushdown"], db: ["row","bicepcurl","rdl"], bw: ["chinup","pullup"] },
+  core: { name: "Core", groups: ["core"], view: "front",
+          gym: ["crunch","legraise","bridge"], db: ["crunch","bridge"], bw: ["crunch","bridge"] },
+  full: { name: "Full body", groups: ["quads","chest","back","shoulders","hamstrings","glutes"], view: "front",
+          gym: ["squat","bench","row","rdl","ohp"], db: ["splitsquat","pushup","row","rdl","ohp"], bw: ["splitsquat","pushup","bridge","crunch"] },
+};
+// starting loads (lb) by experience; db loads are per hand; machine moves use the stack number
+const LOADS = {
+  new:  { squat: 45, rdl: 65, bench: 45, ohp: 45, row: 45, legpress: 90, curl: 30, cablerow: 40, pushdown: 25, bicepcurl: 35, db: 15, hipthrust: 45 },
+  some: { squat: 135, rdl: 135, bench: 115, ohp: 75, row: 95, legpress: 180, curl: 50, cablerow: 70, pushdown: 40, bicepcurl: 55, db: 25, hipthrust: 95 },
+  exp:  { squat: 225, rdl: 185, bench: 185, ohp: 115, row: 155, legpress: 270, curl: 75, cablerow: 110, pushdown: 60, bicepcurl: 75, db: 45, hipthrust: 185 },
+};
+const BODYWEIGHT = new Set(["pushup","dip","pullup","chinup","crunch","legraise","bridge","nordic"]);
+const EXP_LABEL = { new: "New lifter", some: "Some experience", exp: "Experienced" }, GEAR_LABEL = { gym: "full gym", db: "dumbbells", bw: "bodyweight" };
+// dumbbell and bodyweight plans get the dumbbell versions of barbell moves (motion library v15)
+const DB_SWAP = { ohp: "dbohp", row: "dbrow", bicepcurl: "dbcurl", rdl: "dbrdl" };
+function buildPlan({ exp, gear, focus }) {
+  const f = FOCUS[focus], count = exp === "new" ? 4 : exp === "some" ? 5 : 6;
+  const ids = f[gear].slice(0, count).map(id => gear === "gym" ? id : DB_SWAP[id] || id);
+  const plan = ids.map((id, i) => {
+    const scheme = exp === "new" ? "2×12" : exp === "some" ? "3×10" : (i === 0 && !BODYWEIGHT.has(id) ? "4×6" : "3×10");
+    const isDb = MOVES[id].bar === "db" || (gear !== "gym" && !BODYWEIGHT.has(id) && id !== "calf");
+    const lb = BODYWEIGHT.has(id) || (gear === "bw") ? null : isDb ? LOADS[exp].db : (LOADS[exp][id] ?? (id === "calf" ? null : LOADS[exp].db));
+    return { id, rx: lb ? `${scheme} · ${lb} lb${isDb && id !== "hipthrust" ? " each" : ""}` : `${scheme} · body` };
+  });
+  const sets = plan.reduce((n, p) => n + +p.rx[0], 0), mins = Math.round(sets * 2.4 / 5) * 5;
+  return { plan, mins, f };
+}
+function mountOnboarding(phone, init = {}) {
+  const ans = { ...(init.ans || {}) }; let step = init.step || 0;
+  const qs = () => Q.filter(q => !q.when || q.when(ans));     // runners get the distance follow-up
+  const icon = (goal) => {
+    const f = FOCUS[GOALS[goal].focus], lit = new Set(f.groups);
+    return `<svg data-fit="1" viewBox="${VIEWBOX[f.view]}">${MM[f.view].map(part => part.d.map(d =>
+      `<path class="${part.m && lit.has(part.m) ? "lit" : part.slug === "hair" ? "hair" : ""}" d="${d}"/>`).join("")).join("")}</svg>`;
+  };
+  function render() {
+    const Qs = qs();
+    const dots = `<div class="dots">${Qs.map((_, i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>`;
+    let body;
+    if (step < Qs.length) {
+      const q = Qs[step];
+      body = `<h1>${q.title}</h1><p class="sub">${q.sub}</p>` + (q.input
+        ? `<input class="besttime" inputmode="numeric" placeholder="${ans.dist === "mile" ? "8:30" : ans.dist === "5K" ? "28:00" : ans.dist === "10K" ? "58:00" : "2:10:00"}" aria-label="Best time, minutes and seconds" value="${ans.best || ""}"><button class="go">Continue</button><button class="skip">Skip</button>`
+        : q.tiles
+        ? `<div class="tiles">${q.opts.map(([v, label], i) => `<button class="tile${i === q.opts.length - 1 ? " wide" : ""}${ans[q.key] === v ? " was" : ""}" data-v="${v}">${icon(v)}<b>${label}</b></button>`).join("")}</div>`
+        : `<div class="opts">${q.opts.map(([v, label, sub]) => `<button class="opt${ans[q.key] === v ? " was" : ""}" data-v="${v}"${ans[q.key] === v ? ' aria-current="true"' : ""}><b>${label}</b><span>${sub}</span></button>`).join("")}</div>`);
+    } else {
+      const r = buildPlan({ ...ans, focus: GOALS[ans.goal].focus }), G = GOALS[ans.goal], label = goalLabel({ key: ans.goal, dist: ans.dist, aim: ans.aim });
+      body = `<span class="kicker" style="margin-top:22px">TRAINING FOR ${label.toUpperCase()}</span>
+        <h1 style="margin-top:6px">${r.f.name}</h1>
+        <p class="sub">Day one is ${r.f.name.toLowerCase()}: ${G.why}.</p>
+        <p class="sub" style="margin-top:2px">${r.plan.length} moves · ~${r.mins} min · session 1 of ${G.perWeek * 8}</p>
+        <ul class="plan">${r.plan.map(p => `<li><svg class="demo" data-move="${p.id}"></svg><div><div class="nm">${MOVES[p.id].name}</div><div class="rx">${p.rx}</div></div></li>`).join("")}</ul>
+        <p class="fine">${ans.exp === "new" ? "Two sets of 12 at a weight you could lift a few more times. Add a little weight once every rep feels clean." : ans.exp === "some" ? "Three sets of 10." : "Heavy first lift (4×6, rest 2–3 min), then 3×10 for the rest."}
+          ${ans.gear === "gym" ? (ans.exp === "exp" ? "After it, lifts come in pairs: a set of one, then the other." : "After the first lift, lifts come in pairs: a set of one, then the other.") : "One round is a set of each move. Then go round again."}</p>
+        <button class="go">Start ${r.f.name.toLowerCase()}</button>`;
+    }
+    phone.innerHTML = `<div class="status"><span>9:41</span><span>●●●</span></div>
+      <div class="ob"><div class="ob-top"><button class="back${step > 0 ? " on" : ""}">‹ Back</button>${step < Qs.length ? dots : ""}<span style="width:40px"></span></div>${body}</div>`;
+    phone.querySelectorAll("svg[data-fit]").forEach(svg => {      // crop each icon to its lit muscles
+      const lit = [...svg.querySelectorAll("path.lit")]; if (!lit.length) return;
+      const b = lit.map(p => p.getBBox()).reduce((a, c) => ({ x1: Math.min(a.x1, c.x), y1: Math.min(a.y1, c.y), x2: Math.max(a.x2, c.x + c.width), y2: Math.max(a.y2, c.y + c.height) }), { x1: 1e9, y1: 1e9, x2: -1e9, y2: -1e9 });
+      const pad = Math.max(b.x2 - b.x1, b.y2 - b.y1) * .14;
+      if (GOALS[svg.closest(".tile").dataset.v].focus !== "full") svg.setAttribute("viewBox", `${b.x1 - pad} ${b.y1 - pad} ${b.x2 - b.x1 + 2 * pad} ${b.y2 - b.y1 + 2 * pad}`);
+    });
+    phone.querySelectorAll(".plan svg.demo").forEach(s => demo(s, s.dataset.move));
+  }
+  phone.addEventListener("click", e => {
+    const pick = e.target.closest("[data-v]");
+    if (pick) { const k = qs()[step].key; ans[k] = pick.dataset.v; if (k === "goal" || k === "dist") { delete ans.aim; delete ans.best; } step++; return render(); }
+    if (e.target.closest(".back.on")) { step--; return render(); }
+    const q = qs()[step];
+    if (q && q.input && e.target.closest(".go, .skip")) {
+      const v = phone.querySelector(".besttime").value.trim();
+      ans.best = e.target.closest(".go") && /^\d{1,2}(:\d{2}){1,2}$/.test(v) ? v : undefined; step++; return render(); }
+    if (e.target.closest(".go")) {
+      const r = applyAnswers(ans);
+      if (typeof APP !== "undefined" && APP) try { localStorage.setItem("might.ans", JSON.stringify(ans)); } catch (_) {}
+      remountAll(r.f.groups[0]);
+      launch(phone.id, "lift");      // first run: straight into the workout; the finish screen, then Home
+    }
+  });
+  render();
+}
+let ANS = { goal: "race", dist: "10K", aim: "finish", exp: "some", gear: "gym" };
+function applyAnswers(ans) {          // the answers set the goal, persona and day-one plan
+  const r = buildPlan({ ...ans, focus: GOALS[ans.goal].focus }), G = GOALS[ans.goal];
+  ANS = { ...ans };
+  PERSONA = { exp: ans.exp, gear: ans.gear };
+  GOAL = { key: ans.goal, dist: ans.dist, aim: ans.dist === "mile" ? "faster" : ans.aim, best: ans.best, perWeek: G.perWeek, weeks: 8, done: 0 };
+  PLAN = r.plan; TODAY = new Set(r.f.groups);
+  CARD = { title: r.f.name, meta: `${r.plan.length} moves · ~${r.mins} min`, why: `For ${goalLabel()}: ${G.why}.`, start: `Start ${r.f.name.toLowerCase()}` };
+  RUN.why = `For ${goalLabel()}: an easy run builds your base.`;
+  return r;
+}
+/* You tab: your answers, each one tappable to change it; Start over clears them */
+function mountYou(phone) {
+  const lab = key => (Q.find(q => q.key === key).opts.find(o => o[0] === ANS[key]) || [, "—"])[1];
+  const gl = goalLabel(), rows = [["goal", "Training for", gl[0].toUpperCase() + gl.slice(1)], ["exp", "Lifting", lab("exp")], ["gear", "Training with", lab("gear")]];
+  phone.innerHTML = `<div class="status"><span>9:41</span><span>●●●</span></div>
+    <div class="ob you"><div class="ob-top"><button class="back on">‹ Today</button><span></span><span style="width:40px"></span></div>
+      <h1>You</h1><p class="sub">Your answers shape every workout. Tap one to change it.</p>
+      <div class="opts">${rows.map(([k, label, val]) => `<button class="opt" data-k="${k}"><span>${label}</span><b>${val}</b></button>`).join("")}</div>
+      <button class="skip startover">Start over</button></div>
+    <nav><span data-tab="today">Today</span><span>Plan</span><span>History</span><span class="on">You</span></nav>`;
+  phone.addEventListener("click", e => {
+    const row = e.target.closest("[data-k]");
+    if (row) { const qs = Q.filter(q => !q.when || q.when(ANS)); return mountOnboarding(fresh(phone.id), { ans: ANS, step: qs.findIndex(q => q.key === row.dataset.k) }); }
+    if (e.target.closest(".back, [data-tab=today]")) return mountHome(fresh(phone.id));
+    if (e.target.closest(".startover")) { try { localStorage.removeItem("might.ans"); } catch (_) {} return mountOnboarding(fresh(phone.id), {}); }
+  });
+}
+/* ---------- A week with MIGHT: a scripted week, honest to the budget rules ----------
+   Running 10K = 2 lifts + 3 runs. The long run is on Saturday by default; everything else floats around it. */
+const LEGS = ["quads","glutes","hamstrings","calves"], UPPER = ["chest","shoulders","triceps","back","biceps"];
+FOCUS.upper = { name: "Upper body", groups: UPPER, view: "front",
+  gym: ["bench","row","ohp","pullup","pushdown","bicepcurl"], db: ["pushup","row","ohp","bicepcurl","dip"], bw: ["pushup","chinup","dip","pullup"] };
+const BASE = JSON.parse(JSON.stringify(MUSCLES));   // Monday morning, week 3: last week ended with Saturday's long run
+const DAYNAME = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const WEEK = [
+  { date: "MON 19 OCT", pick: "legs", did: "L", hits: LEGS,
+    why: "For your 10K: legs go first this week, far from Saturday's long run.",
+    rule: ["Most behind goes first", "Lifts and runs are both open. Legs lift today, five days before the long run."] },
+  { date: "TUE 20 OCT", pick: "easy", did: "R", hits: LEGS, src: "easy run",
+    why: "For your 10K: legs lifted yesterday, so today is an easy run, not a hard day.",
+    rule: ["Don't repeat", "Legs lifted yesterday. An easy run keeps legs working without a second hard day."] },
+  { date: "WED 21 OCT", pick: "upper", did: "L", hits: UPPER,
+    why: "For your 10K: legs are recovering from yesterday's run. Upper body is fresh.",
+    rule: ["Most recovered", "The run lit up the legs on the map. Upper body is the most recovered, so it's today's lift."] },
+  { date: "THU 22 OCT", pick: "easy", did: "R", hits: LEGS, src: "easy run",
+    why: "For your 10K: lifts are done this week. One easy run, then rest before Saturday.",
+    rule: ["Budget", "Both lifts are done. One easy run is left before the long run."] },
+  { date: "FRI 23 OCT", pick: "rest", did: "–",
+    why: "Long run tomorrow. Legs rest today.",
+    rule: ["Protect the long run", "Two easy runs and two lifts are in. Nothing hard the day before the long run."] },
+  { date: "SAT 24 OCT", pick: "long", did: "R", hits: LEGS, src: "long run",
+    why: "For your 10K: Saturday is long run day. Legs have had a day off for it.",
+    rule: ["Long run day", "Saturday by default. Miss it, and it moves to Sunday. Miss both, and it drops quietly."] },
+  { date: "SUN 25 OCT", pick: "rest", did: "–",
+    why: "Week done: two lifts and three runs. Next week starts tomorrow.",
+    rule: ["Week complete", "5 of 5 sessions. If any were missed, they'd drop quietly. No \"behind\" copy, ever."] },
+];
+function weekMorning(i) {            // the body map, card, strip and count on day i's morning
+  const mus = JSON.parse(JSON.stringify(BASE));
+  for (let j = 0; j < i; j++) {
+    (WEEK[j].hits || []).forEach(k => { mus[k].days = 0; mus[k].last = DAYNAME[j]; if (WEEK[j].src) mus[k].src = WEEK[j].src; else delete mus[k].src; });
+    Object.values(mus).forEach(m => m.days++);
+  }
+  const d = WEEK[i]; let card, today = [];
+  if (d.pick === "legs" || d.pick === "upper") {
+    const r = buildPlan({ ...PERSONA, focus: d.pick }); today = r.f.groups;
+    card = { title: r.f.name, meta: `${r.plan.length} moves · ~${r.mins} min`, start: `Start ${r.f.name.toLowerCase()}` };
+  } else if (d.pick === "easy") card = { title: "Easy run", meta: "30 min · easy pace", run: true, start: "Start run" };
+  else if (d.pick === "long") card = { title: "Long run", meta: "50 min · easy pace", run: true, start: "Start long run" };
+  else card = { title: "Rest day", meta: "", rest: "Rather move? Easy 20-min walk" };
+  card.why = d.why;
+  const done = 10 + WEEK.slice(0, i).filter(x => x.did !== "–").length;
+  const strip = DAYNAME.map((_, j) => j < i ? WEEK[j].did : j === i ? "today" : "");
+  return { mus, today, v: { date: d.date, card, done, week: 3, strip } };
+}
+function withMorning(m, fn) {         // borrow the shared state for one render, then put it back
+  const saveM = JSON.parse(JSON.stringify(MUSCLES)), saveT = TODAY, saveG = GOAL;
+  Object.keys(MUSCLES).forEach(k => { MUSCLES[k] = m.mus[k]; }); TODAY = new Set(m.today);
+  GOAL = WEEK_GOAL;                    // the scripted week is always the 10K persona, whatever onboarding picked
+  try { return fn(); } finally { Object.keys(MUSCLES).forEach(k => { MUSCLES[k] = saveM[k]; }); TODAY = saveT; GOAL = saveG; }
+}
+function mountWeek(row, startDay = 0) {
+  row.innerHTML = `<div class="col"><span class="label">Tap a day · Home that morning</span>
+    <div class="scrub" role="tablist">${WEEK.map((d, i) => `<button role="tab" data-i="${i}"><b>${d.date.slice(4, 6).trim()}</b>${DAYNAME[i]}</button>`).join("")}</div>
+    <div class="phone home" id="wkphone"></div><p class="rule"></p></div>`;
+  const phone = row.querySelector("#wkphone"); let i = startDay, m;
+  const render = () => {
+    m = weekMorning(i);
+    withMorning(m, () => { phone.innerHTML = homeHTML(m.v.card.run ? "run" : "lift", m.v); });
+    const t = phone.querySelector(".today-head svg"); if (t) mount(t, "run");
+    row.querySelectorAll(".scrub button").forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-selected", j === i); });
+    row.querySelector(".rule").innerHTML = `<b>${WEEK[i].rule[0]}</b>${WEEK[i].rule[1]}`;
+  };
+  row.addEventListener("click", e => { const b = e.target.closest(".scrub button"); if (b) { i = +b.dataset.i; render(); } });
+  phone.addEventListener("click", e => {
+    const mus = e.target.closest("[data-m]");
+    if (mus) return withMorning(m, () => openSheet(phone, mus.dataset.m));
+    if (e.target.closest(".close, .scrim")) return closeSheet(phone);
+  });
+  render();
+}
+/* ---------- On your wrist: five static watch screens, light motion only ---------- */
+function mountWrist(row) {
+  const wed = weekMorning(2), bench = PLAN.length && buildPlan({ ...PERSONA, focus: "upper" }).plan[0];
+  const wt = (l, r = "9:41") => `<div class="wt"><span>${l}</span><b>${r}</b></div>`;
+  const S = [
+    ["Today", `${wt("MIGHT")}<span class="k" style="margin-top:10px">TODAY · WED</span><h3 style="margin-top:2px">Upper body</h3>
+      <span class="sm">${buildPlan({ ...PERSONA, focus: "upper" }).plan.length} moves · ~${buildPlan({ ...PERSONA, focus: "upper" }).mins} min</span>
+      ${weekStrip(wed.v.strip)}<div class="wbtn">Start</div>`, "Pairs with 01 · Home"],
+    ["Run", `${wt("EASY RUN")}<div class="big wclock" style="margin-top:10px">12:48</div><span class="u">TIME</span>
+      <div style="display:flex;gap:14px;margin-top:8px"><div><div class="mid">10:30</div><span class="u">/MI</span></div><div><div class="mid wdist">1.22</div><span class="u">MI</span></div></div>
+      <div class="wdots"><i class="on"></i><i></i></div>`, "Pairs with 05 · Run. Swipe for Pause and End. A haptic tap each mile."],
+    ["Lift set", `${wt("UPPER BODY")}<span class="k" style="margin-top:10px">SET 2 OF 3</span><h3 style="margin-top:2px">${MOVES.bench.name}</h3>
+      <div class="mid" style="margin-top:8px">10 × ${bench ? bench.rx.match(/([\d.]+)\s*lb/)[1] : 115} lb</div><span class="sm" style="margin-top:2px">Turn the crown to adjust</span>
+      <div class="wbtn">Done</div>`, "Pairs with 03 · Session"],
+    ["Rest", `${wt("REST")}<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2A2D33" stroke-width="8"/>
+      <circle class="arc" cx="60" cy="60" r="52" fill="none" stroke="#FAF8F2" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7"/></svg>
+      <div><span class="mid wrest">1:12</span><span class="u">♥ 128</span></div></div><span class="sm" style="text-align:center;margin-top:6px">Next: set 3</span>`, "Pairs with 03 · Session, resting between sets"],
+    ["Finish", `${wt("DONE")}<span class="k" style="margin-top:10px">SESSION DONE</span><h3 style="margin-top:2px">Long run done</h3>
+      <span class="sm" style="margin-top:6px">Session 15 of 40 toward your 10K</span><div class="gbar" style="--p:${Math.round(15 / 40 * 100)}%"></div>
+      <div class="wbtn">Done</div>`, "Pairs with the finish screen · Saturday's long run"],
+  ];
+  row.innerHTML = S.map(([name, html, pair], i) => `<div class="col"><span class="label">${String(i + 1).padStart(2, "0")} · ${name}</span>
+    <div class="watch">${html}</div><p class="pair">${pair}</p></div>`).join("");
+  let run = 12 * 60 + 48, rest = 72;   // the run clock ticks; the rest ring counts down and loops
+  const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+  const tick = () => {
+    row.querySelector(".wclock").textContent = mmss(run); row.querySelector(".wdist").textContent = (run / 630).toFixed(2);
+    row.querySelector(".wrest").textContent = mmss(rest);
+    row.querySelector(".arc").style.strokeDashoffset = 326.7 * (1 - rest / 90);
+    run++; rest = rest > 0 ? rest - 1 : 90;
+  };
+  tick(); setInterval(() => row.isConnected && tick(), 1000);
+}
+function fresh(id) { const old = document.getElementById(id), n = old.cloneNode(false); old.replaceWith(n); return n; }
+function remountAll(focusMuscle) {
+  if (!document.getElementById("p1")) return;      // the ?onboarding board has no home phones
+  if (APP) return mountHome(fresh("p1"));           // ?app = one phone only
+  mountHome(fresh("p1")); mountHome(fresh("p2"), focusMuscle); mountSession(fresh("p3"), { skip: 4 }); mountHome(fresh("p4"), null, "run");
+}
+{ const r = buildPlan({ ...PERSONA, focus: "legs" }); PLAN = r.plan; CARD.meta = `${r.plan.length} moves · ~${r.mins} min`; }   // same persona as the first-run board
+const DEMO_ANS = { goal: "race", dist: "10K", aim: "finish", ...PERSONA };
+const APP = location.search.includes("app") || "app" in document.documentElement.dataset;
+if (APP) {                                              // ?app = one full-screen phone to try on a real phone (?app&first starts at the questions)
+  document.body.className = "app";
+  document.body.innerHTML = `<div class="phone home" id="p1"></div><button class="app-reset" title="Start over">↺</button><div class="splash">${MIGHT_LOGO.svg()}</div>`;
+  setTimeout(() => document.querySelector(".splash")?.remove(), 1800);
+  const ph = document.getElementById("p1");
+  let saved = null; try { saved = JSON.parse(localStorage.getItem("might.ans")); } catch (_) {}
+  // every launch starts at the questions (Andrew, 2026-12-10); saved answers come pre-picked so tapping through is quick
+  mountOnboarding(ph, (saved && GOALS[saved.goal] && !location.search.includes("first")) ? { ans: saved } : {});
+  const home = () => location.replace(location.pathname + (location.search.includes("app") ? "?app" : ""));
+  function restartMenu() {
+    if (document.querySelector(".restart")) return;
+    const m = document.createElement("div"); m.className = "restart";
+    m.innerHTML = `<div class="box" role="dialog" aria-label="Restart"><h2>Restart MIGHT?</h2><p>${localStorage.getItem("might.ans") ? "Restart goes back to the first question, with your answers picked." : "Restart goes back to the first question."}</p>
+      <button class="yes">Restart</button><button class="over">Clear my answers and restart</button><button class="no">Cancel</button></div>`;
+    m.onclick = e => {
+      if (e.target.closest(".yes")) return home();
+      if (e.target.closest(".over")) { try { localStorage.removeItem("might.ans"); } catch (_) {} return home(); }
+      if (e.target.closest(".no") || e.target === m) m.remove();
+    };
+    document.body.append(m);
+  }
+  document.querySelector(".app-reset").onclick = restartMenu;
+  let hold = null, at = null;                           // two-finger long press: hold two fingers still for 0.6 s
+  const cancel = () => { clearTimeout(hold); hold = null; };
+  document.addEventListener("touchstart", e => {
+    if (e.touches.length !== 2) return cancel();
+    at = [...e.touches].map(t => [t.clientX, t.clientY]);
+    hold = setTimeout(() => { hold = null; navigator.vibrate?.(10); restartMenu(); }, 600);
+  }, { passive: true });
+  document.addEventListener("touchmove", e => {
+    if (!hold || !at) return;
+    if ([...e.touches].some((t, i) => at[i] && Math.hypot(t.clientX - at[i][0], t.clientY - at[i][1]) > 12)) cancel();
+  }, { passive: true });
+  document.addEventListener("touchend", cancel); document.addEventListener("touchcancel", cancel);
+  start();
+  throw "app";                                          // stop: skip the boards below
+}
+const capture = ["runday", "onboarding", "homeopts", "focusopts"].some(k => location.search.includes(k));
+if (capture) document.querySelectorAll(".brand, .flow, .row:not(#firstrun)").forEach(el => el.remove());   // capture boards: one plain row
+if (location.search.includes("runday")) {             // ?runday = the run-day home and run screen side by side (for Figma capture)
+  document.querySelector(".row").innerHTML = `<div class="col"><span class="label">Run day · Today card set to Run</span><div class="phone home" id="p4"></div></div>
+    <div class="col"><span class="label">Run · timer, no sets</span><div class="phone session run" id="p5"></div></div>`;
+  mountHome(document.getElementById("p4"), null, "run");
+  mountRun(document.getElementById("p5"), { secs: 12 * 60 + 48 });
+  document.querySelectorAll(".caption").forEach(c => c.remove());
+} else if (location.search.includes("focusopts")) {          // ?focusopts = one job per screen: muscle sheet + session row tap (for Figma)
+  const row = document.querySelector(".row");
+  const SHEET = [
+    ["Now", "Demo, cue and every move for the muscle, tagged TODAY. Learn and browse at once"],
+    ["A · Today's moves", "Only today's moves for this muscle. The rest fold into one quiet line"],
+    ["B · Pick, then learn", "The sheet only lists. Tapping a move opens its demo full screen"],
+    ["C · Demo first", "No list. One big demo; swipe for the next move"],
+  ];
+  const SESS = [
+    ["Now", "Tapping Leg press to watch it makes it current and moves Done"],
+    ["A · Peek", "Tap plays the demo up top. Squat stays current; one button brings you back"],
+    ["B · Peek + do it now", "Same peek, plus a quiet link if you really want to switch moves"],
+    ["C · Open in place", "The tapped row opens with its loop. The top card never changes"],
+  ];
+  const col = (id, cls, n, sub) => `<div class="col"><span class="label">${n}</span><div class="phone ${cls}" id="${id}"></div><p class="caption">${sub}</p></div>`;
+  row.outerHTML = `<div class="optset"><h2>Muscle sheet · its one job: learn a move</h2><p class="lead">Tap Quads on Home</p><div class="row">${SHEET.map(([n, sub], i) => col("fs" + i, "home", n, sub)).join("")}</div></div>
+    <div class="optset"><h2>Session · its one job: log the current set</h2><p class="lead">Mid-squat, you tap Leg press to see how it goes</p><div class="row">${SESS.map(([n, sub], i) => col("fx" + i, "session", n, sub)).join("")}</div></div>`;
+  SHEET.forEach((_, i) => { try {
+    const ph = document.getElementById("fs" + i); mountHome(ph, "quads");
+    const sh = ph.querySelector(".sheet"), mu = MUSCLES.quads;
+    if (i === 1) {
+      const rest = [...sh.querySelectorAll(".list li")].filter(li => !li.querySelector(".pill"));
+      rest.forEach(li => li.remove());
+      sh.querySelectorAll(".pill").forEach(p => p.remove());
+      sh.querySelector(".list").insertAdjacentHTML("beforeend", `<li><button class="fo-more"><span>${rest.length} more quad moves</span><span>›</span></button></li>`);
+    }
+    if (i === 2) {
+      sh.querySelector(".stage").remove();
+      sh.querySelectorAll(".ex").forEach(b => { b.classList.remove("sel"); b.insertAdjacentHTML("beforeend", `<span class="fo-chev">›</span>`); });
+    }
+    if (i === 3) {
+      ph.classList.add("fo-big");
+      sh.querySelector(".list").remove();
+      const st = sh.querySelector(".stage"), n = mu.moves.length;
+      st.querySelector(".loop").textContent = `1 / ${n}`;
+      if (PLAN.some(p => p.id === mu.moves[0])) st.insertAdjacentHTML("beforeend", `<span class="fo-tag">IN TODAY'S WORKOUT</span>`);
+      st && st.insertAdjacentHTML("afterend", `<div class="fo-pager"><b>‹</b><span>SWIPE FOR THE NEXT MOVE</span><b>›</b></div><div class="fo-dots">${mu.moves.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div>`);
+    }
+  } catch (err) {} });   // the board predates the built version; old options may not rebuild
+  SESS.forEach((_, i) => {
+    const ph = document.getElementById("fx" + i); mountSession(ph, { skip: 1 });
+    const rows = [...ph.querySelectorAll(".list li.row")];
+    const curRow = rows.find(r => r.querySelector(".ex.sel")), peek = rows.find(r => PLAN[+r.querySelector(".ex").dataset.i].id === "legpress") || rows.find(r => r !== curRow && !r.querySelector(".fin"));
+    if (!peek) return;
+    const pid = PLAN[+peek.querySelector(".ex").dataset.i].id, cid = PLAN[+curRow.querySelector(".ex").dataset.i].id;
+    if (i === 0) { peek.querySelector(".ex").click(); return; }
+    if (i === 1 || i === 2) {
+      const st = ph.querySelector(".stage");
+      st.querySelector("h3").textContent = MOVES[pid].name; st.querySelector(".cue").textContent = cueOf(pid);
+      st.querySelector(".loop").textContent = "LOOP";
+      st.insertAdjacentHTML("afterbegin", `<span class="fo-chip">PREVIEW</span>`);
+      const sc = st.querySelector(".setcard");
+      sc.outerHTML = `<button class="fo-back">Back to ${MOVES[cid].name} · set ${parseRx(PLAN.find(p => p.id === cid).rx).n > 1 ? 2 : 1}</button>${i === 2 ? `<button class="fo-alt">Do ${MOVES[pid].name} now instead</button>` : ""}`;
+      demo(st.querySelector("svg.demo"), pid);
+      peek.classList.add("fo-peek");
+    }
+    if (i === 3) {
+      peek.insertAdjacentHTML("afterend", `<li class="fo-open"><svg class="demo fo-inline"></svg><p>${cueOf(pid)} · tap again to close</p></li>`);
+      demo(ph.querySelector(".fo-inline"), pid);
+    }
+  });
+} else if (location.search.includes("homeopts")) {          // ?homeopts = Home "too busy" options side by side (for Figma)
+  const row = document.querySelector(".row");
+  const OPTS = [
+    ["Now", "Goal bar, strip, map, 10-row muscle list, card"],
+    ["A · Map only", "List gone. Tap a muscle for its days. Goal as text, no bar"],
+    ["B · One line", "List becomes one line: most rested and still recovering"],
+    ["C · Fewer lines", "Goal sits on the date line. No bar, no list, bigger map"],
+  ];
+  row.innerHTML = OPTS.map(([n, sub], i) => `<div class="col"><span class="label">${n}</span><div class="phone home hopt hopt${i}" id="ho${i}"></div><p class="caption">${sub}</p></div>`).join("");
+  OPTS.forEach((_, i) => {
+    const ph = document.getElementById("ho" + i); ph.innerHTML = homeHTML("lift");
+    if (i === 0) return;
+    ph.querySelector(".recap")?.remove();   // Home is option B now; the board rebuilds each option from a bare map
+    const gl = ph.querySelector(".goal"); gl.querySelector("i").remove();
+    if (i === 2) {
+      const ks = Object.keys(MUSCLES).filter(k => MUSCLES[k].days !== undefined);
+      const rested = ks.filter(k => MUSCLES[k].days >= 4), resting = ks.filter(k => MUSCLES[k].days <= 1);
+      ph.querySelector(".bodymap").insertAdjacentHTML("afterend", `<p class="recap"><span>Most rested <b>${rested.map(k => MUSCLES[k].name).join(", ") || "—"}</b></span><span>Still recovering <b>${resting.map(k => MUSCLES[k].name).join(", ") || "—"}</b></span></p>`);
+    }
+    if (i === 3) {
+      const [left, right] = [...gl.querySelectorAll("span")].map(x => x.textContent);
+      ph.querySelector("header").innerHTML = `<span class="date">${left}</span><span class="date">${right}</span>`;
+      gl.remove();
+    }
+  });
+  document.querySelectorAll(".hopt svg.demo").forEach(s => s.dataset.move && demo(s, s.dataset.move));
+} else if (location.search.includes("onboarding")) {          // ?onboarding = the four onboarding screens side by side (for Figma capture)
+  const row = document.querySelector(".row");
+  const names = ["1 · Goal", "2 · Distance · runners only", "3 · Finish or beat my time · runners", "4 · Experience", "5 · Equipment", "6 · Day one"];
+  row.innerHTML = names.map((n, i) => `<div class="col"><span class="label">Onboarding ${n}</span><div class="phone onboard" id="ob${i}"></div></div>`).join("");
+  names.forEach((_, i) => mountOnboarding(document.getElementById("ob" + i), { step: i, ans: DEMO_ANS }));
+  document.querySelectorAll(".caption").forEach(c => c.remove());
+} else {
+const FIRST = ["1 · Goal", "2 · Distance · runners only", "3 · Finish or beat my time · runners", "4 · Experience", "5 · Equipment", "6 · Day one · then the workout, done, Home"];
+document.getElementById("firstrun").innerHTML = FIRST.map((n, i) => `<div class="col"><span class="label">${n}</span><div class="phone onboard" id="f${i}"></div></div>`).join("");
+FIRST.forEach((_, i) => mountOnboarding(document.getElementById("f" + i), { step: i, ans: i ? DEMO_ANS : {} }));
+mountHome(document.getElementById("p1"));
+mountHome(document.getElementById("p2"), "quads");
+mountSession(document.getElementById("p3"), { skip: 4 });   // squat done, RDL set 1 done: Leg press is up
+mountHome(document.getElementById("p4"), null, "run");
+mountRun(document.getElementById("p5"), { secs: 12 * 60 + 48 });
+mountWeek(document.getElementById("week"), +(new URLSearchParams(location.search).get("day") ?? 0));
+mountWrist(document.getElementById("wrist"));
+}
+start();
+</script>
+</body>
+</html>
