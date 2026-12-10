@@ -373,6 +373,13 @@
   .flow { max-width: 900px; margin: 56px auto 28px; text-align: center; }
   .flow:first-of-type { margin-top: 8px; }
   .flow h2 { font: 600 28px/1.2 var(--sans); color: var(--ink); letter-spacing: -.01em; }
+  /* brand lockup at the top of the screens page: app icon (ink on yellow) + wordmark in paper */
+  .brand { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 8px auto 48px; }
+  .brand .icon { width: 96px; height: 96px; border-radius: 22px; background: var(--accent); color: var(--base); display: grid; place-items: center; box-shadow: 0 12px 40px rgba(255,227,88,.18); }
+  .brand .icon svg { width: 80%; height: auto; }
+  .brand .word { color: var(--accent); line-height: 0; }
+  .brand .word svg { height: 96px; width: auto; }
+  @media (max-width: 560px) { .brand { gap: 16px; } .brand .icon { width: 64px; height: 64px; border-radius: 15px; } .brand .word svg { height: 60px; } }
   .flow p { margin-top: 6px; font: 400 14px/1.5 var(--sans); color: var(--ink-2); }
   /* week strip: done = L/R glyph in ink-2, today outlined, planned = dot. No yellow. */
   .wk { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 8px; text-align: center; }
@@ -435,6 +442,7 @@
 </head>
 <body>
 
+<div class="brand" id="brand"></div>
 <section class="flow"><h2>First time</h2><p>Three questions, then straight into the first workout. Home comes after it.</p></section>
 <div class="row" id="firstrun"></div>
 <section class="flow"><h2>Every time after</h2><p>Home picks today's workout from the week's lifts and runs, what's recovered, and the goal. Lift or Run is one tap.</p></section>
@@ -455,6 +463,7 @@
 
 <script src="musclemap-male.js"></script>
 <script src="might-logo.js"></script>
+<script>document.getElementById("brand").innerHTML = `<div class="icon">${MIGHT_LOGO.svg()}</div><div class="word">${MIGHT_LOGO.svg()}</div>`;</script>
 <script type="module">
 import { MOVES, mount, start, phase } from "./motion/might-motion.js?v=15";
 /* ---------- data ---------- */
@@ -727,7 +736,7 @@ function mountSession(phone, opts = {}) {
             : ["PLAIN SETS · FULL REST", rounds >= n ? "Done" : `${rounds} of ${n} sets`];
           return `<li class="grp"><span>${head[0]}</span><span>${head[1]}</span></li>` + b.map(i => { const p = PLAN[i], d = log[i].every(x => x.done);
             return `<li class="row${i === peek ? " peek" : ""}"><button class="ex${i === cur ? " sel" : ""}${d ? " fin" : ""}" data-i="${i}"><span class="thumb"><svg class="demo"></svg></span>
-              <div><div class="nm">${MOVES[p.id].name}</div><div class="rx">${(() => { const lg = log[i].filter(x => x.done); const same = d && lg.every(x => x.reps === lg[0].reps && x.lb === lg[0].lb); if (same) return `${lg.length}×${lg[0].reps}${lg[0].lb ? ` · ${lg[0].lb} lb` : ""}`; return lg.length ? lg.map(x => x.lb ? `${x.reps}×${x.lb}` : `${x.reps}`).join(" · ") + (lg[0].lb ? " lb" : " reps") : p.rx; })()}</div></div></button><span class="checks" aria-label="${log[i].filter(x => x.done).length} of ${log[i].length} sets done">${log[i].map((x, k) => `<i class="${x.done ? "on" : ""}${ack && ack.ex === i && ack.set === k ? " pop" : ""}"></i>`).join("")}</span>${i === cur && !d && edit === null ? (ack && ack.ex === i ? `<button class="logset ack" aria-live="polite" aria-label="Set ${ack.set + 1} logged">✓ Set ${ack.set + 1}</button>` : `<button class="logset" aria-label="Log set ${si + 1}, ${MOVES[p.id].name}">Done</button>`) : ""}</li>`; }).join(""); }).join("")}
+              <div><div class="nm">${MOVES[p.id].name}</div><div class="rx">${(() => { const lg = log[i].filter(x => x.done); const same = d && lg.every(x => x.reps === lg[0].reps && x.lb === lg[0].lb); if (same) return `${lg.length}×${lg[0].reps}${lg[0].lb ? ` · ${lg[0].lb} lb` : ""}`; return lg.length ? lg.map(x => x.lb ? `${x.reps}×${x.lb}` : `${x.reps}`).join(" · ") + (lg[0].lb ? " lb" : " reps") : p.rx; })()}</div></div></button>${circuit ? "" : `<span class="checks" aria-label="${log[i].filter(x => x.done).length} of ${log[i].length} sets done">${log[i].map((x, k) => `<i class="${x.done ? "on" : ""}${ack && ack.ex === i && ack.set === k ? " pop" : ""}"></i>`).join("")}</span>`}${i === cur && !d && edit === null ? (ack && ack.ex === i ? `<button class="logset ack" aria-live="polite" aria-label="Set ${ack.set + 1} logged">✓ Set ${ack.set + 1}</button>` : `<button class="logset" aria-label="Log set ${si + 1}, ${MOVES[p.id].name}">Done</button>`) : ""}</li>`; }).join(""); }).join("")}
         </ul>
       </div>
       ${allDone ? `<div class="dock">
@@ -1177,7 +1186,7 @@ if (APP) {                                              // ?app = one full-scree
   throw "app";                                          // stop: skip the boards below
 }
 const capture = ["runday", "onboarding", "homeopts", "focusopts"].some(k => location.search.includes(k));
-if (capture) document.querySelectorAll(".flow, .row:not(#firstrun)").forEach(el => el.remove());   // capture boards: one plain row
+if (capture) document.querySelectorAll(".brand, .flow, .row:not(#firstrun)").forEach(el => el.remove());   // capture boards: one plain row
 if (location.search.includes("runday")) {             // ?runday = the run-day home and run screen side by side (for Figma capture)
   document.querySelector(".row").innerHTML = `<div class="col"><span class="label">Run day · Today card set to Run</span><div class="phone home" id="p4"></div></div>
     <div class="col"><span class="label">Run · timer, no sets</span><div class="phone session run" id="p5"></div></div>`;
