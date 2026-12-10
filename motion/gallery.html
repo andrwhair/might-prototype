@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIGHT Motion Gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --base: #121014; --surface: #1B181E; --line: #2A2D33; --ink: #FAF8F2; --ink-2: #A3A7AD; --ink-3: #6E737A; --accent: #FFE358; --bad: #FF7A6B;
+          --sans: Inter, system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--base); color: var(--ink); font: 400 14px/1.45 var(--sans); padding: 28px 16px 48px; }
+  header { max-width: 1180px; margin: 0 auto 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; }
+  h1 { font: 600 26px var(--sans); letter-spacing: -.02em; }
+  h1 i { font-style: normal; color: var(--accent); }
+  .sum { font: 500 12px var(--mono); letter-spacing: .08em; color: var(--ink-2); }
+  .sum b { color: var(--accent); font-weight: 500; }
+  .ctl { margin-left: auto; display: flex; gap: 6px; }
+  .ctl button { font: 500 12px var(--mono); letter-spacing: .06em; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .ctl button[aria-pressed="true"] { color: var(--base); background: var(--accent); border-color: var(--accent); }
+  .grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .card { background: var(--surface); border-radius: 18px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .card svg { width: 100%; aspect-ratio: 108 / 126; display: block; background: var(--base); border-radius: 12px; }
+  .row { display: flex; align-items: baseline; gap: 8px; }
+  .nm { font: 600 15px var(--sans); letter-spacing: -.01em; }
+  .ok, .ko { margin-left: auto; font: 500 10px var(--mono); letter-spacing: .12em; }
+  .ok { color: var(--accent); } .ko { color: var(--bad); }
+  .src { font: 400 11px var(--mono); color: var(--ink-3); }
+  .src.mocap { color: var(--ink-2); }
+  .src.mocap::before { content: "● "; color: var(--accent); }
+  .why { font: 400 11px var(--mono); color: var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>M<i>i</i>ght motion</h1>
+    <p class="sum" id="sum"></p>
+  </div>
+  <div class="ctl" role="group" aria-label="Load">
+    <button data-load="plan" aria-pressed="true">PLAN LOAD</button>
+    <button data-load="heavy" aria-pressed="false">HEAVY</button>
+  </div>
+</header>
+<main class="grid" id="grid"></main>
+<script type="module">
+import { MOVES, mount, start, validate } from "./might-motion.js?v=15";
+const HEAVY = { back: 315, hand: 225, hip: 315, db: 60 };
+const grid = document.getElementById("grid"), sum = document.getElementById("sum");
+function render(load) {
+  grid.innerHTML = "";
+  let pass = 0, mocap = 0;
+  for (const [id, m] of Object.entries(MOVES)) {
+    const lb = load === "heavy" && m.bar ? HEAVY[m.bar] : undefined;
+    const r = validate(id, { lb });
+    const isMocap = /mocap|Mesh2Motion/.test(m.source);
+    pass += r.ok; mocap += isMocap;
+    const bad = r.frames.find(f => !f.ok);
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `<svg role="img" aria-label="${m.name} demo"></svg>
+      <div class="row"><span class="nm">${m.name}</span><span class="${r.ok ? "ok" : "ko"}">${r.ok ? "11/11 OK" : "FAIL"}</span></div>
+      <p class="src${isMocap ? " mocap" : ""}">${isMocap ? "mocap" : "keyframes + rules"}${lb ? ` · ${lb} lb` : ""}</p>
+      ${bad ? `<p class="why">${Object.entries(bad.res).filter(([, v]) => !v.ok).map(([k, v]) => k + ": " + v.detail).join("; ")}</p>` : ""}`;
+    grid.appendChild(card);
+    mount(card.querySelector("svg"), id, { lb });
+  }
+  const n = Object.keys(MOVES).length;
+  sum.innerHTML = `<b>${pass}/${n}</b> PASS BALANCE · JOINTS · CONTACT &nbsp;·&nbsp; ${mocap} FROM MOCAP`;
+}
+document.querySelectorAll(".ctl button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".ctl button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render(b.dataset.load);
+}));
+render("plan");
+start();
+</script>
+</body>
+</html>

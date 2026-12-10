@@ -4,7 +4,7 @@ set -e
 cd "$(dirname "$0")"
 SRC=~/dev/growth/.mockups
 cp "$SRC/musclemap-male.js" "$SRC/might-logo.js" .
-cp ~/dev/growth/motion/might-motion.js ~/dev/growth/motion/moves.js motion/
+cp ~/dev/growth/motion/might-motion.js ~/dev/growth/motion/moves.js ~/dev/growth/motion/gallery.html motion/
 sed -e 's|<html lang="en">|<html lang="en" data-app>|' -e '/FIGMA-CAPTURE/d' "$SRC/ember-home-today.html" > index.html
 sed -e '/FIGMA-CAPTURE/d' "$SRC/ember-home-today.html" > boards.html   # every screen at once, for review
 python3 - <<'PY'
