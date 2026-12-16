@@ -58,14 +58,14 @@ h3{font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:400;letter-spacin
 .card.hi .n{color:var(--ink)}
 
 /* hero */
-.hero{position:relative;min-height:calc(100svh - 56px);display:grid;place-items:center;overflow:hidden;padding:72px 24px}
+.hero{position:relative;min-height:calc((100svh - 56px)*.75);display:grid;place-items:center;overflow:hidden;padding:72px 24px}
 .hero .meta{position:absolute;top:24px;left:24px;right:24px;display:flex;justify-content:space-between;font:400 13px/1.5 var(--mono);color:var(--grey)}
 .hero .meta span:last-child{text-align:right}
 .hero .lock{width:min(420px,52vw);position:relative;z-index:2}
 .hero .mark{color:var(--y);width:100%}
 .orbit{position:absolute;inset:0}
 .hero .tag{text-align:right;color:var(--paper);font-size:clamp(15px,1.5vw,19px);font-weight:500;margin:12px 0 0;position:relative;z-index:2}
-.orbit img{position:absolute;width:clamp(110px,12vw,170px);border-radius:22px;border:5px solid #2a272e;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.orbit img{position:absolute;width:clamp(150px,24vw,340px);border-radius:40px;border:8px solid #2a272e;box-shadow:0 30px 60px rgba(0,0,0,.5)}
 @media(max-width:720px){.orbit img:nth-child(n+3){display:none}}
 .about{display:grid;gap:32px;grid-template-columns:1.2fr 1fr 1fr;align-items:start}
 .about h2{font-size:clamp(44px,5vw,64px)}
@@ -213,11 +213,11 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 <header class="hero" id="top">
 <div class="meta"><span>Andrew Hair<br>2026</span><span>UX/UI design<br>Mobile app<br>Brand identity</span></div>
 <div class="orbit" aria-hidden="true">
-<img src="img/scr-04-home.jpg" alt="" style="left:6%;top:16%;transform:rotate(-14deg)">
-<img src="img/scr-06-finish.jpg" alt="" style="right:6%;top:12%;transform:rotate(12deg)">
-<img src="img/scr-01-goal.jpg" alt="" style="left:20%;bottom:-6%;transform:rotate(9deg)">
-<img src="img/scr-05b-session-done.jpg" alt="" style="right:20%;bottom:-8%;transform:rotate(-10deg)">
-<img src="img/scr-03-plan.jpg" alt="" style="left:44%;top:-22%;transform:rotate(3deg);opacity:.5">
+<img src="img/scr-04-home.jpg" alt="" style="left:-6%;top:-8vw;transform:rotate(-14deg)">
+<img src="img/scr-06-finish.jpg" alt="" style="right:-6%;top:-12vw;transform:rotate(12deg)">
+<img src="img/scr-01-goal.jpg" alt="" style="left:12%;bottom:-43vw;transform:rotate(9deg)">
+<img src="img/scr-05b-session-done.jpg" alt="" style="right:12%;bottom:-44vw;transform:rotate(-10deg)">
+<img src="img/scr-03-plan.jpg" alt="" style="left:calc(50% - 12vw);top:-49vw;transform:rotate(3deg);opacity:.5">
 </div>
 <div class="lock"><div class="mark" data-logo></div><p class="tag">Strength for the life you want.</p></div>
 </header>
