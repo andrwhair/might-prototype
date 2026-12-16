@@ -316,6 +316,26 @@ section img{cursor:zoom-in}
 .show.flip>div:not(.ph){justify-self:end}
 .show+.link{height:56px}
 .link::before,.link::after{display:none}
+/* competitor cards, built on the page */
+.comps{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px var(--gut)}
+@media(max-width:760px){.comps{grid-template-columns:1fr}}
+.comp img{display:block;width:100%;aspect-ratio:820/420;object-fit:cover;object-position:left top}
+.cbody{padding:16px 0 0}
+.sw{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.sw i{width:14px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(250,248,242,.18)}
+.sw code{font:400 11px var(--mono);color:var(--dim);margin-left:6px;letter-spacing:.04em}
+.comp h4{margin:0 0 6px;font:600 17px/1.2 Inter,sans-serif;color:var(--paper)}
+.blk .comp p{margin:0 0 6px;max-width:none}
+.blk .comp p.br{color:var(--dim)}
+/* logo history: marks straight on the page, quiet grey, final in yellow */
+.hist{margin-top:28px;display:grid}
+.hrow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:var(--gut);padding:22px 0;border-top:1px solid var(--hair)}
+.blk .hlab{font:500 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--dim);margin:4px 0 0;text-transform:uppercase}
+.hmarks{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:22px 20px}
+.hmarks figure{margin:0}
+.hmarks img{display:block;height:34px;width:auto;max-width:100%;object-fit:contain;object-position:left center;cursor:default}
+.hmarks figcaption{margin-top:8px;font:400 12px/1.3 Inter,sans-serif;color:var(--dim)}
+@media(max-width:760px){.hrow{grid-template-columns:1fr}}
 .show:not(.flip) .ph{justify-items:end}
 .show.flip .ph{justify-items:start}
 @media(max-width:760px){.show .ph{justify-items:center}.show.flip>div:not(.ph){justify-self:start}}
@@ -377,7 +397,7 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 <div class="card hi"><div class="n">INSIGHT</div><p style="font-size:21px">The best part of most apps is the first-time questions. Then they stop asking.</p></div>
 </div></div>
 <div class="blk"><h3>No one is in the middle</h3><p class="lead">Left: up is how good it looks, across is how much it does. Right: up is how distinctive the brand is, across is logs it → plans it.</p><div class="fig"><img src="img/c-s04.jpg" alt="Two scatter charts placing about a dozen workout apps by design quality, depth and brand distinctiveness" loading="lazy"></div></div>
-<div class="blk"><h3>Competitive analysis</h3><p class="lead">Tall bold capitals, athletes in shadow and words like “beast mode.”</p><div class="fig"><img src="img/c-s05.jpg" alt="A board of competing fitness app brands and screens" loading="lazy"></div></div>
+<div class="blk"><h3>Competitive analysis</h3><p class="lead">Tall bold capitals, athletes in shadow and words like “beast mode.”</p><div class="comps"><article class="comp"><img src="img/comp/hevy.jpg" alt="Hevy App Store screenshots" loading="lazy"><div class="cbody"><div class="sw"><i style="background:#000000"></i><i style="background:#FFFFFF"></i><code>#000000 #FFFFFF</code></div><h4>Hevy</h4><p>15M users, 4.9★. Shipped adaptive programming Feb 2026. Public API, CSV, watch offline.</p><p class="br">No brand at all. Black lowercase wordmark, no ownable colour, “Log Workouts / Get Stronger”.</p></div></article><article class="comp"><img src="img/comp/fitbod.jpg" alt="Fitbod App Store screenshots" loading="lazy"><div class="cbody"><div class="sw"><i style="background:#12161F"></i><i style="background:#2ED3C6"></i><code>#12161F #2ED3C6</code></div><h4>Fitbod</h4><p>Adaptive-first. The nicest thing in the category to use. Utility ceiling for experienced lifters.</p><p class="br">Clinical teal-on-dark. Polished, and completely interchangeable.</p></div></article><article class="comp"><img src="img/comp/strong.jpg" alt="Strong App Store screenshots" loading="lazy"><div class="cbody"><div class="sw"><i style="background:#101010"></i><i style="background:#E8E8E8"></i><code>#101010 #E8E8E8</code></div><h4>Strong</h4><p>The classic logger. Best export of the old guard. v6.2 was maintenance only.</p><p class="br">Unstyled rather than minimal. Minimal by neglect.</p></div></article><article class="comp"><img src="img/comp/ladder.jpg" alt="Ladder App Store screenshots" loading="lazy"><div class="cbody"><div class="sw"><i style="background:#0E0E0E"></i><i style="background:#FFFFFF"></i><code>#0E0E0E #FFFFFF</code></div><h4>Ladder</h4><p>Apple App of the Year finalist 2025. Setup 5/5, ease 5/5. Six fixed workouts a week, iOS only.</p><p class="br">Best brand in the category: condensed all-caps, programs as sub-brands, named coaches, merch.</p></div></article><article class="comp"><img src="img/comp/alpha.jpg" alt="Alpha Progression App Store screenshots" loading="lazy"><div class="cbody"><div class="sw"><i style="background:#F2F2F2"></i><i style="background:#2F6FED"></i><code>#F2F2F2 #2F6FED</code></div><h4>Alpha Progression</h4><p>Deepest programming of the mainstream apps: RIR, deloads, equipment-aware gym profiles. 4.9★/40k. No watch app.</p><p class="br">Bro-generic name, #f2f2f2, checkmark feature lists. The most under-branded good product here.</p></div></article><article class="comp"><img src="img/comp/liftosaur.jpg" alt="Liftosaur App Store screenshots" loading="lazy"><div class="cbody"><div class="sw"><i style="background:#FFFFFF"></i><i style="background:#6C3FC5"></i><code>#FFFFFF #6C3FC5</code></div><h4>Liftosaur</h4><p>Scriptable programming in its own language. The deepest tool that exists. Free and open source.</p><p class="br">“The UI is nonsensical.” A dinosaur and a programming language. Distinctive, zero craft.</p></div></article><article class="comp"><img src="img/comp/rp.jpg" alt="RP Hypertrophy App Store screenshots" loading="lazy"><div class="cbody"><div class="sw"><i style="background:#0A0A0A"></i><i style="background:#D0202E"></i><code>#0A0A0A #D0202E</code></div><h4>RP Hypertrophy</h4><p>Best autoregulation: weekly volume adapts to logged soreness and joint pain. No offline mode. $35/mo.</p><p class="br">Carried entirely by Dr. Mike Israetel. A person’s brand, not a designed one.</p></div></article><article class="comp"><img src="img/comp/boostcamp.jpg" alt="Boostcamp App Store screenshots" loading="lazy"><div class="cbody"><div class="sw"><i style="background:#101418"></i><i style="background:#35D07F"></i><code>#101418 #35D07F</code></div><h4>Boostcamp</h4><p>11,000+ free named programs, free custom builder. “Deceivingly simple with deep features.”</p><p class="br">“App can be confusing to navigate.” No CSV export. Visually template-grade.</p></div></article></div><p class="cap">Brand colours are approximations from each app’s marketing site.</p></div>
 </div>
 </div></section>
 
@@ -413,7 +433,7 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 <div class="side"><div><small>04</small><h2>Logo</h2><p>The sketches, how the logo changed, and the final mark.</p></div></div>
 <div class="main">
 <div class="blk"><h3>Thumbnails</h3><p class="lead">Wordmark sketches: weight, slant, and the i as a person leaning in.</p><div class="sk"><img src="img/sketch-words.png" alt="Fourteen pencil sketches of the might wordmark" loading="lazy"></div></div>
-<div class="blk"><h3>How the logo changed</h3><p class="lead">Round-dot geometric, then script sketches in Illustrator, then traced in Figma. A flexing-arm i was tried and dropped.</p><div class="fig"><img src="img/c-s11.jpg" alt="Logo history from geometric round-dot letters to the final script" loading="lazy"></div></div>
+<div class="blk"><h3>How the logo changed</h3><p class="lead">Round-dot geometric, then script sketches in Illustrator, then traced in Figma. A flexing-arm i was tried and dropped.</p><div class="hist"><div class="hrow"><p class="hlab">01 · The first mark</p><div class="hmarks"><figure><img src="img/hist/h01.png" alt="Round-dot wordmark" loading="lazy"><figcaption>Round-dot wordmark</figcaption></figure><figure><img src="img/hist/h02.png" alt="The i figure alone" loading="lazy"><figcaption>The i figure alone</figcaption></figure></div></div><div class="hrow"><p class="hlab">02 · Script explorations</p><div class="hmarks"><figure><img src="img/hist/h03.png" alt="Starting image" loading="lazy"><figcaption>Starting image</figcaption></figure><figure><img src="img/hist/h04.png" alt="First vector trace" loading="lazy"><figcaption>First vector trace</figcaption></figure><figure><img src="img/hist/h05.png" alt="Swoosh" loading="lazy"><figcaption>Swoosh</figcaption></figure><figure><img src="img/hist/h06.png" alt="Swoosh" loading="lazy"><figcaption>Swoosh</figcaption></figure><figure><img src="img/hist/h07.png" alt="Swoosh" loading="lazy"><figcaption>Swoosh</figcaption></figure><figure><img src="img/hist/h08.png" alt="Swoosh" loading="lazy"><figcaption>Swoosh</figcaption></figure><figure><img src="img/hist/h09.png" alt="Swoosh" loading="lazy"><figcaption>Swoosh</figcaption></figure><figure><img src="img/hist/h10.png" alt="No swoosh" loading="lazy"><figcaption>No swoosh</figcaption></figure></div></div><div class="hrow"><p class="hlab">03 · Into Figma</p><div class="hmarks"><figure><img src="img/hist/h11.png" alt="Traced into Figma" loading="lazy"><figcaption>Traced into Figma</figcaption></figure><figure><img src="img/hist/h12.png" alt="i as a flexing arm" loading="lazy"><figcaption>i as a flexing arm</figcaption></figure><figure><img src="img/hist/h13.png" alt="Arm with a fist" loading="lazy"><figcaption>Arm with a fist</figcaption></figure><figure><img src="img/hist/h14.png" alt="Arm with a head" loading="lazy"><figcaption>Arm with a head</figcaption></figure><figure><img src="img/hist/h15.png" alt="Simpler arm" loading="lazy"><figcaption>Simpler arm</figcaption></figure><figure><img src="img/hist/h16.png" alt="Fist variant" loading="lazy"><figcaption>Fist variant</figcaption></figure></div></div><div class="hrow"><p class="hlab">04 · Today</p><div class="hmarks"><figure><img src="img/hist/h17.png" alt="The final mark" loading="lazy"><figcaption>The final mark</figcaption></figure></div></div></div></div>
 <div class="blk"><h3>The final logo</h3><p class="lead">A heavy, slanted script. The line joining the g and h suggests moving forward, with some fun.</p>
 <div class="lockups">
 <div class="gbox"><div class="gb" data-logo></div><small>Clear space = the i-dot · min 64 px</small></div>
@@ -576,13 +596,13 @@ footer .logo{color:var(--y);width:72px;line-height:0}
   }
 
   { // lightbox: click any picture to see it large; arrows step through every picture on the page
-    const pics = () => [...document.querySelectorAll("section img")].filter(i => !i.closest(".orbit") && i.naturalWidth > 120);
+    const pics = () => [...document.querySelectorAll("section img")].filter(i => !i.closest(".orbit,.hmarks") && i.naturalWidth > 120);
     let box = null, list = [], at = 0;
     const show = () => { const im = list[at]; box.querySelector("img").src = im.currentSrc || im.src; box.querySelector("img").alt = im.alt; box.querySelector(".cap").textContent = im.alt || im.closest("figure")?.querySelector("figcaption")?.textContent || ""; box.querySelector(".ct").textContent = `${at + 1} / ${list.length}`; };
     const close = () => { if (!box) return; box.remove(); box = null; document.body.style.overflow = ""; };
     const step = d => { at = (at + d + list.length) % list.length; show(); };
     document.addEventListener("click", e => {
-      const im = e.target.closest("section img"); if (!im || im.closest(".orbit") || box) return;
+      const im = e.target.closest("section img"); if (!im || im.closest(".orbit,.hmarks") || box) return;
       list = pics(); at = Math.max(0, list.indexOf(im));
       box = document.createElement("div"); box.className = "lb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Picture viewer");
       box.innerHTML = `<img alt=""><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><button class="nx" aria-label="Next">›</button><p class="cap"></p><span class="ct"></span>`;
