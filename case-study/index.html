@@ -262,6 +262,15 @@ section img{cursor:zoom-in}
 .jm .gap{grid-column:1/-1;border:0;padding:0;height:10px}
 .jm ul{margin:0;padding-left:14px}
 .jm li+li{margin-top:2px}
+/* journey map: no boxes, only subtle horizontal rules between rows */
+.jm{column-gap:28px;row-gap:0}
+.jm>div{border:0;border-top:0;border-radius:0;padding:20px 0 22px}
+.jm .st{padding:0 0 16px}
+.jm .rh{padding:20px 0 0}
+.jm .gap{height:0;padding:0;border-top:1px solid var(--hair)}
+.jm{min-width:0;grid-template-columns:120px repeat(4,minmax(0,1fr))}
+.scroll:has(.jm){margin-bottom:24px}
+@media(max-width:820px){.jm{min-width:720px}.scroll:has(.jm){padding-bottom:18px}}
 .stat{font-size:clamp(17px,1.6vw,22px);line-height:1.35;margin:0;color:var(--fg)}
 .stat b{font-weight:600}
 .wfs{display:grid;gap:18px;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -442,7 +451,7 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 <div class="rows"><div class="lane" id="lane3a"></div><div class="lane" id="lane3b"></div></div></div></div>
 </div></div>
 <p class="cap">Dashed = only for some goals. Filled = where you start and end up. One task per screen, and Home always shows what's next.</p></div>
-<div class="blk"><h3>Customer journey map</h3><p class="stat"><b>6 Stages</b> — from finding an app to coming back.<br><b>5 Characteristics</b> — drawn from the research.</p>
+<div class="blk"><h3>Customer journey map</h3><p class="stat"><b>4 Stages</b> — from finding an app to coming back.<br><b>5 Characteristics</b> — drawn from the research.</p>
 <div class="scroll" style="margin-top:28px"><div class="jm" id="jm"></div></div>
 <p class="cap">Questions, pain points and positive moments come from the research and competitor reviews, not from user testing.</p></div>
 <div class="blk"><h3>Wireframes</h3><p class="stat"><b>10 Screens</b> — the core flow, one task each.<br><b>Drawn from</b> — the final prototype, with colour and photos taken out.</p>
@@ -504,13 +513,13 @@ footer .logo{color:var(--y);width:72px;line-height:0}
   lane("lane3a", [["Tap a muscle"],["Its moves"],["Watch a move"]]);
   lane("lane3b", [["You · your answers"],["Change one"],["New plan on Home","f"]]);
 
-  const stages = ["Discovering","First open","Day-one plan","Workout","Finish","Coming back"];
+  const stages = ["Discovering","First open","Workout","Coming back"];
   const J = [
-    ["User actions", [["Browse the App Store","Compare screenshots"],["Pick a goal","Answer experience and equipment"],["Read the plan","Start the first workout"],["Do one set at a time","Log reps and weight"],["See the summary","Go back to Home"],["Open the app on a busy week","Check what's next"]]],
-    ["User questions", [["Which app is for me?","Is this only for athletes?"],["Why do you need this?","How long will this take?"],["Why these moves?","Is this right for my level?"],["How many sets are left?","Which weight?","How do I do this move?"],["Did that count?","How close am I to my goal?"],["What should I do today?","Did I miss too much?"]]],
-    ["Pain points", [["Every app looks the same","Loud words, athletes in shadow"],["Long setup forms","The questions stop after day one"],["Plans with no reason"],["Busy screens with many choices","Weights with no reason shown"],["Charts with no reading","Confetti instead of meaning"],["Plans assume a perfect week","Starting over feels like failing"]]],
-    ["Positive moments", [["“This one looks calm and clear.”"],["“It's asking about me.”"],["“That makes sense for my 10K.”"],["“I only had to tap Done.”"],["“1 of 40 toward my 10K.”"],["“It just picked something for today.”"]]],
-    ["Ideas & solutions", [["Calm brand: one yellow, real people","Promise strength for life, not looks"],["Three questions, about a minute","Answers saved, change any time under You"],["A one-line reason for every plan","Start straight from the plan"],["One set at a time","Big numbers with + and −","Tap a move to watch a looping demo"],["Plain summary: moves, sets, minutes","Progress toward your goal, not badges"],["Muscles you trained glow, then fade","Home picks the next workout from what's rested"]]]];
+    ["User actions", [["Browse the App Store","Compare screenshots"],["Pick a goal","Answer two questions","Start the first workout"],["Do one set at a time","See the summary"],["Open the app on a busy week","Check what's next"]]],
+    ["User questions", [["Which app is for me?","Is this only for athletes?"],["Why do you need this?","Is this right for my level?"],["How many sets are left?","How do I do this move?","Did that count?"],["What should I do today?","Did I miss too much?"]]],
+    ["Pain points", [["Every app looks the same","Loud words, athletes in shadow"],["Long setup forms","Plans with no reason"],["Busy screens with many choices","Confetti instead of meaning"],["Plans assume a perfect week","Starting over feels like failing"]]],
+    ["Positive moments", [["“This one looks calm and clear.”"],["“That makes sense for my 10K.”"],["“I only had to tap Done.”"],["“It just picked something for today.”"]]],
+    ["Ideas & solutions", [["Calm brand: one yellow, real people","Promise strength for life, not looks"],["Three questions, about a minute","A one-line reason for every plan"],["One set at a time, big numbers","Tap a move to watch a demo","Progress toward your goal, not badges"],["Muscles you trained glow, then fade","Home picks the next workout from what's rested"]]]];
   const ul = xs => `<ul>${xs.map(x => `<li>${x}</li>`).join("")}</ul>`;
   $("jm").innerHTML = `<div class="rh"></div>` + stages.map((t,i) => `<div class="st"><span>0${i+1}</span>${t}</div>`).join("")
     + J.map(([l,cells]) => `<div class="gap"></div><div class="rh">${l}</div>` + cells.map(c => `<div>${ul(c)}</div>`).join("")).join("");
