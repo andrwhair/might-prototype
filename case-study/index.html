@@ -310,6 +310,15 @@ section img{cursor:zoom-in}
 .say small{display:block;font:500 13px/1 var(--mono);color:var(--mut);letter-spacing:.08em;margin-bottom:18px}
 .chip{display:inline-block;background:var(--ink);padding:12px;border-radius:26px;box-shadow:0 24px 48px -18px rgba(18,16,20,.45);max-width:100%}
 .chip img{border-radius:16px;width:420px;max-width:100%}
+/* key screens: each text sits beside its own phone, vertically centred, on the side facing it; no connectors */
+.show>div:not(.ph),.show:first-child>div:not(.ph){align-self:center;padding-top:0}
+.show{gap:40px 48px}
+.show.flip>div:not(.ph){justify-self:end}
+.show+.link{height:56px}
+.link::before,.link::after{display:none}
+.show:not(.flip) .ph{justify-items:end}
+.show.flip .ph{justify-items:start}
+@media(max-width:760px){.show .ph{justify-items:center}.show.flip>div:not(.ph){justify-self:start}}
 @media(max-width:760px){.show{grid-template-columns:1fr}.show.flip .ph{order:0}.link{display:none}.say{max-width:none}}
 .phones{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 .phones img{border-radius:28px;border:6px solid #3a3640}
@@ -468,7 +477,8 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 <section class="dark found ruled" id="applications"><div class="wrap">
 <div class="side"><div><small>07</small><h2>Applications</h2><p>The brand out in the world: a t-shirt, a gym wall, a bag and a watch.</p></div></div>
 <div class="main">
-<div class="blk"><h3>The brand in the world</h3><div class="fig"><img src="img/c-s18.jpg" alt="Mockups of a MIGHT t-shirt, a gym wall, a gym bag and five watch screens" loading="lazy"></div></div>
+<div class="blk"><h3>The brand in the world</h3><div class="gallery"><figure><img src="img/w-01-tee-flat.jpg" alt="A black MIGHT tee laid flat, small yellow logo on the chest" loading="lazy"></figure><figure><img src="img/w-02-tee-trail.jpg" alt="A smiling hiker in a black MIGHT tee with a yellow pack" loading="lazy"></figure><figure><img src="img/w-03-gym-wall.jpg" alt="A home gym with the yellow MIGHT logo on a dark wall" loading="lazy"></figure><figure><img src="img/w-04-gym-bag.jpg" alt="A black gym bag with a large yellow MIGHT logo" loading="lazy"></figure></div></div>
+<div class="blk"><h3>On your wrist</h3><p class="lead">The same yellow Start and Done buttons, sized for a watch.</p><div class="fig" style="margin-top:28px"><img src="img/c-s18-watch.jpg" alt="Five watch screens: today, an easy run, a set of bench press, rest, and a finished long run" loading="lazy"></div></div>
 </div>
 </div></section>
 
