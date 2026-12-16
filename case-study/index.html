@@ -142,6 +142,10 @@ h3{font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:400;letter-spacin
 .scale>div:last-child{border-bottom:1px solid var(--line)}
 .scale code{margin:0;text-align:right}
 @media(max-width:700px){.fonts{grid-template-columns:1fr}.scale>div{grid-template-columns:32px 1fr}.scale code{grid-column:2;text-align:left}}
+/* readable measure: running text stays about three grid columns wide, like movo's copy blocks */
+.blk>p:not(.stmt):not(.abc):not(.sclab),.blk>ul,.found .lead,.found .cap,.found .stat{max-width:min(100%,46ch)}
+.found .row .blk p{max-width:none}
+.blk .stmt{max-width:16ch}
 /* lightbox */
 section img{cursor:zoom-in}
 .orbit img,nav img{cursor:default}
