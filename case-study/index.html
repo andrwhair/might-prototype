@@ -19,13 +19,15 @@ a{color:inherit}
 .scroll{overflow-x:auto}
 
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ink) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px;max-width:none;padding:0 32px}
 nav .logo{color:var(--y);width:64px;flex:none;line-height:0}
 svg.mk{width:100%;height:auto;display:block}
-.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.links a{flex:none;color:var(--grey);text-decoration:none;font:500 14px/1 Inter,sans-serif;padding:10px 12px;border-radius:99px}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:safe center}
+.links a{flex:none;color:#8a8790;text-decoration:none;font:500 14px/1 Inter,sans-serif;padding:9px 13px;border-radius:99px;transition:color .2s,background .2s}
 .links a:hover{color:var(--paper)}
-.links a.on{background:var(--y);color:var(--ink)}
+.links a.on{background:rgba(250,248,242,.08);color:var(--paper)}
+nav .cta{flex:none;background:var(--y);color:var(--ink);text-decoration:none;font:600 14px/1 Inter,sans-serif;padding:11px 18px;border-radius:99px}
+@media(max-width:700px){nav .cta{display:none}}
 
 /* bands */
 section{padding:88px 0 104px;background:var(--bg,var(--ink));color:var(--fg)}
@@ -75,6 +77,33 @@ h3{font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:400;letter-spacin
 .about p.lab{margin-bottom:20px}
 @media(max-width:860px){.about{grid-template-columns:1fr}}
 
+/* brand foundation, after the movo case study: title column left, dash subheads, faint column lines */
+.found{--rule:rgba(250,248,242,.06)}
+.found .wrap{display:grid;grid-template-columns:1fr 3fr;gap:0 40px;position:relative}
+.found .wrap::before{content:"";position:absolute;inset:-88px 24px -104px;pointer-events:none;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 25%);border-right:1px solid var(--rule)}
+.found .side{position:relative}
+.found .side>div{position:sticky;top:96px}
+.found .side small{display:block;font:400 13px/1 var(--mono);color:var(--grey);margin-bottom:14px}
+.found .side h2{font-size:clamp(40px,4vw,56px);font-weight:500;letter-spacing:-.03em}
+.found .side p{color:var(--grey);font-size:16px;margin:16px 0 0;max-width:30ch}
+.found .main{display:grid;gap:96px;min-width:0}
+.found .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.blk h3{font-size:19px;font-weight:600;color:var(--y);margin:0 0 18px;letter-spacing:-.01em}
+.blk h3::before{content:"";display:block;width:16px;border-top:1.5px solid rgba(250,248,242,.35);margin-bottom:14px}
+.blk p,.blk li{color:var(--grey);font-size:16px;line-height:1.55;margin:0}
+.blk ul{list-style:none;padding:0;margin:4px 0 0}
+.blk li::before{content:"·";margin-right:10px;color:#6d6a72}
+.blk h4{font-size:16px;font-weight:600;color:var(--paper);margin:26px 0 2px}
+.blk h4:first-of-type{margin-top:0}
+.blk .k{color:var(--paper);font-size:15px;margin-top:10px}
+.pers{display:grid;gap:2px}
+.pers div{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+.pers b{font-size:clamp(48px,6.4vw,92px);line-height:1;font-weight:600;letter-spacing:-.045em;color:#a9a5ae}
+.pers span{color:var(--grey);font-size:15px}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:start}
+.wheel{width:100%;max-width:640px;justify-self:center}
+.wheel text{font-family:Inter,sans-serif}
+@media(max-width:960px){.found .wrap{grid-template-columns:1fr}.found .wrap::before{display:none}.found .side>div{position:static;margin-bottom:48px}.found .row,.arch{grid-template-columns:1fr}}
 /* archetype legend */
 .two{display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center}
 .legend{display:grid;gap:28px}
@@ -210,8 +239,8 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 <body>
 <nav><div class="wrap"><a class="logo" href="#top" aria-label="Back to top" data-logo></a>
 <div class="links">
-<a href="#research">Research</a><a href="#brand">Brand</a><a href="#concepts">Concepts</a><a href="#logo">Logo</a><a href="#system">System</a><a href="#app">App</a><a href="#screens">Screens</a><a href="#applications">Applications</a><a href="#try">Try it</a>
-</div></div></nav>
+<a href="#research">Research</a><a href="#brand">Brand</a><a href="#concepts">Concepts</a><a href="#logo">Logo</a><a href="#system">System</a><a href="#app">App</a><a href="#screens">Screens</a><a href="#applications">Applications</a>
+</div><a class="cta" href="#try">Try it</a></div></nav>
 
 <header class="hero" id="top">
 <div class="meta"><span>Andrew Hair<br>2026</span><span>UX/UI design<br>Mobile app<br>Brand identity</span></div>
@@ -256,26 +285,27 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 </div>
 </div></section>
 
-<section class="light" id="brand"><div class="wrap">
-<div class="sh"><span>02/08</span><span>Brand</span></div>
-<div class="hd"><h2>A coach that tells you what to do, and why.</h2><p>Purpose: help people get strong for the life they want. Positioning: MIGHT tells you what to do and why, even on a busy week.</p></div>
-<div class="grid" id="traits"></div>
-<div class="grid" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">
-<div class="card hi"><div class="n">ARCHETYPE</div><p style="font-size:20px">The Sage, a wise guide. Requires little thought. “Help me get more fit for life.”</p></div>
-<div class="card" style="background:var(--ink);color:var(--paper)"><div class="n" style="color:var(--y)">NEVER</div><p style="font-size:20px">Hustle, grind, beast mode, flame icons, confetti, leaderboards, shirtless torsos, athletes in shadow.</p></div>
+<section class="dark found" id="brand"><div class="wrap">
+<div class="side"><div><small>02</small><h2>Brand</h2><p>Why MIGHT exists, how it sounds, and the archetype behind it.</p></div></div>
+<div class="main">
+<div class="row">
+<div class="blk"><h3>Why MIGHT exists</h3><p>To help people get strong for the life they want.</p></div>
+<div class="blk"><h3>Positioning</h3><p>MIGHT tells you what to do and why, even on a busy week.</p></div>
+<div class="blk"><h3>Never</h3><p>Hustle, grind, beast mode, flame icons, confetti, leaderboards, shirtless torsos, athletes in shadow.</p></div>
+</div>
+<div class="blk"><h3>Brand personality</h3><div class="pers" id="traits"></div></div>
+<div class="arch">
+<div class="blk"><h3>Brand archetype</h3>
+<h4>Primary: The Sage</h4><p>Values:</p><ul><li>Knowledge</li><li>Guidance</li><li>Clarity</li></ul><p class="k">Goal: tell you what to do today, and why.</p>
+<h4>Secondary: The Everyman</h4><p>Values:</p><ul><li>Belonging</li><li>Realism</li><li>Down to earth</li></ul><p class="k">Goal: strength for normal life.</p>
+<h4>Not: The Hero</h4><p>Win, conquer, no excuses. Most fitness brands live here.</p>
+</div>
+<svg class="wheel" id="wheel" viewBox="-390 -390 780 780" role="img" aria-label="Brand archetype wheel. MIGHT sits on the Sage, with the Everyman as its secondary archetype."></svg>
+</div>
 </div>
 </div></section>
 
-<section class="dark"><div class="wrap">
-<div class="hd"><h2>A Sage for everyday people.</h2><div><p class="lab" style="margin:0 0 10px">Brand archetype</p><p style="font-size:clamp(36px,4.4vw,56px);line-height:1;letter-spacing:-.03em;color:var(--y);margin:0 0 20px">The Sage</p><p style="margin:0">A Sage voice with an Everyman manner: smart, but never above the people it talks to.</p></div></div>
-<div class="two">
-<img src="img/wheel.jpg" alt="Brand archetype wheel with Sage highlighted in yellow, Everyman in dim yellow and Hero in grey" loading="lazy" style="max-width:560px;width:100%;margin:0 auto">
-<div class="legend">
-<div><i style="background:var(--y)"></i><div><b>MIGHT · SAGE</b><p>Knows the answer and says it once, plainly. Tells you what to do today, and why.</p></div></div>
-<div><i style="background:rgba(255,227,88,.45)"></i><div><b>AUDIENCE · EVERYMAN</b><p>People who want strength for normal life: hikes with their kids, trips without getting tired.</p></div></div>
-<div><i style="background:rgba(250,248,242,.22)"></i><div><b style="color:var(--paper)">MOST FITNESS BRANDS · HERO</b><p>Win, conquer, no excuses. Loud, and built for athletes.</p></div></div>
-</div></div>
-<div class="sub">
+<section class="light"><div class="wrap">
 <h3>Moodboard.</h3>
 <p class="lead">Dark backgrounds, one bright colour, big numbers, and real people doing things they love.</p>
 <div class="fig"><img src="img/c-s08.jpg" alt="Moodboard of yellow signage, glowing embers, departure boards and climbers, beside a column of logos from other brands" loading="lazy"></div>
@@ -433,7 +463,7 @@ footer .logo{color:var(--y);width:72px;line-height:0}
   $("agenda").innerHTML = agenda.map(([n,t,d,h]) => `<a class="card${n==="08"?" hi":""}" href="${h}" style="text-decoration:none"><div class="n">${n}</div><h4>${t}</h4><p style="opacity:.75;font-size:16px">${d}</p></a>`).join("");
 
   const traits = [["Decisive","Gives an answer, not a menu."],["Candid","Always explains why, in one line."],["Adaptable","Fits your goal, gear and experience."],["Unpretentious","No flashy graphics."],["Durable","Built to last, like gym gear."]];
-  $("traits").innerHTML = traits.map(([t,d],i) => `<div class="card"><div class="n">0${i+1}</div><h4>${t}</h4><p>${d}</p></div>`).join("");
+  $("traits").innerHTML = traits.map(([t,d]) => `<div><b>${t}</b><span>${d}</span></div>`).join("");
 
   const tiles = [["Ink","#121014","All backgrounds.","#FAF8F2"],["Surface","#1B181E","Cards and sheets.","#FAF8F2"],["Might yellow","#FFE358","Do this now. Always filled, with dark text.","#121014"],["Line","#2A2D33","Dividers, outlines.","#FAF8F2"],["Grey","#A3A7AD","Labels, secondary text.","#121014"],["Paper","#FAF8F2","Words and numbers.","#121014"]];
   const tile = ([n,h,d,fg]) => `<div class="tile" style="background:${h};color:${fg}${h==="#FAF8F2"?";box-shadow:inset 0 0 0 1px #d9d5cb":""}"><div>${n}<br><em>${d}</em></div><b>${h}</b></div>`;
@@ -468,6 +498,30 @@ footer .logo{color:var(--y);width:72px;line-height:0}
     ["06-finish","05 · Done","See <b>what you did</b> and <b>how close you are</b> to your goal. The logo signs it off.","finish-stats"]];
   $("showcase").innerHTML = shows.map(([f,k,t,cut],i) => (i ? `<div class="link ${i%2 ? "l" : "r"}"></div>` : "") + `<div class="show${i%2 ? " flip" : ""}"><div class="ph"><div class="iphone"><div class="scr">${SB}<img src="img/scr-${f}.jpg" alt="${k.slice(5)} screen" loading="lazy"></div></div></div><div><p class="say"><small>${k}</small>${t}</p></div></div>`).join("");
 
+
+  { // archetype wheel: 12 archetypes clockwise from the top, yellow arc on the Sage, grey on the Everyman
+    const O=["Innocent","Sage","Explorer","Outlaw","Magician","Hero","Lover","Jester","Everyman","Caregiver","Ruler","Creator"],
+      I=["Safety","Knowledge","Freedom","Liberation","Power","Mastery","Intimacy","Pleasure","Belonging","Service","Control","Innovation"],
+      B=["Dove","MIGHT","The North Face","Harley-Davidson","Disney","Nike","Godiva","Old Spice","IKEA","UNICEF","Mercedes-Benz","Apple"],
+      C=[["Spiritual","journey"],["Leave","a mark"],["Connect","to others"],["Provide","structure"]];
+    const pt=(r,a)=>{a=a*Math.PI/180;return [(r*Math.sin(a)).toFixed(1),(-r*Math.cos(a)).toFixed(1)]};
+    const seg=(r0,r1,a0,a1)=>{const [x0,y0]=pt(r1,a0),[x1,y1]=pt(r1,a1),[x2,y2]=pt(r0,a1),[x3,y3]=pt(r0,a0);return `M${x0} ${y0}A${r1} ${r1} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 0 0 ${x3} ${y3}Z`};
+    const arc=(r,a0,a1)=>{const [x0,y0]=pt(r,a0),[x1,y1]=pt(r,a1);return `M${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}`};
+    let g="";
+    O.forEach((o,k)=>{const a0=k*30,a1=a0+30,m=a0+15,flip=m>90&&m<270;
+      g+=`<path d="${seg(170,252,a0,a1)}" fill="${k===1?"#3a3518":"#232027"}" stroke="#121014" stroke-width="2"/>`;
+      g+=`<path d="${seg(96,170,a0,a1)}" fill="${k===1?"#FFE358":k===8?"#4d4527":"#2a272e"}" stroke="#121014" stroke-width="2"/>`;
+      g+=`<text transform="rotate(${m}) translate(0,-211)${flip?" rotate(180)":""}" text-anchor="middle" dominant-baseline="middle" font-size="13" letter-spacing="2" font-family="IBM Plex Mono,monospace" fill="${k===1?"#FFE358":k===8?"#d8c770":"#8f8b95"}">${o.toUpperCase()}</text>`;
+      const [ix,iy]=pt(133,m); g+=`<text x="${ix}" y="${iy}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="${k===1?"#121014":k===8?"#FAF8F2":"#77737c"}" font-weight="${k===1||k===8?600:400}">${I[k]}</text>`;
+      const [bx,by]=pt(318,m); g+=`<text x="${bx}" y="${by}" text-anchor="middle" dominant-baseline="middle" font-size="${k===1?17:14}" font-weight="${k===1?700:500}" fill="${k===1?"#FFE358":"#5f5b66"}">${B[k]}</text>`;
+    });
+    g+=`<circle r="96" fill="#1B181E" stroke="#121014" stroke-width="2"/><path d="M0 -96V96M-96 0H96" stroke="#121014" stroke-width="2"/>`;
+    C.forEach(([l1,l2],q)=>{const [x,y]=pt(50,45+q*90);g+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="11" fill="#77737c"><tspan x="${x}" dy="-.3em">${l1}</tspan><tspan x="${x}" dy="1.2em">${l2}</tspan></text>`;});
+    g+=`<path d="${arc(266,32,58)}" fill="none" stroke="#FFE358" stroke-width="7" stroke-linecap="round"/>`;
+    g+=`<path d="${arc(266,242,268)}" fill="none" stroke="rgba(250,248,242,.3)" stroke-width="7" stroke-linecap="round"/>`;
+    for (let k=0;k<12;k++){const [x0,y0]=pt(258,k*30),[x1,y1]=pt(292,k*30);g+=`<path d="M${x0} ${y0}L${x1} ${y1}" stroke="rgba(250,248,242,.12)" stroke-dasharray="2 4"/>`;}
+    $("wheel").innerHTML=g;
+  }
   const links = [...document.querySelectorAll(".links a")];
   const secs = links.map(a => document.querySelector(a.getAttribute("href")));
   const spy = new IntersectionObserver(es => {
