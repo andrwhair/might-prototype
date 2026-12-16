@@ -104,6 +104,40 @@ h3{font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:400;letter-spacin
 .wheel{width:100%;max-width:640px;justify-self:center}
 .wheel text{font-family:Inter,sans-serif}
 @media(max-width:960px){.found .wrap{grid-template-columns:1fr}.found .wrap::before{display:none}.found .side>div{position:static;margin-bottom:48px}.found .row,.arch{grid-template-columns:1fr}}
+.blk .stmt,.stmt{font-size:clamp(40px,4.8vw,72px);line-height:1;font-weight:600;letter-spacing:-.045em;color:#a9a5ae;margin:0 0 20px}
+.found .lead{color:var(--grey);font-size:16px}
+.found .stat{font-size:clamp(17px,1.5vw,20px);color:var(--paper)}
+.found .tiles{grid-template-columns:repeat(3,1fr);margin-top:8px}
+.found .tiles .intro{display:none}
+.found .spec{margin-top:8px;border:1px solid var(--line);border-bottom:0}
+.found .spec .sw{padding:0 20px}
+.found .spec .sw[style]{padding:0}
+.found .bleed{min-height:380px}
+.found .say b{color:var(--paper)}
+.found .say{color:#8a8790}
+.found .link::before{background:linear-gradient(rgba(250,248,242,.7),rgba(250,248,242,.08))}
+.found .link::after{background:var(--paper)}
+.found .iphone{box-shadow:inset 0 0 0 1.5px #77777c,inset 0 0 0 5px #111,0 50px 90px -30px rgba(0,0,0,.8)}
+.found .type .row{border-top-color:var(--line)}
+.found .card{background:#1B181E}
+.found .card.hi{background:var(--y)}
+.blk .card p{color:inherit;font-size:inherit;line-height:1.5}
+.blk .card.hi p{color:var(--ink)}
+.found .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.found #agenda .card{background:#1B181E}
+.blk .abc,.abc{font-size:clamp(56px,7.4vw,112px);line-height:.95;font-weight:600;letter-spacing:-.03em;color:#6f6b74;margin:40px 0 48px;word-spacing:100vw}
+.fonts{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.fonts small,.scale small{font:400 14px var(--mono);color:var(--grey)}
+.fonts h4{font-size:24px;font-weight:600;margin:6px 0 12px;color:var(--paper)}
+.fonts h4 em{font-style:normal;font-weight:400;font-size:15px;color:var(--y);margin-left:6px}
+.blk .fonts p{color:#b9b5be;font-size:17px;line-height:1.4}
+.fonts .m p,.fonts .m h4{font-family:var(--mono)}
+.fonts code,.scale code{display:block;font:400 12px var(--mono);color:#6d6a72;margin-top:12px}
+.sclab{font-weight:600;color:var(--paper)!important;margin:64px 0 0!important}
+.scale>div{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;border-top:1px solid var(--line);padding:22px 0}
+.scale>div:last-child{border-bottom:1px solid var(--line)}
+.scale code{margin:0;text-align:right}
+@media(max-width:700px){.fonts{grid-template-columns:1fr}.scale>div{grid-template-columns:32px 1fr}.scale code{grid-column:2;text-align:left}}
 /* lightbox */
 section img{cursor:zoom-in}
 .orbit img,nav img{cursor:default}
@@ -265,34 +299,29 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 <div class="lock"><div class="mark" data-logo></div><p class="tag">Strength for the life you want.</p></div>
 </header>
 
-<section class="light" id="project"><div class="wrap">
-<div class="sh"><span>00/08</span><span>The project</span></div>
-<div class="about">
-<h2>About</h2>
-<div><p class="lab">Problem</p><p>Fitness apps track workouts but don't explain them. They stop asking questions after day one, and they look the same: dark, loud and built for athletes.</p></div>
-<div><p class="lab">Solution</p><p>MIGHT is a coach that tells you what to do today, and why. A few questions on day one, then Home picks your workout. A calm brand for people who want strength for normal life.</p></div>
+<section class="dark found" id="project"><div class="wrap">
+<div class="side"><div><small>00</small><h2>The project</h2><p>A brand and app for people who want strength for normal life.</p></div></div>
+<div class="main">
+<div class="row">
+<div class="blk"><h3>Problem</h3><p>Fitness apps track workouts but don't explain them. They stop asking questions after day one, and they look the same: dark, loud and built for athletes.</p></div>
+<div class="blk"><h3>Solution</h3><p>MIGHT is a coach that tells you what to do today, and why. A few questions on day one, then Home picks your workout. A calm brand for people who want strength for normal life.</p></div>
 </div>
-<div class="grid" id="agenda" style="margin-top:64px"></div>
+<div class="blk"><h3>In this case study</h3><div class="grid" id="agenda"></div></div>
+</div>
 </div></section>
 
-<section class="dark" id="research"><div class="wrap">
-<div class="sh"><span>01/08</span><span>Research</span></div>
-<div class="hd"><h2>Apps track workouts. They don't explain them.</h2><p>What people want from getting stronger: trips without getting tired, hikes with their kids, energy left after work.</p></div>
+<section class="dark found" id="research"><div class="wrap">
+<div class="side"><div><small>01</small><h2>Research</h2><p>Who it's for, what they want, and what's already out there.</p></div></div>
+<div class="main">
+<div class="blk"><h3>The problem</h3><p class="stmt">Apps track workouts. They don't explain them.</p><p class="lead">What people want from getting stronger: trips without getting tired, hikes with their kids, energy left after work.</p>
 <div class="grid">
 <div class="card"><div class="n">AUDIENCE</div><p>People who lift, from beginners to experienced, who want to be told what to do today and why.</p></div>
 <div class="card"><div class="n">THE DROP-OFF</div><div class="big">80%</div><p>of people quit a fitness app within 30 days. Most apps track workouts but don't explain them or adjust when life gets busy.</p></div>
 <div class="card"><div class="n">THE SHIFT</div><div class="big">52%</div><p>of gym members are women, but most fitness brands still look like a supplement store.</p></div>
 <div class="card hi"><div class="n">INSIGHT</div><p style="font-size:21px">The best part of most apps is the first-time questions. Then they stop asking.</p></div>
-</div>
-<div class="sub">
-<h3>No one is in the middle.</h3>
-<p class="lead">Left: up is how good it looks, across is how much it does. Right: up is how distinctive the brand is, across is logs it → plans it.</p>
-<div class="fig"><img src="img/c-s04.jpg" alt="Two scatter charts placing about a dozen workout apps by design quality, depth and brand distinctiveness" loading="lazy"></div>
-</div>
-<div class="sub">
-<h3>Competitive analysis</h3>
-<p class="lead">Tall bold capitals, athletes in shadow and words like “beast mode.”</p>
-<div class="fig"><img src="img/c-s05.jpg" alt="A board of competing fitness app brands and screens" loading="lazy"></div>
+</div></div>
+<div class="blk"><h3>No one is in the middle</h3><p class="lead">Left: up is how good it looks, across is how much it does. Right: up is how distinctive the brand is, across is logs it → plans it.</p><div class="fig"><img src="img/c-s04.jpg" alt="Two scatter charts placing about a dozen workout apps by design quality, depth and brand distinctiveness" loading="lazy"></div></div>
+<div class="blk"><h3>Competitive analysis</h3><p class="lead">Tall bold capitals, athletes in shadow and words like “beast mode.”</p><div class="fig"><img src="img/c-s05.jpg" alt="A board of competing fitness app brands and screens" loading="lazy"></div></div>
 </div>
 </div></section>
 
@@ -313,101 +342,61 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 </div>
 <svg class="wheel" id="wheel" viewBox="-390 -390 780 780" role="img" aria-label="Brand archetype wheel. MIGHT sits on the Sage, with the Everyman as its secondary archetype."></svg>
 </div>
+<div class="blk"><h3>Moodboard</h3><p class="lead">Dark backgrounds, one bright colour, big numbers, and real people doing things they love.</p><div class="fig"><img src="img/c-s08.jpg" alt="Moodboard of yellow signage, glowing embers, departure boards and climbers, beside a column of logos from other brands" loading="lazy"></div></div>
 </div>
 </div></section>
 
-<section class="light"><div class="wrap">
-<h3>Moodboard.</h3>
-<p class="lead">Dark backgrounds, one bright colour, big numbers, and real people doing things they love.</p>
-<div class="fig"><img src="img/c-s08.jpg" alt="Moodboard of yellow signage, glowing embers, departure boards and climbers, beside a column of logos from other brands" loading="lazy"></div>
+<section class="dark found" id="concepts"><div class="wrap">
+<div class="side"><div><small>03</small><h2>Concepts</h2><p>Four directions, and what MIGHT took from each.</p></div></div>
+<div class="main">
+<div class="blk"><h3>Four directions</h3><p class="lead">Three use one bold colour on black and white (A to C). One uses colour to show information (D). MIGHT uses B's voice and D's main idea.</p><div class="fig"><img src="img/c-s09.jpg" alt="Four concept direction boards side by side, labelled A to D" loading="lazy"></div></div>
 </div>
 </div></section>
 
-<section class="light" id="concepts"><div class="wrap">
-<div class="sh"><span>03/08</span><span>Concepts</span></div>
-<div class="hd"><h2>Four directions.</h2><p>Three use one bold colour on black and white (A to C). One uses colour to show information (D). MIGHT uses B's voice and D's main idea.</p></div>
-<div class="fig"><img src="img/c-s09.jpg" alt="Four concept direction boards side by side, labelled A to D" loading="lazy"></div>
-</div></section>
-
-<section class="dark" id="logo" style="padding-bottom:0"><div class="wrap">
-<div class="sh"><span>04/08</span><span>Logo</span></div>
-<div class="hd"><h2>Thumbnails.</h2><p>Wordmark sketches: weight, slant, and the i as a person leaning in.</p></div>
-<div class="fig"><img src="img/c-s10.jpg" alt="Fourteen wordmark sketches of the word might" loading="lazy"></div>
-<div class="sub">
-<h3>How the logo changed.</h3>
-<p class="lead">Round-dot geometric, then script sketches in Illustrator, then traced in Figma. A flexing-arm i was tried and dropped.</p>
-<div class="fig"><img src="img/c-s11.jpg" alt="Logo history from geometric round-dot letters to the final script" loading="lazy"></div>
-</div>
-<div class="sub" style="margin-bottom:56px">
-<h3>The final logo.</h3>
-<p class="lead">A heavy, slanted script. The line joining the g and h suggests moving forward, with some fun.</p>
-</div>
-</div>
+<section class="dark found" id="logo"><div class="wrap">
+<div class="side"><div><small>04</small><h2>Logo</h2><p>The sketches, how the logo changed, and the final mark.</p></div></div>
+<div class="main">
+<div class="blk"><h3>Thumbnails</h3><p class="lead">Wordmark sketches: weight, slant, and the i as a person leaning in.</p><div class="fig"><img src="img/c-s10.jpg" alt="Fourteen wordmark sketches of the word might" loading="lazy"></div></div>
+<div class="blk"><h3>How the logo changed</h3><p class="lead">Round-dot geometric, then script sketches in Illustrator, then traced in Figma. A flexing-arm i was tried and dropped.</p><div class="fig"><img src="img/c-s11.jpg" alt="Logo history from geometric round-dot letters to the final script" loading="lazy"></div></div>
+<div class="blk"><h3>The final logo</h3><p class="lead">A heavy, slanted script. The line joining the g and h suggests moving forward, with some fun.</p>
 <div class="bleed">
 <div class="cons"><div class="gridbox" data-logo></div><small>Leave space equal to the i-dot · min 64 px wide</small></div>
 <div class="iconside"><div class="appicon" data-logo></div></div>
 </div>
-<div class="wrap" style="padding-top:56px;padding-bottom:104px">
-<div class="fig"><img src="img/c-s12.jpg" alt="The might script wordmark on dark, on yellow and on paper, as app icons, and the m crop" loading="lazy"></div>
-<p class="cap">White or black on any background, black on yellow. Smallest size: 64 px wide (wordmark), 16 px (m). Don't outline, stretch, re-slant or retype it.</p>
+<div class="fig" style="margin-top:16px"><img src="img/c-s12.jpg" alt="The might script wordmark on dark, on yellow and on paper, as app icons, and the m crop" loading="lazy"></div>
+<p class="cap">White or black on any background, black on yellow. Smallest size: 64 px wide (wordmark), 16 px (m). Don't outline, stretch, re-slant or retype it.</p></div>
 </div>
-</section>
-
-<section class="light" id="system" style="padding-bottom:0"><div class="wrap">
-<div class="sh"><span>05/08</span><span>System</span></div>
-<div class="hd"><h2>Colour: yellow on dark.</h2><p>Yellow is the only colour. It's always a filled shape with dark text on it, and it means “do this now.”</p></div>
-</div>
-<div class="tiles" id="tiles"></div>
-<div class="wrap">
-<div class="prop" aria-hidden="true"><i style="flex:70;background:#121014"></i><i style="flex:12;background:#1B181E"></i><i style="flex:3;background:#2A2D33"></i><i style="flex:5;background:#A3A7AD"></i><i style="flex:6;background:#FAF8F2;border:1px solid #d9d5cb"></i><i style="flex:4;background:#FFE358"></i></div>
-<p class="cap">Mostly dark. Yellow is about 4% of the screen: the Start button, today's muscles, the current set. Only one thing is yellow at a time.</p>
-
-</div>
-<div class="spec">
-<div class="wrap">
-<div class="meta"><span>№</span><span>theme</span></div>
-<div class="meta" style="border-bottom:0;padding:14px 0 18px"><b>(A)</b><span>Type for words</span></div>
-</div>
-<div class="wrap" style="border-top:1px solid var(--line)"><div class="pair" style="border-top:0">
-<div><div class="gl" aria-hidden="true">Aa</div></div>
-<div class="nm"><strong>Inter</strong><small>regular, medium, semi bold</small><em>SF Pro on device</em></div>
-</div></div>
-<div class="wrap">
-<div class="meta"><span>№</span><span>theme</span></div>
-<div class="meta" style="border-bottom:0;padding:14px 0 18px"><b>(B)</b><span>Type for numbers</span></div>
-</div>
-<div class="wrap" style="border-top:1px solid var(--line)"><div class="pair">
-<div><div class="gl m" aria-hidden="true">10</div></div>
-<div class="nm m"><strong>IBM Plex Mono</strong><small>regular, medium</small><em>Numbers don't shift as they change</em></div>
-</div></div>
-</div>
-<div class="wrap" style="padding-bottom:104px">
-<div class="type" style="margin-top:56px">
-<div>
-<p class="lab">Scale · words</p>
-<div class="row"><small>Display · 56 / Semi Bold</small><span style="font-size:clamp(32px,4vw,48px);font-weight:600;line-height:1.1">Legs done</span></div>
-<div class="row"><small>Title · 28 / Semi Bold</small><span style="font-size:26px;font-weight:600">What are you getting strong for?</span></div>
-<div class="row"><small>Body · 17 / Regular</small><span>Every workout builds toward it.</span></div>
-<div class="row"><small>Label · 13 / Medium</small><span style="font-size:14px;font-weight:500">Most rested · Back, Biceps</span></div>
-</div>
-<div>
-<p class="lab">Scale · numbers</p>
-<div class="num">10 × 135<span> lb</span></div>
-<p style="font:400 20px var(--mono);margin:24px 0 8px">04:01 ELAPSED · 10:30 /mi · 1 of 40</p>
-<p class="cap">Numbers are big. Labels are small. Small headings are mono capitals in yellow. The logo is drawn, not typed.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="dark"><div class="wrap">
-<div class="hd"><h2>The glow, the logo and photos.</h2><p>Visual elements used across the brand.</p></div>
-<div><img src="img/c-s15.jpg" alt="Home screen with glowing muscles, the finish screen signed with the logo, and a photography board" loading="lazy"></div>
 </div></section>
 
-<section class="char" id="app"><div class="wrap">
-<div class="sh"><span>06/08</span><span>App</span></div>
-<div class="hd"><h2>User flow</h2><p>Answer a few questions on day one. After that, Home picks your workout. You can change your answers under You.</p></div>
+<section class="dark found" id="system"><div class="wrap">
+<div class="side"><div><small>05</small><h2>System</h2><p>Colour, type and the visual elements used across the brand.</p></div></div>
+<div class="main">
+<div class="blk"><h3>Colour</h3><p class="stmt">Yellow on dark.</p><p class="lead">Yellow is the only colour. It's always a filled shape with dark text on it, and it means “do this now.”</p>
+<div class="tiles" id="tiles"></div>
+<div class="prop" aria-hidden="true"><i style="flex:70;background:#121014"></i><i style="flex:12;background:#1B181E"></i><i style="flex:3;background:#2A2D33"></i><i style="flex:5;background:#A3A7AD"></i><i style="flex:6;background:#FAF8F2;border:1px solid #d9d5cb"></i><i style="flex:4;background:#FFE358"></i></div>
+<p class="cap">Mostly dark. Yellow is about 4% of the screen: the Start button, today's muscles, the current set. Only one thing is yellow at a time.</p></div>
+<div class="blk"><h3>Type</h3><p class="lead">Inter for words, IBM Plex Mono for numbers. Numbers are big, labels are small, and the logo is drawn, not typed.</p>
+<p class="abc" aria-hidden="true">ABCDEFGHIJKLM NOPQRSTUVWXYZ</p>
+<div class="fonts">
+<div><small>01</small><h4>Inter <em>/ words &amp; interface</em></h4><p>abcdefghijklmnopqrstuvwxyz<br>0123456789 ?!&amp;@→</p><code>font-family: "Inter" · SF Pro on device</code></div>
+<div class="m"><small>02</small><h4>IBM Plex Mono <em>/ numbers &amp; labels</em></h4><p>abcdefghijklmnopqrstuvwxyz<br>0123456789 ×·:/</p><code>font-family: "IBM Plex Mono"</code></div>
+</div>
+<p class="sclab">Scale</p>
+<div class="scale">
+<div><small>01</small><span style="font:500 clamp(56px,6vw,88px)/1 var(--mono);letter-spacing:-.03em">10 × 135</span><code>Plex Mono 500 · 88</code></div>
+<div><small>02</small><span style="font-size:clamp(36px,3.6vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1.05">Legs done</span><code>Inter 600 · 56</code></div>
+<div><small>03</small><span style="font-size:28px;font-weight:600;letter-spacing:-.01em">What are you getting strong for?</span><code>Inter 600 · 28</code></div>
+<div><small>04</small><span style="font-size:17px">Every workout builds toward it.</span><code>Inter 400 · 17</code></div>
+<div><small>05</small><span style="font:500 13px var(--mono);letter-spacing:.08em;color:var(--y)">TODAY · SET 2 OF 3</span><code>Plex Mono 500 · 13 · caps</code></div>
+</div></div>
+<div class="blk"><h3>The glow, the logo and photos</h3><div class="fig"><img src="img/c-s15.jpg" alt="Home screen with glowing muscles, the finish screen signed with the logo, and a photography board" loading="lazy"></div></div>
+</div>
+</div></section>
+
+<section class="dark found" id="app"><div class="wrap">
+<div class="side"><div><small>06</small><h2>App</h2><p>How people move through MIGHT, from the first question to coming back.</p></div></div>
+<div class="main">
+<div class="blk"><h3>User flow</h3><p class="lead">Answer a few questions on day one. After that, Home picks your workout. You can change your answers under You.</p>
 <div class="scroll"><div class="flow">
 <div><p class="lanelab">FIRST TIME · ABOUT 1 MINUTE</p><div class="lane" id="lane1"></div></div>
 <div><p class="lanelab">EVERY TIME AFTER · OPEN, START, GO</p><div class="lane" id="lane2"></div></div>
@@ -415,31 +404,22 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 <div class="lane"><span class="pill f">Home</span><i class="c fix"></i>
 <div class="rows"><div class="lane" id="lane3a"></div><div class="lane" id="lane3b"></div></div></div></div>
 </div></div>
-<p class="cap">Dashed = only for some goals. Filled = where you start and end up. One task per screen, and Home always shows what's next.</p>
-
-<div class="sub">
-<div class="hd" style="margin-bottom:40px"><h2>Customer journey map</h2><p class="stat"><b>6 Stages</b> — from finding an app to coming back.<br><b>5 Characteristics</b> — drawn from the research.</p></div>
-<div class="scroll"><div class="jm" id="jm"></div></div>
-<p class="cap">Questions, pain points and positive moments come from the research and competitor reviews, not from user testing.</p>
+<p class="cap">Dashed = only for some goals. Filled = where you start and end up. One task per screen, and Home always shows what's next.</p></div>
+<div class="blk"><h3>Customer journey map</h3><p class="stat"><b>6 Stages</b> — from finding an app to coming back.<br><b>5 Characteristics</b> — drawn from the research.</p>
+<div class="scroll" style="margin-top:28px"><div class="jm" id="jm"></div></div>
+<p class="cap">Questions, pain points and positive moments come from the research and competitor reviews, not from user testing.</p></div>
+<div class="blk"><h3>Wireframes</h3><p class="stat"><b>10 Screens</b> — the core flow, one task each.<br><b>Drawn from</b> — the final prototype, with colour and photos taken out.</p>
+<div class="wfs" id="wfs" style="margin-top:28px"></div></div>
+<div class="blk" id="screens"><h3>Key screens</h3><p class="stat"><b>5 Screens</b> — one task each.</p>
+<div id="showcase" style="margin-top:40px"></div></div>
 </div>
-
-<div class="sub">
-<div class="hd" style="margin-bottom:40px"><h2>Wireframes</h2><p class="stat"><b>10 Screens</b> — the core flow, one task each.<br><b>Drawn from</b> — the final prototype, with colour and photos taken out.</p></div>
-<div class="wfs" id="wfs"></div>
-</div>
-
-
 </div></section>
 
-<section class="light" id="screens"><div class="wrap">
-<div class="hd"><h2>Key screens</h2><p class="stat"><b>5 Screens</b> — one task each.<br><b>Real parts</b> — cut straight from the app.</p></div>
-<div id="showcase"></div>
-</div></section>
-
-<section class="dark" id="applications"><div class="wrap">
-<div class="sh"><span>07/08</span><span>Applications</span></div>
-<div class="hd"><h2>The brand in the world.</h2><p>T-shirts, a gym wall, a bag and a watch.</p></div>
-<div class="fig"><img src="img/c-s18.jpg" alt="Mockups of a MIGHT t-shirt, a gym wall, a gym bag and five watch screens" loading="lazy"></div>
+<section class="dark found" id="applications"><div class="wrap">
+<div class="side"><div><small>07</small><h2>Applications</h2><p>The brand out in the world: a t-shirt, a gym wall, a bag and a watch.</p></div></div>
+<div class="main">
+<div class="blk"><h3>The brand in the world</h3><div class="fig"><img src="img/c-s18.jpg" alt="Mockups of a MIGHT t-shirt, a gym wall, a gym bag and five watch screens" loading="lazy"></div></div>
+</div>
 </div></section>
 
 <section class="yel" id="try"><div class="wrap">
