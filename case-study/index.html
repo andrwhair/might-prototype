@@ -146,6 +146,32 @@ h3{font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:400;letter-spacin
 .blk>p:not(.stmt):not(.abc):not(.sclab),.blk>ul,.found .lead,.found .cap,.found .stat{max-width:min(100%,46ch)}
 .found .row .blk p{max-width:none}
 .blk .stmt{max-width:16ch}
+/* final logo, quiet like movo: dashed construction box + small download tiles */
+.lockups{display:grid;gap:16px}
+.gbox{position:relative;border:1px dashed rgba(250,248,242,.22);display:grid;place-items:center;padding:56px 24px 64px;background:
+ linear-gradient(rgba(250,248,242,.05) 1px,transparent 1px) 0 0/100% 25%,
+ linear-gradient(90deg,rgba(250,248,242,.05) 1px,transparent 1px) 0 0/12.5% 100%}
+.gbox .gb{width:min(240px,60%);color:#d9d5ce;position:relative}
+.gbox .gb::after{content:"";position:absolute;left:-12%;right:-12%;top:62%;border-top:1px dashed rgba(250,248,242,.25)}
+.gbox small{position:absolute;left:16px;bottom:12px;font:400 12px var(--mono);color:var(--dim)}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:620px){.dl{grid-template-columns:1fr}}
+.mt{background:#1b181e;padding:28px 20px 18px;display:flex;flex-direction:column;gap:22px;cursor:pointer;text-decoration:none;transition:background .2s}
+.mt:hover{background:#242027}
+.mt.lt{background:#f2efe8}.mt.lt:hover{background:#fff}
+.mt span{width:min(120px,70%)}
+.mt em{font:normal 13px Inter,sans-serif;color:var(--t2)}
+.mt.lt em{color:#6c6870}
+.sk img{display:block;width:100%;height:auto;opacity:.85}
+/* user flow spacing: labels sit clear of their row, flow clear of the intro and caption */
+.blk .lanelab{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--grey);margin:0 0 18px}
+.blk .scroll:has(.flow){margin:32px 0 24px}
+/* photography grid, like movo: square crops, no frames, tight gutter, each opens in the lightbox */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut)}
+@media(max-width:820px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gallery figure{margin:0}
+.gallery img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.blk .gallery,.blk .lockups,.blk .sk{margin-top:28px}
 /* lightbox */
 section img{cursor:zoom-in}
 .orbit img,nav img{cursor:default}
@@ -364,14 +390,16 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 <section class="dark found ruled" id="logo"><div class="wrap">
 <div class="side"><div><small>04</small><h2>Logo</h2><p>The sketches, how the logo changed, and the final mark.</p></div></div>
 <div class="main">
-<div class="blk"><h3>Thumbnails</h3><p class="lead">Wordmark sketches: weight, slant, and the i as a person leaning in.</p><div class="fig"><img src="img/c-s10.jpg" alt="Fourteen wordmark sketches of the word might" loading="lazy"></div></div>
+<div class="blk"><h3>Thumbnails</h3><p class="lead">Wordmark sketches: weight, slant, and the i as a person leaning in.</p><div class="sk"><img src="img/sketch-words.png" alt="Fourteen pencil sketches of the might wordmark" loading="lazy"></div></div>
 <div class="blk"><h3>How the logo changed</h3><p class="lead">Round-dot geometric, then script sketches in Illustrator, then traced in Figma. A flexing-arm i was tried and dropped.</p><div class="fig"><img src="img/c-s11.jpg" alt="Logo history from geometric round-dot letters to the final script" loading="lazy"></div></div>
 <div class="blk"><h3>The final logo</h3><p class="lead">A heavy, slanted script. The line joining the g and h suggests moving forward, with some fun.</p>
-<div class="bleed">
-<div class="cons"><div class="gridbox" data-logo></div><small>Leave space equal to the i-dot · min 64 px wide</small></div>
-<div class="iconside"><div class="appicon" data-logo></div></div>
-</div>
-<div class="fig" style="margin-top:16px"><img src="img/c-s12.jpg" alt="The might script wordmark on dark, on yellow and on paper, as app icons, and the m crop" loading="lazy"></div>
+<div class="lockups">
+<div class="gbox"><div class="gb" data-logo></div><small>Clear space = the i-dot · min 64 px</small></div>
+<div class="dl">
+<a class="mt" data-fill="#FFE358" data-name="might-yellow"><span data-logo style="color:#FFE358"></span><em>Yellow · SVG</em></a>
+<a class="mt lt" data-fill="#121014" data-name="might-dark"><span data-logo style="color:#121014"></span><em>Dark · SVG</em></a>
+<a class="mt" data-fill="#FAF8F2" data-name="might-white"><span data-logo style="color:#FAF8F2"></span><em>White · SVG</em></a>
+</div></div>
 <p class="cap">White or black on any background, black on yellow. Smallest size: 64 px wide (wordmark), 16 px (m). Don't outline, stretch, re-slant or retype it.</p></div>
 </div>
 </div></section>
@@ -397,7 +425,8 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 <div><small>04</small><span style="font-size:17px">Every workout builds toward it.</span><code>Inter 400 · 17</code></div>
 <div><small>05</small><span style="font:500 13px var(--mono);letter-spacing:.08em;color:var(--y)">TODAY · SET 2 OF 3</span><code>Plex Mono 500 · 13 · caps</code></div>
 </div></div>
-<div class="blk"><h3>The glow, the logo and photos</h3><div class="fig"><img src="img/c-s15.jpg" alt="Home screen with glowing muscles, the finish screen signed with the logo, and a photography board" loading="lazy"></div></div>
+<div class="blk"><h3>The glow and the logo</h3><p class="lead">Muscles you trained recently glow, then fade. The logo signs off every finished workout.</p><div class="fig"><img src="img/c-s15-glow.jpg" alt="Home screen with glowing muscles, and the finish screen signed with the logo" loading="lazy"></div></div>
+<div class="blk"><h3>Photography</h3><p class="lead">Photos show what strength makes possible: trails with kids, trips without fatigue. Faces show joy, and every frame carries one bright colour. The body is never the subject.</p><div class="gallery"><figure><img src="img/ph-01-trail.jpg" alt="A mum and daughter hike uphill with poles, a yellow pack on her back" loading="lazy"></figure><figure><img src="img/ph-02-shoulders.jpg" alt="A dad carries his son on his shoulders along a lakeside path" loading="lazy"></figure><figure><img src="img/ph-03-riding.jpg" alt="A couple ride bikes side by side at sunset, laughing" loading="lazy"></figure><figure><img src="img/ph-04-water.jpg" alt="A mum and son run along the shoreline at the beach" loading="lazy"></figure><figure><img src="img/ph-05-view.jpg" alt="A child in a helmet climbs a rope course into the sun" loading="lazy"></figure><figure><img src="img/ph-06-backyard.jpg" alt="A family runs across a field flying a red kite" loading="lazy"></figure><figure><img src="img/ph-07-paddling.jpg" alt="Two friends paddle red and yellow kayaks on a lake" loading="lazy"></figure><figure><img src="img/ph-08-climbing.jpg" alt="Two women laugh together at a climbing wall" loading="lazy"></figure></div></div>
 </div>
 </div></section>
 
@@ -456,6 +485,7 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 {
   const svg = window.MIGHT_LOGO ? MIGHT_LOGO.svg("mk") : "might";
   document.querySelectorAll("[data-logo]").forEach(e => e.innerHTML = svg);
+  document.querySelectorAll(".mt").forEach(a => { a.download = a.dataset.name + ".svg"; a.href = "data:image/svg+xml;charset=utf-8," + encodeURIComponent((window.MIGHT_LOGO ? MIGHT_LOGO.svg("", a.dataset.fill) : "").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')); });
   const $ = id => document.getElementById(id);
 
   const agenda = [["01","Research","Who it's for, the competition, brand words and a moodboard.","#research"],["02","Brand","Purpose, personality, archetype and moodboard.","#brand"],["03","Concepts","Four different directions.","#concepts"],["04","Logo","Sketches, how it changed and the final logo.","#logo"],["05","System","Colour, type and other visual elements.","#system"],["06","App","The user flow, journey map and key screens.","#app"],["07","Applications","The brand on real things.","#applications"],["08","Live demo","Trying the app on a phone.","#try"]];
