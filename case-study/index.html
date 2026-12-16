@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIGHT · Brand and app</title>
+<meta name="claude:search" content="A long scrolling case-study page for MIGHT, a strength training app brand. It walks through research, the brand, concepts, the logo, the visual system, the app flow and journey map, and real-world applications, ending with a link to try the prototype. Alternating dark and cream bands with a single bright yellow accent, like a Behance UX case study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#121014;--surf:#1B181E;--char:#232027;--line:#2A2D33;--grey:#A3A7AD;--paper:#FAF8F2;--cream:#EFECE4;--y:#FFE358;--mono:"IBM Plex Mono",ui-monospace,monospace;--fg:var(--paper);--mut:var(--grey);--card:var(--surf);--rule:var(--line)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.scroll{overflow-x:auto}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ink) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:56px}
+nav .logo{color:var(--y);width:64px;flex:none;line-height:0}
+svg.mk{width:100%;height:auto;display:block}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--grey);text-decoration:none;font:500 14px/1 Inter,sans-serif;padding:10px 12px;border-radius:99px}
+.links a:hover{color:var(--paper)}
+.links a.on{background:var(--y);color:var(--ink)}
+
+/* bands */
+section{padding:88px 0 104px;background:var(--bg,var(--ink));color:var(--fg)}
+.light{--bg:var(--paper);--fg:var(--ink);--mut:#5d5a60;--card:var(--cream);--rule:#d9d5cb}
+.dark{--bg:var(--ink)}
+.char{--bg:var(--char);--card:#2d2a31;--rule:#3a3640}
+.yel{--bg:var(--y);--fg:var(--ink);--mut:#4a4422;--card:#f5d63f;--rule:#d8bf3c}
+
+/* section head, like a case study: number, hairline, big title, text on the right */
+.sh{display:flex;justify-content:space-between;font:400 14px/1 var(--mono);color:var(--mut);padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:28px}
+.hd{display:grid;gap:16px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:end;margin-bottom:48px}
+h2{font-size:clamp(44px,6.4vw,88px);line-height:1;font-weight:400;letter-spacing:-.035em;margin:0}
+.hd p{margin:0;color:var(--mut);font-size:clamp(17px,1.5vw,20px);max-width:52ch}
+h3{font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:400;letter-spacing:-.02em;margin:0 0 10px}
+.lead{color:var(--mut);font-size:18px;max-width:60ch;margin:0 0 28px}
+.sub{margin-top:88px}
+.lab{font:500 13px/1.3 var(--mono);letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin:0 0 12px}
+.dark .lab,.char .lab{color:var(--y)}
+.fig{border-radius:18px;overflow:hidden;background:var(--surf)}
+.cap{color:var(--mut);font-size:15px;margin-top:14px;max-width:80ch}
+
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.card{background:var(--card);border-radius:20px;padding:28px}
+.card .n{font:500 14px/1 var(--mono);color:var(--mut);margin-bottom:18px;letter-spacing:.06em}
+.dark .card .n,.char .card .n{color:var(--y)}
+.card .big{font-size:64px;font-weight:500;letter-spacing:-.03em;line-height:1;margin-bottom:12px}
+.card h4{font-size:26px;font-weight:500;margin:0 0 6px}
+.card p{margin:0}
+.card.hi{background:var(--y);color:var(--ink)}
+.card.hi .n{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 56px);display:grid;place-items:center;overflow:hidden;padding:72px 24px}
+.hero .meta{position:absolute;top:24px;left:24px;right:24px;display:flex;justify-content:space-between;font:400 13px/1.5 var(--mono);color:var(--grey)}
+.hero .meta span:last-child{text-align:right}
+.hero .lock{width:min(420px,52vw);position:relative;z-index:2}
+.hero .mark{color:var(--y);width:100%}
+.orbit{position:absolute;inset:0}
+.hero .tag{text-align:right;color:var(--paper);font-size:clamp(15px,1.5vw,19px);font-weight:500;margin:12px 0 0;position:relative;z-index:2}
+.orbit img{position:absolute;width:clamp(110px,12vw,170px);border-radius:22px;border:5px solid #2a272e;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+@media(max-width:720px){.orbit img:nth-child(n+3){display:none}}
+.about{display:grid;gap:32px;grid-template-columns:1.2fr 1fr 1fr;align-items:start}
+.about h2{font-size:clamp(44px,5vw,64px)}
+.about p{margin:0;color:var(--mut)}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+
+/* archetype legend */
+.two{display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center}
+.legend{display:grid;gap:28px}
+.legend>div{display:grid;grid-template-columns:24px 1fr;gap:16px}
+.legend i{width:24px;height:24px;border-radius:6px;margin-top:4px}
+.legend b{display:block;font:500 14px/1.3 var(--mono);letter-spacing:.06em;color:var(--y);margin-bottom:4px}
+.legend p{margin:0;font-size:19px}
+
+/* logo construction + colour tiles (full bleed) */
+.bleed{display:grid;grid-template-columns:1fr 1fr;min-height:460px}
+@media(max-width:760px){.bleed{grid-template-columns:1fr}}
+.cons{background:#ECEAE3;display:grid;place-items:center;padding:48px;position:relative}
+.cons .gridbox{position:relative;width:min(440px,100%);aspect-ratio:1000/373;color:var(--ink)}
+.cons .gridbox::before{content:"";position:absolute;inset:-28% -6%;background:
+ linear-gradient(#c9c5bb 1px,transparent 1px) 0 0/100% 25%,
+ linear-gradient(90deg,#c9c5bb 1px,transparent 1px) 0 0/12.5% 100%;border:1px solid #c9c5bb}
+.cons .gridbox::after{content:"";position:absolute;left:-6%;right:-6%;top:62%;border-top:1px dashed #9a958a}
+.cons .gridbox svg{position:relative}
+.cons small{position:absolute;bottom:20px;left:24px;font:400 13px var(--mono);color:#77736a}
+.iconside{background:var(--y);display:grid;place-items:center;padding:48px}
+.appicon{width:min(260px,60vw);aspect-ratio:1;border-radius:22%;background:var(--ink);display:grid;place-items:center;padding:12%;color:var(--y);box-shadow:0 40px 80px rgba(0,0,0,.25);transform:rotate(-8deg)}
+.tiles{display:grid;grid-template-columns:1.3fr repeat(3,1fr)}
+.tiles .intro{padding:32px 32px 32px 24px;color:var(--mut);font-size:19px}
+.tile{min-height:240px;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between;font-size:15px}
+.tile b{font:500 clamp(22px,2.2vw,30px)/1 Inter,sans-serif;letter-spacing:-.01em}
+.tile em{font-style:normal;font-size:14px;opacity:.75}
+@media(max-width:860px){.tiles{grid-template-columns:1fr 1fr}.tiles .intro{grid-column:1/-1}.tile{min-height:170px}}
+.prop{display:flex;height:40px;border-radius:10px;overflow:hidden;margin:40px 0 12px}
+
+/* type */
+/* type specimen, after the booking case study: big faint glyph left, name centred right, hairlines */
+.spec{background:var(--ink);color:var(--paper);margin-top:56px}
+.spec .wrap{padding-top:0;padding-bottom:0}
+.spec .meta{display:grid;grid-template-columns:120px 1fr;gap:16px;font:400 12px/1 var(--mono);color:#6d6a72;padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.spec .meta b{font:400 28px/1 Inter,sans-serif;color:var(--paper);letter-spacing:-.02em}
+.spec .meta b+span{color:var(--paper);font:400 13px/1.4 Inter,sans-serif;padding-top:2px}
+.spec .pair{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);min-height:clamp(300px,36vw,460px)}
+.spec .pair>div{display:grid;place-items:center;padding:32px}
+.spec .pair>div+div{border-left:1px solid var(--line)}
+.spec .gl{font-size:clamp(160px,22vw,320px);line-height:.8;letter-spacing:-.04em;color:#34303a;font-weight:400}
+.spec .gl.m{font:400 clamp(130px,17vw,250px)/.8 var(--mono);letter-spacing:-.06em}
+.spec .pair>div.nm{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.spec .nm strong{display:block;font-weight:400;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em;line-height:1.1}
+.spec .nm.m strong{font-family:var(--mono);letter-spacing:-.03em}
+.spec .nm small{display:block;margin-top:8px;font-size:12px;color:#6d6a72}
+.spec .nm em{display:block;margin-top:22px;font-style:normal;font-size:14px;color:var(--grey)}
+@media (max-width:700px){.spec .pair{grid-template-columns:1fr}.spec .pair>div+div{border-left:0;border-top:1px solid var(--line)}}
+.type{display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.type .aa{font-size:clamp(120px,14vw,180px);font-weight:600;line-height:1;letter-spacing:-.03em}
+.type .row{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;border-top:1px solid var(--rule);padding:12px 0}
+.type .row small{color:var(--mut);font:400 13px var(--mono)}
+.type .num{font:500 clamp(72px,9vw,120px)/1 var(--mono)}
+.type .num span{font-size:.3em;color:var(--mut)}
+
+/* user flow */
+.flow{min-width:1080px;display:grid;gap:56px;padding:8px 2px 16px}
+.lane{display:flex;align-items:center}
+.pill{flex:none;border:1.5px solid rgba(250,248,242,.16);border-radius:99px;padding:11px 16px;font-size:15px;white-space:nowrap;color:var(--paper)}
+.pill.f{background:rgba(250,248,242,.08);border-color:rgba(250,248,242,.42);color:var(--paper);font-weight:500}
+.pill.d{border-style:dashed}
+.c{flex:1 1 18px;min-width:18px;max-width:72px;height:1.5px;background:rgba(250,248,242,.14);position:relative}
+.c::before,.c::after{content:"";position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:#5d5963}
+.c::before{left:-4px}.c::after{right:-4px}
+.c.fix{flex:none;width:40px}
+.rows{display:grid;gap:22px;position:relative;padding-left:32px}
+.rows::before{content:"";position:absolute;left:0;top:26px;bottom:26px;border-left:1.5px solid rgba(250,248,242,.14)}
+.rows .lane{position:relative}
+.rows .lane::before{content:"";position:absolute;left:-32px;width:28px;top:50%;border-top:1.5px solid rgba(250,248,242,.14)}
+.lanelab{font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--grey);margin:0 0 16px}
+
+/* journey map: quiet grid of hairline cells, bullets, one text size */
+.jm{min-width:1180px;display:grid;grid-template-columns:130px repeat(6,minmax(0,1fr));gap:8px}
+.jm>div{border:1px solid #3a3640;border-radius:4px;padding:12px 14px 14px;font-size:14px;line-height:1.35;color:#e9e6ef}
+.jm .rh{border:0;padding:12px 0;font:400 13px/1.3 Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#8d8893}
+.jm .st{font:400 13px/1.3 Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#bdb9c3;padding:10px 14px}
+.jm .st span{color:var(--y);margin-right:6px}
+.jm .gap{grid-column:1/-1;border:0;padding:0;height:10px}
+.jm ul{margin:0;padding-left:14px}
+.jm li+li{margin-top:2px}
+.stat{font-size:clamp(17px,1.6vw,22px);line-height:1.35;margin:0;color:var(--fg)}
+.stat b{font-weight:600}
+.wfs{display:grid;gap:18px;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.wfs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.wfs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wfs figure{margin:0}
+.wfs img{border:1.5px solid #4a4650;border-radius:26px;background:#26232a}
+.wfs figcaption{font-size:13px;color:#8d8893;margin-top:10px;text-transform:uppercase;letter-spacing:.02em}
+/* real phone showcase */
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
+.show+.link{height:72px;position:relative}
+.show>div:not(.ph){align-self:start;padding-top:8px}
+.show:first-child>div:not(.ph){align-self:center;padding-top:0}
+.link::before{content:"";position:absolute;top:0;bottom:12px;width:1.5px;background:linear-gradient(var(--ink),rgba(18,16,20,.15))}
+.link::after{content:"";position:absolute;bottom:4px;width:11px;height:11px;border-radius:50%;background:var(--ink);transform:translateX(-5px)}
+.link.l::before,.link.l::after{left:25%}.link.r::before,.link.r::after{left:75%}
+.show.flip .ph{order:2}
+.ph{display:grid;place-items:center}
+.iphone{position:relative;width:min(330px,74vw);padding:3.6%;border-radius:15.5%/7.4%;background:linear-gradient(140deg,#5b5b60 0%,#1c1c1e 18%,#0d0d0f 60%,#3a3a3e 100%);box-shadow:inset 0 0 0 1.5px #77777c,inset 0 0 0 5px #111,0 50px 90px -30px rgba(18,16,20,.55),0 20px 40px -20px rgba(18,16,20,.35);container-type:inline-size}
+.show:not(.flip) .iphone{transform:rotate(-5deg)}
+.show.flip .iphone{transform:rotate(4deg)}
+.iphone::before,.iphone::after{content:"";position:absolute;width:1.2%;background:#2a2a2d;border-radius:2px}
+.iphone::before{left:-1%;top:20%;height:7%;box-shadow:0 14cqw 0 #2a2a2d,0 25cqw 0 #2a2a2d}
+.iphone::after{right:-1%;top:28%;height:12%}
+.scr{position:relative;border-radius:12.5%/5.8%;overflow:hidden;background:#121014;aspect-ratio:390/891}
+.scr img{position:absolute;top:5.3%;left:0;width:100%}
+.sbar{position:absolute;inset:0 0 auto;height:5.3%;display:flex;justify-content:space-between;align-items:center;padding:0 8% 0 10%;font:600 4.4cqw/1 Inter,sans-serif;color:#fff;z-index:2}
+.sbar svg{height:3.4cqw;width:auto;fill:#fff}
+.isl{position:absolute;top:1.3%;left:50%;width:31%;height:3.9%;transform:translateX(-50%);background:#000;border-radius:99px;z-index:3}
+.hbar{position:absolute;bottom:1%;left:50%;width:36%;height:.55%;transform:translateX(-50%);background:#fff;border-radius:9px;z-index:3;opacity:.85}
+.say{font-size:clamp(24px,2.6vw,36px);line-height:1.3;color:#8f8b84;letter-spacing:-.01em;margin:0 0 32px;max-width:22ch}
+.say b{color:var(--ink);font-weight:500}
+.say small{display:block;font:500 13px/1 var(--mono);color:var(--mut);letter-spacing:.08em;margin-bottom:18px}
+.chip{display:inline-block;background:var(--ink);padding:12px;border-radius:26px;box-shadow:0 24px 48px -18px rgba(18,16,20,.45);max-width:100%}
+.chip img{border-radius:16px;width:420px;max-width:100%}
+@media(max-width:760px){.show{grid-template-columns:1fr}.show.flip .ph{order:0}.link{display:none}.say{max-width:none}}
+.phones{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.phones img{border-radius:28px;border:6px solid #3a3640}
+.phones h4{font-size:19px;font-weight:500;margin:16px 0 4px}
+.phones p{color:var(--mut);font-size:15px;margin:0}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 32px;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;font-size:20px}
+.steps li::before{content:counter(s);font:500 18px/1.5 var(--mono)}
+.btn{display:inline-block;background:var(--ink);color:var(--y);font-weight:600;text-decoration:none;padding:18px 30px;border-radius:99px;font-size:18px}
+.demo{display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:center}
+.demo img{max-width:330px;margin:0 auto;border-radius:36px;border:8px solid var(--ink);transform:rotate(4deg)}
+footer{padding:40px 0 56px;color:var(--grey);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--y);width:72px;line-height:0}
+</style>
+<script src="might-logo.js"></script>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top" aria-label="Back to top" data-logo></a>
+<div class="links">
+<a href="#research">Research</a><a href="#brand">Brand</a><a href="#concepts">Concepts</a><a href="#logo">Logo</a><a href="#system">System</a><a href="#app">App</a><a href="#screens">Screens</a><a href="#applications">Applications</a><a href="#try">Try it</a>
+</div></div></nav>
+
+<header class="hero" id="top">
+<div class="meta"><span>Andrew Hair<br>2026</span><span>UX/UI design<br>Mobile app<br>Brand identity</span></div>
+<div class="orbit" aria-hidden="true">
+<img src="img/scr-04-home.jpg" alt="" style="left:6%;top:16%;transform:rotate(-14deg)">
+<img src="img/scr-06-finish.jpg" alt="" style="right:6%;top:12%;transform:rotate(12deg)">
+<img src="img/scr-01-goal.jpg" alt="" style="left:20%;bottom:-6%;transform:rotate(9deg)">
+<img src="img/scr-05b-session-done.jpg" alt="" style="right:20%;bottom:-8%;transform:rotate(-10deg)">
+<img src="img/scr-03-plan.jpg" alt="" style="left:44%;top:-22%;transform:rotate(3deg);opacity:.5">
+</div>
+<div class="lock"><div class="mark" data-logo></div><p class="tag">Strength for the life you want.</p></div>
+</header>
+
+<section class="light" id="project"><div class="wrap">
+<div class="sh"><span>00/08</span><span>The project</span></div>
+<div class="about">
+<h2>About</h2>
+<div><p class="lab">Problem</p><p>Fitness apps track workouts but don't explain them. They stop asking questions after day one, and they look the same: dark, loud and built for athletes.</p></div>
+<div><p class="lab">Solution</p><p>MIGHT is a coach that tells you what to do today, and why. A few questions on day one, then Home picks your workout. A calm brand for people who want strength for normal life.</p></div>
+</div>
+<div class="grid" id="agenda" style="margin-top:64px"></div>
+</div></section>
+
+<section class="dark" id="research"><div class="wrap">
+<div class="sh"><span>01/08</span><span>Research</span></div>
+<div class="hd"><h2>Apps track workouts. They don't explain them.</h2><p>What people want from getting stronger: trips without getting tired, hikes with their kids, energy left after work.</p></div>
+<div class="grid">
+<div class="card"><div class="n">AUDIENCE</div><p>People who lift, from beginners to experienced, who want to be told what to do today and why.</p></div>
+<div class="card"><div class="n">THE DROP-OFF</div><div class="big">80%</div><p>of people quit a fitness app within 30 days. Most apps track workouts but don't explain them or adjust when life gets busy.</p></div>
+<div class="card"><div class="n">THE SHIFT</div><div class="big">52%</div><p>of gym members are women, but most fitness brands still look like a supplement store.</p></div>
+<div class="card hi"><div class="n">INSIGHT</div><p style="font-size:21px">The best part of most apps is the first-time questions. Then they stop asking.</p></div>
+</div>
+<div class="sub">
+<h3>No one is in the middle.</h3>
+<p class="lead">Left: up is how good it looks, across is how much it does. Right: up is how distinctive the brand is, across is logs it → plans it.</p>
+<div class="fig"><img src="img/c-s04.jpg" alt="Two scatter charts placing about a dozen workout apps by design quality, depth and brand distinctiveness" loading="lazy"></div>
+</div>
+<div class="sub">
+<h3>Competitive analysis</h3>
+<p class="lead">Tall bold capitals, athletes in shadow and words like “beast mode.”</p>
+<div class="fig"><img src="img/c-s05.jpg" alt="A board of competing fitness app brands and screens" loading="lazy"></div>
+</div>
+</div></section>
+
+<section class="light" id="brand"><div class="wrap">
+<div class="sh"><span>02/08</span><span>Brand</span></div>
+<div class="hd"><h2>A coach that tells you what to do, and why.</h2><p>Purpose: help people get strong for the life they want. Positioning: MIGHT tells you what to do and why, even on a busy week.</p></div>
+<div class="grid" id="traits"></div>
+<div class="grid" style="margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">
+<div class="card hi"><div class="n">ARCHETYPE</div><p style="font-size:20px">The Sage, a wise guide. Requires little thought. “Help me get more fit for life.”</p></div>
+<div class="card" style="background:var(--ink);color:var(--paper)"><div class="n" style="color:var(--y)">NEVER</div><p style="font-size:20px">Hustle, grind, beast mode, flame icons, confetti, leaderboards, shirtless torsos, athletes in shadow.</p></div>
+</div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+<div class="hd"><h2>A Sage for everyday people.</h2><p>A Sage voice with an Everyman manner: smart, but never above the people it talks to.</p></div>
+<div class="two">
+<img src="img/wheel.jpg" alt="Brand archetype wheel with Sage highlighted in yellow, Everyman in dim yellow and Hero in grey" loading="lazy" style="max-width:560px;width:100%;margin:0 auto">
+<div class="legend">
+<div><i style="background:var(--y)"></i><div><b>MIGHT · SAGE</b><p>Knows the answer and says it once, plainly. Tells you what to do today, and why.</p></div></div>
+<div><i style="background:rgba(255,227,88,.45)"></i><div><b>AUDIENCE · EVERYMAN</b><p>People who want strength for normal life: hikes with their kids, trips without getting tired.</p></div></div>
+<div><i style="background:rgba(250,248,242,.22)"></i><div><b style="color:var(--paper)">MOST FITNESS BRANDS · HERO</b><p>Win, conquer, no excuses. Loud, and built for athletes.</p></div></div>
+</div></div>
+<div class="sub">
+<h3>Moodboard.</h3>
+<p class="lead">Dark backgrounds, one bright colour, big numbers, and real people doing things they love.</p>
+<div class="fig"><img src="img/c-s08.jpg" alt="Moodboard of yellow signage, glowing embers, departure boards and climbers, beside a column of logos from other brands" loading="lazy"></div>
+</div>
+</div></section>
+
+<section class="light" id="concepts"><div class="wrap">
+<div class="sh"><span>03/08</span><span>Concepts</span></div>
+<div class="hd"><h2>Four directions.</h2><p>Three use one bold colour on black and white (A to C). One uses colour to show information (D). MIGHT uses B's voice and D's main idea.</p></div>
+<div class="fig"><img src="img/c-s09.jpg" alt="Four concept direction boards side by side, labelled A to D" loading="lazy"></div>
+</div></section>
+
+<section class="dark" id="logo" style="padding-bottom:0"><div class="wrap">
+<div class="sh"><span>04/08</span><span>Logo</span></div>
+<div class="hd"><h2>Thumbnails.</h2><p>Wordmark sketches: weight, slant, and the i as a person leaning in.</p></div>
+<div class="fig"><img src="img/c-s10.jpg" alt="Fourteen wordmark sketches of the word might" loading="lazy"></div>
+<div class="sub">
+<h3>How the logo changed.</h3>
+<p class="lead">Round-dot geometric, then script sketches in Illustrator, then traced in Figma. A flexing-arm i was tried and dropped.</p>
+<div class="fig"><img src="img/c-s11.jpg" alt="Logo history from geometric round-dot letters to the final script" loading="lazy"></div>
+</div>
+<div class="sub" style="margin-bottom:56px">
+<h3>The final logo.</h3>
+<p class="lead">A heavy, slanted script. The line joining the g and h suggests moving forward, with some fun.</p>
+</div>
+</div>
+<div class="bleed">
+<div class="cons"><div class="gridbox" data-logo></div><small>Leave space equal to the i-dot · min 64 px wide</small></div>
+<div class="iconside"><div class="appicon" data-logo></div></div>
+</div>
+<div class="wrap" style="padding-top:56px;padding-bottom:104px">
+<div class="fig"><img src="img/c-s12.jpg" alt="The might script wordmark on dark, on yellow and on paper, as app icons, and the m crop" loading="lazy"></div>
+<p class="cap">White or black on any background, black on yellow. Smallest size: 64 px wide (wordmark), 16 px (m). Don't outline, stretch, re-slant or retype it.</p>
+</div>
+</section>
+
+<section class="light" id="system" style="padding-bottom:0"><div class="wrap">
+<div class="sh"><span>05/08</span><span>System</span></div>
+<div class="hd"><h2>Colour: yellow on dark.</h2><p>Yellow is the only colour. It's always a filled shape with dark text on it, and it means “do this now.”</p></div>
+</div>
+<div class="tiles" id="tiles"></div>
+<div class="wrap">
+<div class="prop" aria-hidden="true"><i style="flex:70;background:#121014"></i><i style="flex:12;background:#1B181E"></i><i style="flex:3;background:#2A2D33"></i><i style="flex:5;background:#A3A7AD"></i><i style="flex:6;background:#FAF8F2;border:1px solid #d9d5cb"></i><i style="flex:4;background:#FFE358"></i></div>
+<p class="cap">Mostly dark. Yellow is about 4% of the screen: the Start button, today's muscles, the current set. Only one thing is yellow at a time.</p>
+
+</div>
+<div class="spec">
+<div class="wrap">
+<div class="meta"><span>№</span><span>theme</span></div>
+<div class="meta" style="border-bottom:0;padding:14px 0 18px"><b>(A)</b><span>Type for words</span></div>
+</div>
+<div class="wrap" style="border-top:1px solid var(--line)"><div class="pair" style="border-top:0">
+<div><div class="gl" aria-hidden="true">Aa</div></div>
+<div class="nm"><strong>Inter</strong><small>regular, medium, semi bold</small><em>SF Pro on device</em></div>
+</div></div>
+<div class="wrap">
+<div class="meta"><span>№</span><span>theme</span></div>
+<div class="meta" style="border-bottom:0;padding:14px 0 18px"><b>(B)</b><span>Type for numbers</span></div>
+</div>
+<div class="wrap" style="border-top:1px solid var(--line)"><div class="pair">
+<div><div class="gl m" aria-hidden="true">10</div></div>
+<div class="nm m"><strong>IBM Plex Mono</strong><small>regular, medium</small><em>Numbers don't shift as they change</em></div>
+</div></div>
+</div>
+<div class="wrap" style="padding-bottom:104px">
+<div class="type" style="margin-top:56px">
+<div>
+<p class="lab">Scale · words</p>
+<div class="row"><small>Display · 56 / Semi Bold</small><span style="font-size:clamp(32px,4vw,48px);font-weight:600;line-height:1.1">Legs done</span></div>
+<div class="row"><small>Title · 28 / Semi Bold</small><span style="font-size:26px;font-weight:600">What are you getting strong for?</span></div>
+<div class="row"><small>Body · 17 / Regular</small><span>Every workout builds toward it.</span></div>
+<div class="row"><small>Label · 13 / Medium</small><span style="font-size:14px;font-weight:500">Most rested · Back, Biceps</span></div>
+</div>
+<div>
+<p class="lab">Scale · numbers</p>
+<div class="num">10 × 135<span> lb</span></div>
+<p style="font:400 20px var(--mono);margin:24px 0 8px">04:01 ELAPSED · 10:30 /mi · 1 of 40</p>
+<p class="cap">Numbers are big. Labels are small. Small headings are mono capitals in yellow. The logo is drawn, not typed.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="dark"><div class="wrap">
+<div class="hd"><h2>The glow, the logo and photos.</h2><p>Visual elements used across the brand.</p></div>
+<div><img src="img/c-s15.jpg" alt="Home screen with glowing muscles, the finish screen signed with the logo, and a photography board" loading="lazy"></div>
+</div></section>
+
+<section class="char" id="app"><div class="wrap">
+<div class="sh"><span>06/08</span><span>App</span></div>
+<div class="hd"><h2>User flow</h2><p>Answer a few questions on day one. After that, Home picks your workout. You can change your answers under You.</p></div>
+<div class="scroll"><div class="flow">
+<div><p class="lanelab">FIRST TIME · ABOUT 1 MINUTE</p><div class="lane" id="lane1"></div></div>
+<div><p class="lanelab">EVERY TIME AFTER · OPEN, START, GO</p><div class="lane" id="lane2"></div></div>
+<div><p class="lanelab">WHEN YOU WANT MORE</p>
+<div class="lane"><span class="pill f">Home</span><i class="c fix"></i>
+<div class="rows"><div class="lane" id="lane3a"></div><div class="lane" id="lane3b"></div></div></div></div>
+</div></div>
+<p class="cap">Dashed = only for some goals. Filled = where you start and end up. One task per screen, and Home always shows what's next.</p>
+
+<div class="sub">
+<div class="hd" style="margin-bottom:40px"><h2>Customer journey map</h2><p class="stat"><b>6 Stages</b> — from finding an app to coming back.<br><b>5 Characteristics</b> — drawn from the research.</p></div>
+<div class="scroll"><div class="jm" id="jm"></div></div>
+<p class="cap">Questions, pain points and positive moments come from the research and competitor reviews, not from user testing.</p>
+</div>
+
+<div class="sub">
+<div class="hd" style="margin-bottom:40px"><h2>Wireframes</h2><p class="stat"><b>10 Screens</b> — the core flow, one task each.<br><b>Drawn from</b> — the final prototype, with colour and photos taken out.</p></div>
+<div class="wfs" id="wfs"></div>
+</div>
+
+
+</div></section>
+
+<section class="light" id="screens"><div class="wrap">
+<div class="hd"><h2>Key screens</h2><p class="stat"><b>5 Screens</b> — one task each.<br><b>Real parts</b> — cut straight from the app.</p></div>
+<div id="showcase"></div>
+</div></section>
+
+<section class="dark" id="applications"><div class="wrap">
+<div class="sh"><span>07/08</span><span>Applications</span></div>
+<div class="hd"><h2>The brand in the world.</h2><p>T-shirts, a gym wall, a bag and a watch.</p></div>
+<div class="fig"><img src="img/c-s18.jpg" alt="Mockups of a MIGHT t-shirt, a gym wall, a gym bag and five watch screens" loading="lazy"></div>
+</div></section>
+
+<section class="yel" id="try"><div class="wrap">
+<div class="sh"><span>08/08</span><span>Live demo</span></div>
+<div class="demo">
+<div>
+<h2 style="margin-bottom:32px">Let's try it.</h2>
+<ol class="steps">
+<li>First open: the goal question, then two more</li>
+<li>Day-one plan, then straight into the workout</li>
+<li>Log sets: tap Done</li>
+<li>Finish: see your progress, and Home updates</li>
+<li>Home: tap a muscle, watch a move</li>
+<li>You: change an answer</li>
+</ol>
+<a class="btn" href="https://andrwhair.github.io/might-prototype/?first">Open the app</a>
+<p class="cap" style="margin-top:20px">andrwhair.github.io/might-prototype · On a phone, open the link in Safari, tap Share, then Add to Home Screen.</p>
+</div>
+<img src="img/scr-04-home.jpg" alt="MIGHT home screen with the body map and today's workout" loading="lazy">
+</div>
+</div></section>
+
+<footer><div class="wrap"><span class="logo" data-logo></span><span>Andrew Hair · UX Growth Project 2026</span></div></footer>
+
+<script>
+{
+  const svg = window.MIGHT_LOGO ? MIGHT_LOGO.svg("mk") : "might";
+  document.querySelectorAll("[data-logo]").forEach(e => e.innerHTML = svg);
+  const $ = id => document.getElementById(id);
+
+  const agenda = [["01","Research","Who it's for, the competition, brand words and a moodboard.","#research"],["02","Brand","Purpose, personality, archetype and moodboard.","#brand"],["03","Concepts","Four different directions.","#concepts"],["04","Logo","Sketches, how it changed and the final logo.","#logo"],["05","System","Colour, type and other visual elements.","#system"],["06","App","The user flow, journey map and key screens.","#app"],["07","Applications","The brand on real things.","#applications"],["08","Live demo","Trying the app on a phone.","#try"]];
+  $("agenda").innerHTML = agenda.map(([n,t,d,h]) => `<a class="card${n==="08"?" hi":""}" href="${h}" style="text-decoration:none"><div class="n">${n}</div><h4>${t}</h4><p style="opacity:.75;font-size:16px">${d}</p></a>`).join("");
+
+  const traits = [["Decisive","Gives an answer, not a menu."],["Candid","Always explains why, in one line."],["Adaptable","Fits your goal, gear and experience."],["Unpretentious","No flashy graphics."],["Durable","Built to last, like gym gear."]];
+  $("traits").innerHTML = traits.map(([t,d],i) => `<div class="card"><div class="n">0${i+1}</div><h4>${t}</h4><p>${d}</p></div>`).join("");
+
+  const tiles = [["Ink","#121014","All backgrounds.","#FAF8F2"],["Surface","#1B181E","Cards and sheets.","#FAF8F2"],["Might yellow","#FFE358","Do this now. Always filled, with dark text.","#121014"],["Line","#2A2D33","Dividers, outlines.","#FAF8F2"],["Grey","#A3A7AD","Labels, secondary text.","#121014"],["Paper","#FAF8F2","Words and numbers.","#121014"]];
+  const tile = ([n,h,d,fg]) => `<div class="tile" style="background:${h};color:${fg}${h==="#FAF8F2"?";box-shadow:inset 0 0 0 1px #d9d5cb":""}"><div>${n}<br><em>${d}</em></div><b>${h}</b></div>`;
+  $("tiles").innerHTML = `<p class="intro">Built around one yellow on near-black. Dark keeps the focus on the body and the numbers; yellow marks the one thing to do now.</p>` + tiles.slice(0,3).map(tile).join("") + `<div class="intro" style="padding:0"></div>` + tiles.slice(3).map(tile).join("");
+
+  const lane = (el, items) => { $(el).innerHTML = items.map(([t,cls]) => `<span class="pill ${cls||""}">${t}</span>`).join(`<i class="c"></i>`); };
+  lane("lane1", [["Open MIGHT","f"],["Goal"],["Distance · aim","d"],["Experience"],["Equipment"],["Day-one plan"],["Workout"],["Finish"],["Home","f"]]);
+  lane("lane2", [["Home","f"],["Start"],["Sets · Done fills a dot"],["Finish"],["Home updates · muscles glow","f"]]);
+  lane("lane3a", [["Tap a muscle"],["Its moves"],["Watch a move"]]);
+  lane("lane3b", [["You · your answers"],["Change one"],["New plan on Home","f"]]);
+
+  const stages = ["Discovering","First open","Day-one plan","Workout","Finish","Coming back"];
+  const J = [
+    ["User actions", [["Browse the App Store","Compare screenshots"],["Pick a goal","Answer experience and equipment"],["Read the plan","Start the first workout"],["Do one set at a time","Log reps and weight"],["See the summary","Go back to Home"],["Open the app on a busy week","Check what's next"]]],
+    ["User questions", [["Which app is for me?","Is this only for athletes?"],["Why do you need this?","How long will this take?"],["Why these moves?","Is this right for my level?"],["How many sets are left?","Which weight?","How do I do this move?"],["Did that count?","How close am I to my goal?"],["What should I do today?","Did I miss too much?"]]],
+    ["Pain points", [["Every app looks the same","Loud words, athletes in shadow"],["Long setup forms","The questions stop after day one"],["Plans with no reason"],["Busy screens with many choices","Weights with no reason shown"],["Charts with no reading","Confetti instead of meaning"],["Plans assume a perfect week","Starting over feels like failing"]]],
+    ["Positive moments", [["“This one looks calm and clear.”"],["“It's asking about me.”"],["“That makes sense for my 10K.”"],["“I only had to tap Done.”"],["“1 of 40 toward my 10K.”"],["“It just picked something for today.”"]]],
+    ["Ideas & solutions", [["Calm brand: one yellow, real people","Promise strength for life, not looks"],["Three questions, about a minute","Answers saved, change any time under You"],["A one-line reason for every plan","Start straight from the plan"],["One set at a time","Big numbers with + and −","Tap a move to watch a looping demo"],["Plain summary: moves, sets, minutes","Progress toward your goal, not badges"],["Muscles you trained glow, then fade","Home picks the next workout from what's rested"]]]];
+  const ul = xs => `<ul>${xs.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  $("jm").innerHTML = `<div class="rh"></div>` + stages.map((t,i) => `<div class="st"><span>0${i+1}</span>${t}</div>`).join("")
+    + J.map(([l,cells]) => `<div class="gap"></div><div class="rh">${l}</div>` + cells.map(c => `<div>${ul(c)}</div>`).join("")).join("");
+
+  const wfs = [["01-goal","Goal"],["02-distance","Distance"],["03-aim","Aim"],["04-experience","Experience"],["05-equipment","Equipment"],["06-plan","Day-one plan"],["09-session","Workout"],["10-finish","Finish"],["07-home","Home"],["11-you","You"]];
+  $("wfs").innerHTML = wfs.map(([f,t]) => `<figure><img src="img/wf/${f}.jpg" alt="Wireframe of the ${t} screen" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("");
+
+  const SB = `<div class="sbar"><span>9:41</span><svg viewBox="0 0 64 14"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/><path d="M30 4a11 11 0 0 1 14 0l-2 2a8 8 0 0 0-10 0zM33 8a6 6 0 0 1 8 0l-4 4z"/><rect x="48" y="1" width="14" height="12" rx="3" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="50" y="3" width="10" height="8" rx="1.5"/></svg></div><div class="isl"></div><div class="hbar"></div>`;
+  const shows = [
+    ["01-goal","01 · The goal","Start with <b>what you're getting strong for</b>: a run, a sport or <b>everyday life</b>. Every workout builds toward it.","goal-option"],
+    ["03-plan","02 · Day one","A <b>plan from your answers</b>, with a <b>short reason</b> for it. Then straight into the first workout.",""],
+    ["04-home","03 · Home","The <b>body map</b> glows where you trained and <b>fades as you recover</b>. One card shows <b>today's workout</b>, and why.","home-today"],
+    ["05b-session-done","04 · One set at a time","<b>One set at a time</b>, with big numbers and <b>+ and −</b>. Tap <b>Done</b> to log it.","session-row"],
+    ["06-finish","05 · Done","See <b>what you did</b> and <b>how close you are</b> to your goal. The logo signs it off.","finish-stats"]];
+  $("showcase").innerHTML = shows.map(([f,k,t,cut],i) => (i ? `<div class="link ${i%2 ? "l" : "r"}"></div>` : "") + `<div class="show${i%2 ? " flip" : ""}"><div class="ph"><div class="iphone"><div class="scr">${SB}<img src="img/scr-${f}.jpg" alt="${k.slice(5)} screen" loading="lazy"></div></div></div><div><p class="say"><small>${k}</small>${t}</p></div></div>`).join("");
+
+  const links = [...document.querySelectorAll(".links a")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const spy = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { const i = secs.indexOf(e.target); links.forEach((a, j) => a.classList.toggle("on", j === i)); const bar = links[i].parentElement; bar.scrollLeft = links[i].offsetLeft - bar.clientWidth / 2 + links[i].offsetWidth / 2; } });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  secs.forEach(s => s && spy.observe(s));
+}
+</script>
+</body>
+</html>

@@ -14,4 +14,5 @@ s = s.replace('</body>', '<script>if ("serviceWorker" in navigator) navigator.se
 open('index.html', 'w').write(s)
 PY
 sed -i '' "s/const C = \"might-[^\"]*\"/const C = \"might-$(date +%s)\"/" sw.js
+rsync -a --delete --exclude wf-raw ~/dev/growth/site/ case-study/   # the case-study page
 echo built
