@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#121014;--surf:#1B181E;--char:#232027;--line:#2A2D33;--grey:#A3A7AD;--paper:#FAF8F2;--cream:#EFECE4;--y:#FFE358;--mono:"IBM Plex Mono",ui-monospace,monospace;--fg:var(--paper);--mut:var(--grey);--card:var(--surf);--rule:var(--line)}
+:root{--pad:clamp(16px,4vw,64px);--gut:16px;--cw:calc((100% - 2*var(--pad) - 11*var(--gut))/12);--step:calc(var(--cw) + var(--gut));--colline:rgba(250,248,242,.035);--hair:rgba(250,248,242,.12);--section:clamp(64px,8vw,140px);--block:clamp(48px,6vw,104px);--t2:#8e8a93;--label:#e4e0e8;--dim:#5d5963;color-scheme:dark;--ink:#121014;--surf:#1B181E;--char:#232027;--line:#2A2D33;--grey:#A3A7AD;--paper:#FAF8F2;--cream:#EFECE4;--y:#FFE358;--mono:"IBM Plex Mono",ui-monospace,monospace;--fg:var(--paper);--mut:var(--grey);--card:var(--surf);--rule:var(--line)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:56px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -19,14 +19,15 @@ a{color:inherit}
 .scroll{overflow-x:auto}
 
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ink) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;height:60px;max-width:none;padding:0 32px}
+nav .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center;height:56px;max-width:none;padding:0 var(--pad)}
+nav .logo{grid-column:1/4}
 nav .logo{color:var(--y);width:64px;flex:none;line-height:0}
 svg.mk{width:100%;height:auto;display:block}
-.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:safe center}
-.links a{flex:none;color:#8a8790;text-decoration:none;font:500 14px/1 Inter,sans-serif;padding:9px 13px;border-radius:99px;transition:color .2s,background .2s}
+.links{grid-column:4/12;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:-12px}
+.links a{flex:none;color:#b3afb8;text-decoration:none;font:400 14px/1 Inter,sans-serif;padding:9px 12px;border-radius:99px;transition:color .2s,background .2s}
 .links a:hover{color:var(--paper)}
 .links a.on{background:rgba(250,248,242,.08);color:var(--paper)}
-nav .cta{flex:none;background:var(--y);color:var(--ink);text-decoration:none;font:600 14px/1 Inter,sans-serif;padding:11px 18px;border-radius:99px}
+nav .cta{grid-column:12/13;justify-self:end;white-space:nowrap;background:var(--y);color:var(--ink);text-decoration:none;font:500 14px/1 Inter,sans-serif;padding:9px 14px;border-radius:99px}
 @media(max-width:700px){nav .cta{display:none}}
 
 /* bands */
@@ -77,35 +78,37 @@ h3{font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:400;letter-spacin
 .about p.lab{margin-bottom:20px}
 @media(max-width:860px){.about{grid-template-columns:1fr}}
 
-/* brand foundation, after the movo case study: title column left, dash subheads, faint column lines */
-.found{--rule:rgba(250,248,242,.06)}
-.found .wrap{display:grid;grid-template-columns:1fr 3fr;gap:0 40px;position:relative}
-.found .wrap::before{content:"";position:absolute;inset:-88px 24px -104px;pointer-events:none;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 25%);border-right:1px solid var(--rule)}
-.found .side{position:relative}
-.found .side>div{position:sticky;top:96px}
-.found .side small{display:block;font:400 13px/1 var(--mono);color:var(--grey);margin-bottom:14px}
-.found .side h2{font-size:clamp(40px,4vw,56px);font-weight:500;letter-spacing:-.03em}
-.found .side p{color:var(--grey);font-size:16px;margin:16px 0 0;max-width:30ch}
-.found .main{display:grid;gap:96px;min-width:0}
-.found .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-.blk h3{font-size:19px;font-weight:600;color:var(--y);margin:0 0 18px;letter-spacing:-.01em}
-.blk h3::before{content:"";display:block;width:16px;border-top:1.5px solid rgba(250,248,242,.35);margin-bottom:14px}
-.blk p,.blk li{color:var(--grey);font-size:16px;line-height:1.55;margin:0}
+/* section system, after the movo case study: 12 columns between page margins, a faint line on every column,
+   title in columns 1-3 (sticky), content from column 4, hairline between sections */
+.ruled{--bg:var(--ink);background-color:var(--bg);background-image:linear-gradient(var(--bg),var(--bg)),linear-gradient(to right,var(--colline) 0 1px,transparent 1px),linear-gradient(to right,var(--colline) 0 1px,transparent 1px);background-size:calc(var(--pad) - 1px) 100%,1px 100%,var(--step) 100%;background-position:right 0 top 0,calc(100% - var(--pad)) 0,var(--pad) 0;background-repeat:no-repeat,no-repeat,repeat-x}
+.found{padding:var(--section) 0;border-top:1px solid var(--hair);--rule:var(--hair)}
+.found .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);max-width:none;padding:0 var(--pad)}
+.found .side{grid-column:1/4}
+.found .side>div{position:sticky;top:84px}
+.found .side small{display:block;font:400 13px/1 Inter,sans-serif;letter-spacing:.08em;color:#b3afb8}
+.found .side h2{margin-top:6px;font-size:clamp(26px,2.2vw,40px);line-height:1.05;font-weight:700;letter-spacing:-.01em;color:var(--label)}
+.found .side p{color:var(--t2);font-size:15px;margin:14px 0 0;max-width:30ch;padding-right:var(--gut)}
+.found .main{grid-column:4/-1;display:grid;gap:var(--block);min-width:0;align-content:start}
+.found .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
+.blk h3{font-size:19px;line-height:24px;font-weight:600;color:var(--y);margin:0 0 20px;letter-spacing:-.005em}
+.blk h3::before{content:"__";display:block;font-weight:400;font-size:18px;line-height:24px;color:var(--t2);margin-bottom:10px}
+.blk p,.blk li{color:var(--t2);font-size:15px;line-height:23px;margin:0}
 .blk ul{list-style:none;padding:0;margin:4px 0 0}
 .blk li::before{content:"·";margin-right:10px;color:#6d6a72}
-.blk h4{font-size:16px;font-weight:600;color:var(--paper);margin:26px 0 2px}
+.blk h4{font-size:15px;font-weight:600;color:var(--label);margin:23px 0 0}
 .blk h4:first-of-type{margin-top:0}
-.blk .k{color:var(--paper);font-size:15px;margin-top:10px}
+.blk .k{color:#c9c6cc;margin-top:6px}
 .pers{display:grid;gap:2px}
 .pers div{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
-.pers b{font-size:clamp(48px,6.4vw,92px);line-height:1;font-weight:600;letter-spacing:-.045em;color:#a9a5ae}
-.pers span{color:var(--grey);font-size:15px}
+.pers b{font-size:clamp(48px,6.4vw,92px);line-height:1;font-weight:700;letter-spacing:-.045em;color:#a9a5ae}
+.pers span{color:var(--t2);font-size:14px}
 .arch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:start}
 .wheel{width:100%;max-width:640px;justify-self:center}
 .wheel text{font-family:Inter,sans-serif}
-@media(max-width:960px){.found .wrap{grid-template-columns:1fr}.found .wrap::before{display:none}.found .side>div{position:static;margin-bottom:48px}.found .row,.arch{grid-template-columns:1fr}}
+@media(max-width:960px){.found .side,.found .main{grid-column:1/-1}.found .side>div{position:static;margin-bottom:28px}.found .row,.arch{grid-template-columns:1fr}}
+@media(max-width:960px){nav .logo{grid-column:1/3}.links{grid-column:3/12;margin-left:0}}
 .blk .stmt,.stmt{font-size:clamp(40px,4.8vw,72px);line-height:1;font-weight:600;letter-spacing:-.045em;color:#a9a5ae;margin:0 0 20px}
-.found .lead{color:var(--grey);font-size:16px}
+.found .lead{color:var(--t2);font-size:15px;line-height:23px}
 .found .stat{font-size:clamp(17px,1.5vw,20px);color:var(--paper)}
 .found .tiles{grid-template-columns:repeat(3,1fr);margin-top:8px}
 .found .tiles .intro{display:none}
@@ -125,7 +128,7 @@ h3{font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:400;letter-spacin
 .blk .card.hi p{color:var(--ink)}
 .found .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 .found #agenda .card{background:#1B181E}
-.blk .abc,.abc{font-size:clamp(56px,7.4vw,112px);line-height:.95;font-weight:600;letter-spacing:-.03em;color:#6f6b74;margin:40px 0 48px;word-spacing:100vw}
+.blk .abc,.abc{font-size:clamp(56px,7.4vw,112px);line-height:.95;font-weight:700;letter-spacing:-.03em;color:var(--dim);margin:40px 0 48px;word-spacing:100vw}
 .fonts{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .fonts small,.scale small{font:400 14px var(--mono);color:var(--grey)}
 .fonts h4{font-size:24px;font-weight:600;margin:6px 0 12px;color:var(--paper)}
@@ -299,7 +302,7 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 <div class="lock"><div class="mark" data-logo></div><p class="tag">Strength for the life you want.</p></div>
 </header>
 
-<section class="dark found" id="project"><div class="wrap">
+<section class="dark found ruled" id="project"><div class="wrap">
 <div class="side"><div><small>00</small><h2>The project</h2><p>A brand and app for people who want strength for normal life.</p></div></div>
 <div class="main">
 <div class="row">
@@ -310,7 +313,7 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 </div>
 </div></section>
 
-<section class="dark found" id="research"><div class="wrap">
+<section class="dark found ruled" id="research"><div class="wrap">
 <div class="side"><div><small>01</small><h2>Research</h2><p>Who it's for, what they want, and what's already out there.</p></div></div>
 <div class="main">
 <div class="blk"><h3>The problem</h3><p class="stmt">Apps track workouts. They don't explain them.</p><p class="lead">What people want from getting stronger: trips without getting tired, hikes with their kids, energy left after work.</p>
@@ -325,7 +328,7 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 </div>
 </div></section>
 
-<section class="dark found" id="brand"><div class="wrap">
+<section class="dark found ruled" id="brand"><div class="wrap">
 <div class="side"><div><small>02</small><h2>Brand</h2><p>Why MIGHT exists, how it sounds, and the archetype behind it.</p></div></div>
 <div class="main">
 <div class="row">
@@ -346,14 +349,14 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 </div>
 </div></section>
 
-<section class="dark found" id="concepts"><div class="wrap">
+<section class="dark found ruled" id="concepts"><div class="wrap">
 <div class="side"><div><small>03</small><h2>Concepts</h2><p>Four directions, and what MIGHT took from each.</p></div></div>
 <div class="main">
 <div class="blk"><h3>Four directions</h3><p class="lead">Three use one bold colour on black and white (A to C). One uses colour to show information (D). MIGHT uses B's voice and D's main idea.</p><div class="fig"><img src="img/c-s09.jpg" alt="Four concept direction boards side by side, labelled A to D" loading="lazy"></div></div>
 </div>
 </div></section>
 
-<section class="dark found" id="logo"><div class="wrap">
+<section class="dark found ruled" id="logo"><div class="wrap">
 <div class="side"><div><small>04</small><h2>Logo</h2><p>The sketches, how the logo changed, and the final mark.</p></div></div>
 <div class="main">
 <div class="blk"><h3>Thumbnails</h3><p class="lead">Wordmark sketches: weight, slant, and the i as a person leaning in.</p><div class="fig"><img src="img/c-s10.jpg" alt="Fourteen wordmark sketches of the word might" loading="lazy"></div></div>
@@ -368,7 +371,7 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 </div>
 </div></section>
 
-<section class="dark found" id="system"><div class="wrap">
+<section class="dark found ruled" id="system"><div class="wrap">
 <div class="side"><div><small>05</small><h2>System</h2><p>Colour, type and the visual elements used across the brand.</p></div></div>
 <div class="main">
 <div class="blk"><h3>Colour</h3><p class="stmt">Yellow on dark.</p><p class="lead">Yellow is the only colour. It's always a filled shape with dark text on it, and it means “do this now.”</p>
@@ -393,7 +396,7 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 </div>
 </div></section>
 
-<section class="dark found" id="app"><div class="wrap">
+<section class="dark found ruled" id="app"><div class="wrap">
 <div class="side"><div><small>06</small><h2>App</h2><p>How people move through MIGHT, from the first question to coming back.</p></div></div>
 <div class="main">
 <div class="blk"><h3>User flow</h3><p class="lead">Answer a few questions on day one. After that, Home picks your workout. You can change your answers under You.</p>
@@ -415,14 +418,14 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 </div>
 </div></section>
 
-<section class="dark found" id="applications"><div class="wrap">
+<section class="dark found ruled" id="applications"><div class="wrap">
 <div class="side"><div><small>07</small><h2>Applications</h2><p>The brand out in the world: a t-shirt, a gym wall, a bag and a watch.</p></div></div>
 <div class="main">
 <div class="blk"><h3>The brand in the world</h3><div class="fig"><img src="img/c-s18.jpg" alt="Mockups of a MIGHT t-shirt, a gym wall, a gym bag and five watch screens" loading="lazy"></div></div>
 </div>
 </div></section>
 
-<section class="yel" id="try"><div class="wrap">
+<section class="yel ruled" id="try" style="--bg:var(--y);--colline:rgba(18,16,20,.06)"><div class="wrap">
 <div class="sh"><span>08/08</span><span>Live demo</span></div>
 <div class="demo">
 <div>
