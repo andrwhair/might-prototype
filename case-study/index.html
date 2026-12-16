@@ -36,7 +36,8 @@ section{padding:88px 0 104px;background:var(--bg,var(--ink));color:var(--fg)}
 
 /* section head, like a case study: number, hairline, big title, text on the right */
 .sh{display:flex;justify-content:space-between;font:400 14px/1 var(--mono);color:var(--mut);padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:28px}
-.hd{display:grid;gap:16px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:end;margin-bottom:48px}
+.hd{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);justify-items:start;margin-bottom:48px}
+.hd>*{max-width:min(100%,900px)}
 h2{font-size:clamp(44px,6.4vw,88px);line-height:1;font-weight:400;letter-spacing:-.035em;margin:0}
 .hd p{margin:0;color:var(--mut);font-size:clamp(17px,1.5vw,20px);max-width:52ch}
 h3{font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:400;letter-spacing:-.02em;margin:0 0 10px}
