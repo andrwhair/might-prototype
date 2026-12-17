@@ -316,6 +316,15 @@ section img{cursor:zoom-in}
 .show.flip>div:not(.ph){justify-self:end}
 .show+.link{height:56px}
 .link::before,.link::after{display:none}
+/* moodboard + logo barometers, same treatment as the photos */
+.mood{margin-top:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gut)}
+.mcol{display:grid;gap:var(--gut);align-content:start}
+.blk .mlab{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:0 0 -4px;min-height:2.8em}
+.mood img,.logos img{display:block;width:100%;object-fit:cover}
+.mood img{aspect-ratio:1}
+.logos{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut)}
+.logos img{aspect-ratio:169/128}
+@media(max-width:820px){.mood{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* competitor cards, built on the page */
 .comps{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:72px var(--gut)}
 @media(max-width:1100px){.comps{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -419,7 +428,8 @@ footer .logo{color:var(--y);width:72px;line-height:0}
 </div>
 <svg class="wheel" id="wheel" viewBox="-390 -390 780 780" role="img" aria-label="Brand archetype wheel. MIGHT sits on the Sage, with the Everyman as its secondary archetype."></svg>
 </div>
-<div class="blk"><h3>Moodboard</h3><p class="lead">Dark backgrounds, one bright colour, big numbers, and real people doing things they love.</p><div class="fig"><img src="img/c-s08.jpg" alt="Moodboard of yellow signage, glowing embers, departure boards and climbers, beside a column of logos from other brands" loading="lazy"></div></div>
+<div class="blk"><h3>Moodboard</h3><p class="lead">Dark backgrounds, one bright colour, big numbers, and real people doing things they love.</p><div class="mood"><div class="mcol"><p class="mlab">01 · One yellow on ink</p><img src="img/mood/m11.jpg" alt="A yellow taxi at night" loading="lazy"><img src="img/mood/m12.jpg" alt="A yellow hedgehog warning sign" loading="lazy"><img src="img/mood/m13.jpg" alt="A yellow platform edge line" loading="lazy"></div><div class="mcol"><p class="mlab">02 · Brightness is recency</p><img src="img/mood/m21.jpg" alt="Glowing red lights" loading="lazy"><img src="img/mood/m22.jpg" alt="Glowing nixie tube numbers" loading="lazy"><img src="img/mood/m23.jpg" alt="Embers under a grill" loading="lazy"></div><div class="mcol"><p class="mlab">03 · Numbers first</p><img src="img/mood/m31.jpg" alt="A departure board" loading="lazy"><img src="img/mood/m32.jpg" alt="A stopwatch face" loading="lazy"><img src="img/mood/m33.jpg" alt="Gear letters on a dashboard" loading="lazy"></div><div class="mcol"><p class="mlab">04 · One job per screen</p><img src="img/mood/m41.jpg" alt="A calculator keypad" loading="lazy"><img src="img/mood/m42.jpg" alt="Headphones and a cup of tea" loading="lazy"><img src="img/mood/m43.jpg" alt="A record player" loading="lazy"></div><div class="mcol"><p class="mlab">05 · One route, marked</p><img src="img/mood/m51.jpg" alt="A yellow trail blaze on bark" loading="lazy"><img src="img/mood/m52.jpg" alt="A yellow hiker sign" loading="lazy"><img src="img/mood/m53.jpg" alt="A climbing wall" loading="lazy"></div></div></div>
+<div class="blk"><h3>Logo barometers</h3><p class="lead">Marks from other brands that felt right: bold, simple, and full of movement.</p><div class="logos"><img src="img/logos/l1.jpg" alt="Logo from another brand, number 1" loading="lazy"><img src="img/logos/l2.jpg" alt="Logo from another brand, number 2" loading="lazy"><img src="img/logos/l3.jpg" alt="Logo from another brand, number 3" loading="lazy"><img src="img/logos/l4.jpg" alt="Logo from another brand, number 4" loading="lazy"><img src="img/logos/l5.jpg" alt="Logo from another brand, number 5" loading="lazy"><img src="img/logos/l6.jpg" alt="Logo from another brand, number 6" loading="lazy"><img src="img/logos/l7.jpg" alt="Logo from another brand, number 7" loading="lazy"><img src="img/logos/l8.jpg" alt="Logo from another brand, number 8" loading="lazy"></div></div>
 </div>
 </div></section>
 
